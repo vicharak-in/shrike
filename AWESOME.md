@@ -71,7 +71,7 @@ Community discussions and debates about Shrike:
 
 ## Ecosystem & Integrations
 
-Shrike's presence in the broader open-source ecosystem:
+Shrike's presense in the broader open-source ecosystem:
 
 | Platform | Description | Link |
 |----------|-------------|------|
