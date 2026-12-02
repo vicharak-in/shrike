@@ -1,9 +1,23 @@
 from machine import UART, Pin
+import sys
 import time
 
-# Initialize UART0 (TX=GPIO0, RX=GPIO1)
-uart = UART(0, baudrate=115200, tx=Pin(0), rx=Pin(1))
+# Platform config: UART id and FPGA link pins for each board family.
+# "esp32" = Shrike-fi (ESP32-S3), "rp2" = Shrike-Lite (RP2040) / Shrike (RP2350)
+PLATFORM_CONFIG = {
+    "esp32": {"uart_id": 1, "tx": 13, "rx": None},
+    "rp2": {"uart_id": 0, "tx": 0, "rx": 1},
+}
 
+if sys.platform not in PLATFORM_CONFIG:
+    raise RuntimeError("Unsupported platform: " + sys.platform)
+
+config = PLATFORM_CONFIG[sys.platform]
+uart_pins = {"tx": Pin(config["tx"])}
+if config["rx"] is not None:
+    uart_pins["rx"] = Pin(config["rx"])
+
+uart = UART(config["uart_id"], baudrate=115200, **uart_pins)
 def send_value(value):
     # Send raw byte over UART
     uart.write(bytes([value]))
