@@ -1,98 +1,82 @@
 (shrike_cli_guide)=
 
-# User guide to access and use shrike from your terminal(CLI)
+# Using Shrike from the Terminal
 
-If you are anything like our team at [vicharak](https://vicharak.in) and you don't want to move away from the terminal. We have got you cover here is a quick guide for accessing and using shrike from terminal (CLI). 
+Use MicroPython’s `mpremote` tool to run programs and copy files to Shrike.
 
-To do so we will be using mpremote feature of micro-python.
-
-Before getting started with accessing the shrike over terminal you should upload the shrike uf2 board read first two steps from [this](./getting_started.md) guide to learn how to. 
-
-Now we are assuming that you have done those two steps lets connect with shrike over terminal.
-
-We will follow these steps 
+Before you begin, install the Shrike MicroPython firmware and download the LED blink bitstream as described in [Getting Started](./getting_started.md).
 
 
-### 1. Getting the Py-env and mpremote
+## 1. Install mpremote
 
-Mpremote is a python package and we will have to use pip to install it thus we need to a py virtual env. (if you already have one use that).
-
-Or to setup a python Env read [this](https://docs.python.org/3/library/venv.html) and then activate it . 
-
-Now that your v-env is activated we will get mpremote in the env. To do so run this command 
+Activate a [Python virtual environment](https://docs.python.org/3/library/venv.html) and install mpremote:
 
 ```
     pip install mpremote 
 ```
-if everything run's without error you have successfully got all the tools to access shrike over terminal however if you face issues then google it or ask in our discord. 
 
-Now lets blink led from the terminal 
+## 2. Blink the MCU LED
 
-### 2. Blinking the CPU led 
+First blink the LED connected to the RP2040/RP2350. Later you’ll load a bitstream to blink the FPGA LED.
 
-To check out how mpremote works we will first blink the led connected to rp2040/rp2350 and then we will flash blink_led bitstream on fpga.
-
-To blink a led on rp2040/rp2350 the python script looks like this save this as a test_led.py file on your pc.
+Save this MicroPython script as `test_led.py` on your computer:
 
 ```
 from machine import Pin
 import time
 
-led = Pin(4, Pin.OUT)  # onboard LED on GPIO 25
+led = Pin(4, Pin.OUT)  # Onboard MCU LED
 
 while True:
-led.toggle()   # switch state
-time.sleep(0.5)
+    led.toggle()
+    time.sleep(0.5)
 ```
-then we can run this file using the command 
+Run the file from your terminal:
 ```
     mpremote run test_led.py
 ```
 
-if you have multiple shrike or rp2040 connected then you need to specify the port number of the board you want to programme something like 
+If several boards are connected, specify the serial port:
 
 ```
     mpremote connect port:<port path> run test_led.py
 ```
-you should see the led blinking on shrike.
+The MCU LED should blink.
 
-You can also access the REPL on the rp2040 by running 
+To open the interactive MicroPython prompt (REPL), run:
 
 ```
     mpremote 
 ```
-now you can python one line at a time. 
+You can now enter Python commands one line at a time.
 
-### 3. Uploading the bitstream to the shrike.
+## 3. Upload the bitstream
 
-To flash the fpga with bitstream we need to first upload it to the rp2040 to do that we need to simply run the cp command of mpremote. The bitstream file could be found [here](https://github.com/vicharak-in/shrike/tree/main/test/bitstreams/) get the one corresponding to your board version. 
+Download `led_blink.bin` for your board revision from the [test bitstreams](https://github.com/vicharak-in/shrike/tree/main/test/bitstreams/). Copy it to the board:
 
 ```
-    mpremote cp blink_led.bin : 
+    mpremote cp led_blink.bin :
 ```
-do not forget the : in the end . Now just run the cmd below to check if the file is copied or not
+The trailing colon selects the connected board. List its files to confirm the transfer:
 ```
     mpremote ls 
 ```
-lets flash that bitstream to the fpga now.
 
 
-### 4. Flashing the fpga 
+## 4. Configure the FPGA
 
-To flash the uploaded bitstream we need to execute this python script 
+Run this script on the board:
 
 ```
 import shrike
 
-#shrike.flash("<bitstream_name>.bin")
-# in our case that is 
 
-shrike.flash("blink_led.bin")
+shrike.flash("led_blink.bin")
 ```
-now you can run this cmd as mentioned in step 2 or you can open the repl and type the python script one by one.
+Use `mpremote run` as in step 2, or enter the lines at the MicroPython prompt.
 
-Onces the fpga is flashed you should see the led connected to fpga blinking.
+The FPGA LED should blink.
 
-The mpremote has a lot more features as well you can check them all out in there guide [here](https://docs.micropython.org/en/latest/reference/mpremote.html#).
+See the [mpremote reference](https://docs.micropython.org/en/latest/reference/mpremote.html) for more commands.
 
-Will also suggest reading this [discussion](https://github.com/orgs/micropython/discussions/9096). 
+See also the [MicroPython community discussion](https://github.com/orgs/micropython/discussions/9096).

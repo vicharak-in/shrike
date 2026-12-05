@@ -21,9 +21,9 @@
 <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
 <meta content="#030711" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Setting Up the tools for Shrike | Shrike Documentation</title>
-<meta content="Setting Up the tools for Shrike | Shrike Documentation" property="og:title"/>
-<meta content="Setting Up the tools for Shrike | Shrike Documentation" name="twitter:title"/>
+<title>Setting Up the Tools for Shrike | Shrike Documentation</title>
+<meta content="Setting Up the Tools for Shrike | Shrike Documentation" property="og:title"/>
+<meta content="Setting Up the Tools for Shrike | Shrike Documentation" name="twitter:title"/>
 <link href="_static/pygments.css?v=e72c8e07" rel="stylesheet" type="text/css"/>
 <link href="_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
 <link href="_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
@@ -110,68 +110,62 @@
 <path d="M240 856h120V616h240v240h120V496L480 316 240 496v360Zm-80 80V456l320-240 320 240v480H520V696h-80v240H160Zm320-350Z"></path>
 </svg>
 </a>
-<div class="mr-1">/</div><span aria-current="page" class="font-medium text-foreground overflow-hidden text-ellipsis whitespace-nowrap">Setting Up the tools for Shrike</span>
+<div class="mr-1">/</div><span aria-current="page" class="font-medium text-foreground overflow-hidden text-ellipsis whitespace-nowrap">Setting Up the Tools for Shrike</span>
 </nav>
 <div id="content" role="main">
 <section id="setting-up-the-tools-for-shrike">
-<span id="tools-setup-guide"></span><h1>Setting Up the tools for Shrike<a class="headerlink" href="#setting-up-the-tools-for-shrike" title="Link to this heading">¶</a></h1>
-<p>The shrike  features Reneasas Forge FPGA SLG47910 1120 Luts FPGA and RP2040/RP2350 microcontroller from Raspberry Pi.</p>
-<p>To work with Shrike you will need these 2 software.</p>
+<span id="tools-setup-guide"></span><h1>Setting Up the Tools for Shrike<a class="headerlink" href="#setting-up-the-tools-for-shrike" title="Link to this heading">¶</a></h1>
+<p>Shrike boards pair a Renesas SLG47910 ForgeFPGA with a host microcontroller.</p>
+<p>Install these two tools on your computer:</p>
 <ol class="arabic simple">
-<li><p>Go Configure Software Hub (For Fpga Development)</p></li>
-<li><p>Thonny IDE (For MCU).</p></li>
+<li><p>Go Configure Software Hub for FPGA development</p></li>
+<li><p>Thonny IDE for working with MicroPython on the microcontroller</p></li>
 </ol>
-<p>We will install these software on you host machine (computer) one by one.</p>
 <section id="setting-up-the-go-configure-software-hub">
 <h2>1. Setting Up the Go Configure Software Hub<a class="headerlink" href="#setting-up-the-go-configure-software-hub" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#setting-up-the-go-configure-software-hub'">¶</a></h2>
-<p>Go configure software hub is a free to use tool from renesas however you would need to create a account and login on there website .</p>
-<p>Follow these step to get the software.</p>
+<p>Renesas provides Go Configure Software Hub free of charge. You need a Renesas account to download it.</p>
 <ol class="arabic">
-<li><p>Open the Go Configure Software Hub page on browser of you choice. The page is linked <a class="reference external" href="https://www.renesas.com/en/software-tool/go-configure-software-hub">here</a>.
-If this link is not working then google search the keywords “ renesas go configure hub “ and open the first link. You should land here.</p>
+<li><p>Open the <a class="reference external" href="https://www.renesas.com/en/software-tool/go-configure-software-hub">Go Configure Software Hub download page</a>.</p>
 <div align="center">
 <a class="reference internal image-reference" href="_images/goconfig_landing_page.png"><img alt="Go Configure Software Hub" src="_images/goconfig_landing_page.png" style="width: 80%;"/>
 </a>
 </div>
 </li>
-<li><p>Navigate on the page and click on the link respective to your operating software.</p>
+<li><p>Select the download for your operating system.</p>
 <div align="center">
 <a class="reference internal image-reference" href="_images/software_OS.png"><img alt="Go Configure Software Hub" src="_images/software_OS.png" style="width: 80%;"/>
 </a>
 </div>
 </li>
-<li><p>Now it will be asked for you to login or Register. We will have to Register click on the Register button.</p>
+<li><p>Sign in or select <strong>Register</strong> to create an account.</p>
 <div align="center">
 <a class="reference internal image-reference" href="_images/renesas_login.png"><img alt="Go Configure Software Hub" src="_images/renesas_login.png" style="width: 80%;"/>
 </a>
 </div>
 </li>
-<li><p>Fill all the details here and there would be a email verification and after that your account is good to go.</p>
+<li><p>If you registered, complete the form and verify your email address.</p>
 <div align="center">
 <a class="reference internal image-reference" href="_images/renesas_register.png"><img alt="Go Configure Software Hub" src="_images/renesas_register.png" style="width: 80%;"/>
 </a>
 </div>
 </li>
-<li><p>Now to this the software page again and click the software link however this time login in with the generated credentials and you the software should start getting downloading if not click on the link onces again.</p></li>
-<li><p>Now install the software on my computer.</p></li>
+<li><p>Return to the download page and sign in. If the download does not start automatically, select the link again.</p></li>
+<li><p>Run the installer on your computer.</p></li>
 </ol>
-<p>Congratulations you are one step near to FPGA Development.</p>
 </section>
 <section id="setting-up-thonny-ide">
 <h2>2. Setting up Thonny IDE<a class="headerlink" href="#setting-up-thonny-ide" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#setting-up-thonny-ide'">¶</a></h2>
-<p>To work with RP2350/RP2040/ESP32-S3 side we will need thonny IDE it’s officially recommended by the Raspberry pi.</p>
-<p>Follow these steps get Thonny on you computer.</p>
+<p>Use Thonny to run MicroPython programs on the board’s microcontroller.</p>
 <ol class="arabic">
-<li><p>Visit the offical website linked <a class="reference external" href="https://thonny.org/">here</a> or just search “thonny” and open first link on search engine.</p>
+<li><p>Visit the <a class="reference external" href="https://thonny.org/">Thonny website</a>.</p>
 <div align="center">
-<a class="reference internal image-reference" href="_images/thonny.png"><img alt="Go Configure Software Hub" src="_images/thonny.png" style="width: 80%;"/>
+<a class="reference internal image-reference" href="_images/thonny.png"><img alt="Thonny download page" src="_images/thonny.png" style="width: 80%;"/>
 </a>
 </div>
 </li>
-<li><p>Download the thonny for your OS.</p></li>
+<li><p>Download and install the version for your operating system.</p></li>
 </ol>
-<p>Note : if you are on Debian, Raspbian, Ubuntu, Mint just Run <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">thonny</span></code> and you will be good to go.</p>
-<p>Congratulations you now have all the tools that you require for developing with shrike.</p>
+<p>On Debian, Raspbian, Ubuntu, or Mint, you can install Thonny with <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">thonny</span></code>.</p>
 </section>
 </section>
 </div><div class="flex justify-between items-center pt-6 mt-12 border-t border-border gap-4">

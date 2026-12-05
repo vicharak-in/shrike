@@ -21,9 +21,9 @@
 <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
 <meta content="#030711" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Comparing the computing time of RP2040 to the FORGE FPGA SLG47910 | Shrike Documentation</title>
-<meta content="Comparing the computing time of RP2040 to the FORGE FPGA SLG47910 | Shrike Documentation" property="og:title"/>
-<meta content="Comparing the computing time of RP2040 to the FORGE FPGA SLG47910 | Shrike Documentation" name="twitter:title"/>
+<title>Comparing Fibonacci runtimes on the RP2040 and SLG47910 FPGA | Shrike Documentation</title>
+<meta content="Comparing Fibonacci runtimes on the RP2040 and SLG47910 FPGA | Shrike Documentation" property="og:title"/>
+<meta content="Comparing Fibonacci runtimes on the RP2040 and SLG47910 FPGA | Shrike Documentation" name="twitter:title"/>
 <link href="_static/pygments.css?v=e72c8e07" rel="stylesheet" type="text/css"/>
 <link href="_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
 <link href="_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
@@ -108,21 +108,20 @@
 <path d="M240 856h120V616h240v240h120V496L480 316 240 496v360Zm-80 80V456l320-240 320 240v480H520V696h-80v240H160Zm320-350Z"></path>
 </svg>
 </a>
-<div class="mr-1">/</div><span aria-current="page" class="font-medium text-foreground overflow-hidden text-ellipsis whitespace-nowrap">Comparing the computing time of RP2040 to the FORGE FPGA SLG47910</span>
+<div class="mr-1">/</div><span aria-current="page" class="font-medium text-foreground overflow-hidden text-ellipsis whitespace-nowrap">Comparing Fibonacci runtimes on the RP2040 and SLG47910 FPGA</span>
 </nav>
 <div id="content" role="main">
-<section id="comparing-the-computing-time-of-rp2040-to-the-forge-fpga-slg47910">
-<h1>Comparing the computing time of RP2040 to the FORGE FPGA SLG47910<a class="headerlink" href="#comparing-the-computing-time-of-rp2040-to-the-forge-fpga-slg47910" title="Link to this heading">¶</a></h1>
-<p>In the project We have tried to compare the computing of FPGA with The RP2040 MCU. The Compute is to calculate the first 100 elements of the Fibonacci Sequence .
-The nature of this task in sequential it will iterate a for loop 100 times.</p>
-<p>The Project could be found here <a class="reference external" href="https://github.com/vicharak-in/shrike/tree/794a7d25827e05db31fe0e50e0069f86ef372e7a/Projects/fibonaci_fpga">Fibonaci_FPGA</a> (removed from the repository in the October 2025 cleanup; the link points to the last version)</p>
-<p>This test is consist of two part:</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">1. MicroPython Programme for RP2040.
-</span><span id="line-2">2. FPGA Project to be Exicuted on SLG47910 Forge FPGA.
-</span></code></pre></div>
-</div>
-<section id="run-time-comparison-table">
-<h2>Run Time Comparison Table<a class="headerlink" href="#run-time-comparison-table" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#run-time-comparison-table'">¶</a></h2>
+<section id="comparing-fibonacci-runtimes-on-the-rp2040-and-slg47910-fpga">
+<h1>Comparing Fibonacci runtimes on the RP2040 and SLG47910 FPGA<a class="headerlink" href="#comparing-fibonacci-runtimes-on-the-rp2040-and-slg47910-fpga" title="Link to this heading">¶</a></h1>
+<p>This benchmark calculates the first 100 elements of the Fibonacci sequence on each device. The computation is sequential and runs for 100 iterations.</p>
+<p>The <a class="reference external" href="https://github.com/vicharak-in/shrike/tree/794a7d25827e05db31fe0e50e0069f86ef372e7a/Projects/fibonaci_fpga">archived Fibonacci project</a> shows the last version before its removal in October 2025.</p>
+<p>The test has two implementations:</p>
+<ol class="arabic simple">
+<li><p>A MicroPython program for the RP2040.</p></li>
+<li><p>An FPGA design for the SLG47910 ForgeFPGA.</p></li>
+</ol>
+<section id="runtime-comparison">
+<h2>Runtime comparison<a class="headerlink" href="#runtime-comparison" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#runtime-comparison'">¶</a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Platform</p></th>
@@ -142,12 +141,12 @@ The nature of this task in sequential it will iterate a for loop 100 times.</p>
 </tbody>
 </table>
 </section>
-<section id="la-output-for-the-fpga-implmentation">
-<h2>LA Output for the FPGA Implmentation<a class="headerlink" href="#la-output-for-the-fpga-implmentation" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#la-output-for-the-fpga-implmentation'">¶</a></h2>
-<p><img alt="alt text" src="images/Screenshot%20(1320).png"/></p>
+<section id="logic-analyzer-output-for-the-fpga">
+<h2>Logic analyzer output for the FPGA<a class="headerlink" href="#logic-analyzer-output-for-the-fpga" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#logic-analyzer-output-for-the-fpga'">¶</a></h2>
+<p><img alt="FPGA timing trace" src="_images/fibonacci_timing.png"/></p>
 </section>
-<section id="terminal-output-for-rp2040">
-<h2>Terminal OutPut for RP2040<a class="headerlink" href="#terminal-output-for-rp2040" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#terminal-output-for-rp2040'">¶</a></h2>
+<section id="terminal-output-for-the-rp2040">
+<h2>Terminal output for the RP2040<a class="headerlink" href="#terminal-output-for-the-rp2040" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#terminal-output-for-the-rp2040'">¶</a></h2>
 <p><img alt="alt text" src="_images/image.png"/></p>
 </section>
 </section>
@@ -155,9 +154,9 @@ The nature of this task in sequential it will iterate a for loop 100 times.</p>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
-<li><a :data-current="activeSection === '#run-time-comparison-table'" class="reference internal" href="#run-time-comparison-table">Run Time Comparison Table</a></li>
-<li><a :data-current="activeSection === '#la-output-for-the-fpga-implmentation'" class="reference internal" href="#la-output-for-the-fpga-implmentation">LA Output for the FPGA Implmentation</a></li>
-<li><a :data-current="activeSection === '#terminal-output-for-rp2040'" class="reference internal" href="#terminal-output-for-rp2040">Terminal OutPut for RP2040</a></li>
+<li><a :data-current="activeSection === '#runtime-comparison'" class="reference internal" href="#runtime-comparison">Runtime comparison</a></li>
+<li><a :data-current="activeSection === '#logic-analyzer-output-for-the-fpga'" class="reference internal" href="#logic-analyzer-output-for-the-fpga">Logic analyzer output for the FPGA</a></li>
+<li><a :data-current="activeSection === '#terminal-output-for-the-rp2040'" class="reference internal" href="#terminal-output-for-the-rp2040">Terminal output for the RP2040</a></li>
 </ul>
 </div>
 </aside>

@@ -31,7 +31,7 @@
 <link href="search.html" rel="search" title="Search"/>
 <link href="genindex.html" rel="index" title="Index"/>
 <link href="hardware_overview.html" rel="next" title="Shrike - Hardware Overview"/>
-<link href="index.html" rel="prev" title="Welcome to Shrike documentation!"/>
+<link href="index.html" rel="prev" title="Welcome to the Shrike documentation!"/>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -116,18 +116,18 @@
 <section id="introduction-to-shrike-project">
 <span id="introduction"></span><h1>Introduction to Shrike Project<a class="headerlink" href="#introduction-to-shrike-project" title="Link to this heading">¶</a></h1>
 <p>Hello! So you’ve got the <strong>Shrike</strong> - nice!</p>
-<p>Before we explain how programming works on Shrike, it’s important to understand what Shrike actually is and how it differs from all kind of other embedded development boards.</p>
-<p>These points will give you the right foundation, especially if you are new to electronics or computing systems. If you already know the basics of microcontroller, FPGAs, and embedded systems, you can skip this introduction and jump directly into the programming section.</p>
+<p>Before we explain how programming works on Shrike, it’s important to understand what Shrike actually is and how it differs from other embedded development boards.</p>
+<p>These points will give you the right foundation, especially if you are new to electronics or computing systems. If you already know the basics of microcontrollers, FPGAs, and embedded systems, you can skip this introduction and jump directly into the programming section.</p>
 <p>Shrike is special because it combines two worlds on a single board:</p>
 <p> <strong>A Microcontroller (MCU)</strong> — Raspberry Pi’s RP2350/RP2040 (Shrike &amp; Shrike-lite) or ESP32-S3 (Shrike-fi)</p>
 <p> <strong>An FPGA (Field-Programmable Gate Array)</strong></p>
-<p>You can write software for the micro-controller and create digital circuits on the FPGA, and then let them work together to build powerful and fun projects. If you’re curious to learn more about FPGAs, you can read about them from resources listed <a class="reference internal" href="reading_list.html"><span class="std std-doc">here</span></a>.</p>
-<p>In Shrike, the micro-controller is connected to the FPGA through an SPI bus. The SPI bus is used for two main purposes:</p>
-<p> 1. <strong>Configuring the FPGA</strong> - loading the bitstream into the FPGA via the RP2040/RP2350.</p>
+<p>You can write software for the microcontroller and create digital circuits on the FPGA, and then let them work together to build powerful and fun projects. If you’re curious to learn more about FPGAs, you can read about them in the <a class="reference internal" href="reading_list.html"><span class="std std-doc">reading list</span></a>.</p>
+<p>In Shrike, the microcontroller is connected to the FPGA through an SPI bus. The SPI bus is used for two main purposes:</p>
+<p> 1. <strong>Configuring the FPGA</strong> - loading the bitstream into the FPGA via the host microcontroller.</p>
 <p> 2. <strong>Communication</strong> - between the microcontroller and the FPGA.</p>
-<p>While your program is running on the micro-controller, you can configure the FPGA at any time to perform specific tasks. Not only that, once the FPGA is programmed, it can also communicate with the MCU back and forth.</p>
+<p>While your program is running on the microcontroller, you can configure the FPGA at any time to perform specific tasks. Not only that, once the FPGA is programmed, it can also communicate with the MCU back and forth.</p>
 <p>The beauty of this setup is that you can reprogram the FPGA an unlimited number of times, and that’s exactly where reconfigurable computing comes to life.</p>
-<p>As discussed earlier, we’ll need to learn how compilation works for both systems: the FPGA and the micro-controller .</p>
+<p>As discussed earlier, we’ll need to learn how compilation works for both systems: the FPGA and the microcontroller.</p>
 <p>The binary files that the FPGA understands are called <strong>bitstreams</strong>.</p>
 <p>Follow the guide here to learn how to generate a bitstream for the FPGA:
 <a class="reference external" href="https://vicharak-in.github.io/shrike/generating_your_first_bitstream.html">Generating Your First Bitstream</a></p>
@@ -141,7 +141,7 @@
 <svg class="mr-2 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
 <polyline points="15 18 9 12 15 6"></polyline>
 </svg>
-        Welcome to Shrike documentation!
+        Welcome to the Shrike documentation!
       </a>
 </div>
 <div class="ml-auto">

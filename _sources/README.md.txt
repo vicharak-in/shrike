@@ -1,13 +1,6 @@
-# Welcome to Shrike Documentation 
+# Shrike Documentation
 
-## NOTE: 
-
-*A more beautiful compiled version of this documentation is available [here](https://vicharak-in.github.io/shrike/), suggest to use it,if you don't hate sphinx.* 
-
-Hello its great to see that you have got shrike dev Board . Now that you have the hardware you can follow the guides we have created and gets your hand's dirty with real hardware. 
-
-For a bit clarification and to insure there is no confusion please follow this Index (Read from 1 to 10).
-
+Browse the [compiled documentation](https://vicharak-in.github.io/shrike/) or follow the guides below in order.
 
  1. [Hardware Overview](./hardware_overview.md)
  2. [Getting Started](./getting_started.md) 
@@ -16,13 +9,13 @@ For a bit clarification and to insure there is no confusion please follow this I
  5. [Verilog Style Guide](./verilog_style_guide.md)
  6. [Shrike Pinout](./shrike_pinouts.md)
 
-##### Optional (but interesting) 
+## Optional guide
 
  7. [CLI Guide](./shrike_cli_guide.md)
 
 
 
- These guide are made for aiding you in learning journey however onces you done go through these to get more in depth info. 
+For more detail on the FPGA and its tools, see the Renesas guides below.
 
  * [Forge FPGA SLG47910 Datasheet](https://www.renesas.com/en/document/dst/slg47910-datasheet?r=25546631) 
  * [Go Configure Forge FPGA Workshop](https://www.renesas.com/en/document/gde/forgefpga-workshop-user-guide?r=25546631)

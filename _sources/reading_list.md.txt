@@ -1,7 +1,7 @@
 (reading_list)=
 # Reading List
 
-This is a compilation of the resources and references suggested for Shrike and FPGA in General across the web. 
+These resources cover Shrike, Verilog, and FPGA development.
  
 ## 1. Learning Resources 
  
@@ -13,7 +13,7 @@ This is a compilation of the resources and references suggested for Shrike and F
 6. [ZipCpu](https://zipcpu.com/)
 7. [Project F](https://projectf.io/)
 8. [Verilog Pro](https://www.verilogpro.com/)
-9. [AISC WORLD Verilog Tutorials ](https://www.asic-world.com/verilog/veritut.html)
+9. [ASIC World Verilog Tutorials](https://www.asic-world.com/verilog/veritut.html)
 10. [Lawrie FPGA Tutorials](https://lawrie.github.io/blackicemxbook/)
 11. [Lut4](https://lut4.com/) 
 

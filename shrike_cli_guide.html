@@ -21,9 +21,9 @@
 <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
 <meta content="#030711" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>User guide to access and use shrike from your terminal(CLI) | Shrike Documentation</title>
-<meta content="User guide to access and use shrike from your terminal(CLI) | Shrike Documentation" property="og:title"/>
-<meta content="User guide to access and use shrike from your terminal(CLI) | Shrike Documentation" name="twitter:title"/>
+<title>Using Shrike from the Terminal | Shrike Documentation</title>
+<meta content="Using Shrike from the Terminal | Shrike Documentation" property="og:title"/>
+<meta content="Using Shrike from the Terminal | Shrike Documentation" name="twitter:title"/>
 <link href="_static/pygments.css?v=e72c8e07" rel="stylesheet" type="text/css"/>
 <link href="_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
 <link href="_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
@@ -31,7 +31,7 @@
 <link href="search.html" rel="search" title="Search"/>
 <link href="genindex.html" rel="index" title="Index"/>
 <link href="examples.html" rel="next" title="Shrike Examples"/>
-<link href="shrike_pinouts.html" rel="prev" title="Shrike Dev Board Pin Outs"/>
+<link href="shrike_pinouts.html" rel="prev" title="Shrike Board Pinouts"/>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -110,83 +110,73 @@
 <path d="M240 856h120V616h240v240h120V496L480 316 240 496v360Zm-80 80V456l320-240 320 240v480H520V696h-80v240H160Zm320-350Z"></path>
 </svg>
 </a>
-<div class="mr-1">/</div><span aria-current="page" class="font-medium text-foreground overflow-hidden text-ellipsis whitespace-nowrap">User guide to access and use shrike from your terminal(CLI)</span>
+<div class="mr-1">/</div><span aria-current="page" class="font-medium text-foreground overflow-hidden text-ellipsis whitespace-nowrap">Using Shrike from the Terminal</span>
 </nav>
 <div id="content" role="main">
-<section id="user-guide-to-access-and-use-shrike-from-your-terminal-cli">
-<span id="shrike-cli-guide"></span><h1>User guide to access and use shrike from your terminal(CLI)<a class="headerlink" href="#user-guide-to-access-and-use-shrike-from-your-terminal-cli" title="Link to this heading">¶</a></h1>
-<p>If you are anything like our team at <a class="reference external" href="https://vicharak.in">vicharak</a> and you don’t want to move away from the terminal. We have got you cover here is a quick guide for accessing and using shrike from terminal (CLI).</p>
-<p>To do so we will be using mpremote feature of micro-python.</p>
-<p>Before getting started with accessing the shrike over terminal you should upload the shrike uf2 board read first two steps from <a class="reference internal" href="getting_started.html"><span class="std std-doc">this</span></a> guide to learn how to.</p>
-<p>Now we are assuming that you have done those two steps lets connect with shrike over terminal.</p>
-<p>We will follow these steps</p>
-<section id="getting-the-py-env-and-mpremote">
-<h2>1. Getting the Py-env and mpremote<a class="headerlink" href="#getting-the-py-env-and-mpremote" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#getting-the-py-env-and-mpremote'">¶</a></h2>
-<p>Mpremote is a python package and we will have to use pip to install it thus we need to a py virtual env. (if you already have one use that).</p>
-<p>Or to setup a python Env read <a class="reference external" href="https://docs.python.org/3/library/venv.html">this</a> and then activate it .</p>
-<p>Now that your v-env is activated we will get mpremote in the env. To do so run this command</p>
+<section id="using-shrike-from-the-terminal">
+<span id="shrike-cli-guide"></span><h1>Using Shrike from the Terminal<a class="headerlink" href="#using-shrike-from-the-terminal" title="Link to this heading">¶</a></h1>
+<p>Use MicroPython’s <code class="docutils literal notranslate"><span class="pre">mpremote</span></code> tool to run programs and copy files to Shrike.</p>
+<p>Before you begin, install the Shrike MicroPython firmware and download the LED blink bitstream as described in <a class="reference internal" href="getting_started.html"><span class="std std-doc">Getting Started</span></a>.</p>
+<section id="install-mpremote">
+<h2>1. Install mpremote<a class="headerlink" href="#install-mpremote" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#install-mpremote'">¶</a></h2>
+<p>Activate a <a class="reference external" href="https://docs.python.org/3/library/venv.html">Python virtual environment</a> and install mpremote:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">    <span class="n">pip</span> <span class="n">install</span> <span class="n">mpremote</span> 
 </span></code></pre></div>
 </div>
-<p>if everything run’s without error you have successfully got all the tools to access shrike over terminal however if you face issues then google it or ask in our discord.</p>
-<p>Now lets blink led from the terminal</p>
 </section>
-<section id="blinking-the-cpu-led">
-<h2>2. Blinking the CPU led<a class="headerlink" href="#blinking-the-cpu-led" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#blinking-the-cpu-led'">¶</a></h2>
-<p>To check out how mpremote works we will first blink the led connected to rp2040/rp2350 and then we will flash blink_led bitstream on fpga.</p>
-<p>To blink a led on rp2040/rp2350 the python script looks like this save this as a test_led.py file on your pc.</p>
+<section id="blink-the-mcu-led">
+<h2>2. Blink the MCU LED<a class="headerlink" href="#blink-the-mcu-led" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#blink-the-mcu-led'">¶</a></h2>
+<p>First blink the LED connected to the RP2040/RP2350. Later you’ll load a bitstream to blink the FPGA LED.</p>
+<p>Save this MicroPython script as <code class="docutils literal notranslate"><span class="pre">test_led.py</span></code> on your computer:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">from</span><span class="w"> </span><span class="nn">machine</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pin</span>
 </span><span id="line-2"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 </span><span id="line-3">
-</span><span id="line-4"><span class="n">led</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span>  <span class="c1"># onboard LED on GPIO 25</span>
+</span><span id="line-4"><span class="n">led</span> <span class="o">=</span> <span class="n">Pin</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">Pin</span><span class="o">.</span><span class="n">OUT</span><span class="p">)</span>  <span class="c1"># Onboard MCU LED</span>
 </span><span id="line-5">
 </span><span id="line-6"><span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-</span><span id="line-7"><span class="n">led</span><span class="o">.</span><span class="n">toggle</span><span class="p">()</span>   <span class="c1"># switch state</span>
-</span><span id="line-8"><span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+</span><span id="line-7">    <span class="n">led</span><span class="o">.</span><span class="n">toggle</span><span class="p">()</span>
+</span><span id="line-8">    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
-<p>then we can run this file using the command</p>
+<p>Run the file from your terminal:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">    <span class="n">mpremote</span> <span class="n">run</span> <span class="n">test_led</span><span class="o">.</span><span class="n">py</span>
 </span></code></pre></div>
 </div>
-<p>if you have multiple shrike or rp2040 connected then you need to specify the port number of the board you want to programme something like</p>
+<p>If several boards are connected, specify the serial port:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">    <span class="n">mpremote</span> <span class="n">connect</span> <span class="n">port</span><span class="p">:</span><span class="o">&lt;</span><span class="n">port</span> <span class="n">path</span><span class="o">&gt;</span> <span class="n">run</span> <span class="n">test_led</span><span class="o">.</span><span class="n">py</span>
 </span></code></pre></div>
 </div>
-<p>you should see the led blinking on shrike.</p>
-<p>You can also access the REPL on the rp2040 by running</p>
+<p>The MCU LED should blink.</p>
+<p>To open the interactive MicroPython prompt (REPL), run:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">    <span class="n">mpremote</span> 
 </span></code></pre></div>
 </div>
-<p>now you can python one line at a time.</p>
+<p>You can now enter Python commands one line at a time.</p>
 </section>
-<section id="uploading-the-bitstream-to-the-shrike">
-<h2>3. Uploading the bitstream to the shrike.<a class="headerlink" href="#uploading-the-bitstream-to-the-shrike" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#uploading-the-bitstream-to-the-shrike'">¶</a></h2>
-<p>To flash the fpga with bitstream we need to first upload it to the rp2040 to do that we need to simply run the cp command of mpremote. The bitstream file could be found <a class="reference external" href="https://github.com/vicharak-in/shrike/tree/main/test/bitstreams/">here</a> get the one corresponding to your board version.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">    <span class="n">mpremote</span> <span class="n">cp</span> <span class="n">blink_led</span><span class="o">.</span><span class="n">bin</span> <span class="p">:</span> 
+<section id="upload-the-bitstream">
+<h2>3. Upload the bitstream<a class="headerlink" href="#upload-the-bitstream" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#upload-the-bitstream'">¶</a></h2>
+<p>Download <code class="docutils literal notranslate"><span class="pre">led_blink.bin</span></code> for your board revision from the <a class="reference external" href="https://github.com/vicharak-in/shrike/tree/main/test/bitstreams/">test bitstreams</a>. Copy it to the board:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">    <span class="n">mpremote</span> <span class="n">cp</span> <span class="n">led_blink</span><span class="o">.</span><span class="n">bin</span> <span class="p">:</span>
 </span></code></pre></div>
 </div>
-<p>do not forget the : in the end . Now just run the cmd below to check if the file is copied or not</p>
+<p>The trailing colon selects the connected board. List its files to confirm the transfer:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">    <span class="n">mpremote</span> <span class="n">ls</span> 
 </span></code></pre></div>
 </div>
-<p>lets flash that bitstream to the fpga now.</p>
 </section>
-<section id="flashing-the-fpga">
-<h2>4. Flashing the fpga<a class="headerlink" href="#flashing-the-fpga" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#flashing-the-fpga'">¶</a></h2>
-<p>To flash the uploaded bitstream we need to execute this python script</p>
+<section id="configure-the-fpga">
+<h2>4. Configure the FPGA<a class="headerlink" href="#configure-the-fpga" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#configure-the-fpga'">¶</a></h2>
+<p>Run this script on the board:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="kn">import</span><span class="w"> </span><span class="nn">shrike</span>
 </span><span id="line-2">
-</span><span id="line-3"><span class="c1">#shrike.flash("&lt;bitstream_name&gt;.bin")</span>
-</span><span id="line-4"><span class="c1"># in our case that is </span>
-</span><span id="line-5">
-</span><span id="line-6"><span class="n">shrike</span><span class="o">.</span><span class="n">flash</span><span class="p">(</span><span class="s2">"blink_led.bin"</span><span class="p">)</span>
+</span><span id="line-3">
+</span><span id="line-4"><span class="n">shrike</span><span class="o">.</span><span class="n">flash</span><span class="p">(</span><span class="s2">"led_blink.bin"</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
-<p>now you can run this cmd as mentioned in step 2 or you can open the repl and type the python script one by one.</p>
-<p>Onces the fpga is flashed you should see the led connected to fpga blinking.</p>
-<p>The mpremote has a lot more features as well you can check them all out in there guide <a class="reference external" href="https://docs.micropython.org/en/latest/reference/mpremote.html#">here</a>.</p>
-<p>Will also suggest reading this <a class="reference external" href="https://github.com/orgs/micropython/discussions/9096">discussion</a>.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">mpremote</span> <span class="pre">run</span></code> as in step 2, or enter the lines at the MicroPython prompt.</p>
+<p>The FPGA LED should blink.</p>
+<p>See the <a class="reference external" href="https://docs.micropython.org/en/latest/reference/mpremote.html">mpremote reference</a> for more commands.</p>
+<p>See also the <a class="reference external" href="https://github.com/orgs/micropython/discussions/9096">MicroPython community discussion</a>.</p>
 </section>
 </section>
 </div><div class="flex justify-between items-center pt-6 mt-12 border-t border-border gap-4">
@@ -195,7 +185,7 @@
 <svg class="mr-2 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
 <polyline points="15 18 9 12 15 6"></polyline>
 </svg>
-        Shrike Dev Board Pin Outs
+        Shrike Board Pinouts
       </a>
 </div>
 <div class="ml-auto">
@@ -209,10 +199,10 @@
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
-<li><a :data-current="activeSection === '#getting-the-py-env-and-mpremote'" class="reference internal" href="#getting-the-py-env-and-mpremote">1. Getting the Py-env and mpremote</a></li>
-<li><a :data-current="activeSection === '#blinking-the-cpu-led'" class="reference internal" href="#blinking-the-cpu-led">2. Blinking the CPU led</a></li>
-<li><a :data-current="activeSection === '#uploading-the-bitstream-to-the-shrike'" class="reference internal" href="#uploading-the-bitstream-to-the-shrike">3. Uploading the bitstream to the shrike.</a></li>
-<li><a :data-current="activeSection === '#flashing-the-fpga'" class="reference internal" href="#flashing-the-fpga">4. Flashing the fpga</a></li>
+<li><a :data-current="activeSection === '#install-mpremote'" class="reference internal" href="#install-mpremote">1. Install mpremote</a></li>
+<li><a :data-current="activeSection === '#blink-the-mcu-led'" class="reference internal" href="#blink-the-mcu-led">2. Blink the MCU LED</a></li>
+<li><a :data-current="activeSection === '#upload-the-bitstream'" class="reference internal" href="#upload-the-bitstream">3. Upload the bitstream</a></li>
+<li><a :data-current="activeSection === '#configure-the-fpga'" class="reference internal" href="#configure-the-fpga">4. Configure the FPGA</a></li>
 </ul>
 </div>
 </aside>

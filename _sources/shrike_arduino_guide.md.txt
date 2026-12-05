@@ -1,26 +1,20 @@
 (shrike_arduino_guide)=
 
-# Using Shrike With ArduinoIDE
+# Using Shrike with the Arduino IDE
 
-If you are someone who is familiar with arduino and its infrastructure and don't want to move away to micro-python no worries we have got you cover.
+Use the Arduino IDE to program the RP2040 or RP2350. To generate FPGA bitstreams, use Renesas Go Configure Software Hub.
 
-These are the steps you can follow make arduino IDE usable with shrike.
-
-Now before starting you should know that you will still need to use the Renesas Go configure software hub for generating firmware for fpga however all the other task can be done from arduino ide. 
-
-Now we will follow these steps to setup our arduino IDE for shrike. If you don't have arduino IDE already ,you can download it from [here](https://www.arduino.cc/en/software/) or if you are using linux(ubuntu)then just run 
+Download the [Arduino IDE](https://www.arduino.cc/en/software/). On Ubuntu, you can also install it with:
 ```
 sudo apt install arduino
 ```
 
-### Step 1. Adding the board support for RP2350/RP2040
+## Step 1. Adding the board support for RP2350/RP2040
 
-The Shrike has a on board RP2350/RP2040 has a host controller the Arduino IDE doesn't native support them however we can add the board support for the same. 
-It is quit straight forward we need to add this URL 
+Open **File → Preferences** and add this URL under **Additional Boards Manager URLs**:
 ```
 https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
 ``` 
-in the addition board URL section of arduino IDE which you can find in File->Preferences.
 
 <div align="center">
 
@@ -28,39 +22,37 @@ in the addition board URL section of arduino IDE which you can find in File->Pre
 
 </div>
 
-If you already have another board URL just add a "," between the two URL's.
+If another URL is already listed, separate the URLs with a comma.
 
-These board support had been created by [earlephilhower](https://github.com/earlephilhower) and you can check out github [repository](https://github.com/earlephilhower/arduino-pico) for more details.
+See the [Arduino-Pico repository](https://github.com/earlephilhower/arduino-pico) for details about the board package.
 
-After adding the URL go to Tools->Boards->Board Manager in the Arduino IDE. 
-Then search for pico and the board from Earle F. Philhower. 
+Open Boards Manager in the Arduino IDE.
+Search for **pico** and install the package by Earle F. Philhower.
 
 <div align="center">
 
  <img src="./images/shrike_arduino/board_manager.png" alt="ADD BOARD" width="90%">
 
 </div>
-Perfect we have successfully add the board support for the RP2040/RP2350.
 
-### Step 2. Adding the Little-FS Tool 
+## Step 2. Adding the Little-FS Tool
 
-Now we need to add a Little-FS utility to bind a bin file (FPGA bitstream with code for Shrike). We can find the utility [here](https://github.com/earlephilhower/arduino-pico-littlefs-plugin/releases/) download the latest release ZIP. 
+Download the ZIP from the [PicoLittleFS releases](https://github.com/earlephilhower/arduino-pico-littlefs-plugin/releases/).
 
-Now we need to unzip and copy it to the tools directory in Arduino directory.
+Extract the ZIP into the tools folder of your Arduino sketchbook.
 
-In case of windows you will find the Arduino folder in C disk if you have not changed it during installation.
-In case of linux it would be available in your home directory. 
+On Windows, look for your Arduino sketchbook on the C: drive. On Linux, it is usually in your home directory.
 
-The directory/ folder  should look like this `<home_dir>/Arduino/tools/PicoLittleFS/tool/picolittlefs.jar`
+The installed file should be at `tools/PicoLittleFS/tool/picolittlefs.jar` inside your sketchbook.
 
-Now you will need to restart the Arduino IDE and you should see the Pico Little FS tool like this in your Tools menu.
+Restart the Arduino IDE and look for PicoLittleFS in the Tools menu.
 
 
-For more details on the PicoLittleFS tool checkout this [repository](https://github.com/earlephilhower/arduino-pico-littlefs-plugin).
+For details, see the [PicoLittleFS repository](https://github.com/earlephilhower/arduino-pico-littlefs-plugin).
 
-### Step 3. Installing the Shrike Library 
+## Step 3. Installing the Shrike Library
 
-Now we need to add the Shrike Library in arduino to do so go to library manager in arduino IDE and search Shrike and install the Shrike library.
+Open Library Manager in the Arduino IDE and search for **Shrike**.
 
 <div align="center">
 
@@ -68,28 +60,24 @@ Now we need to add the Shrike Library in arduino to do so go to library manager 
 
 </div>
 
-Choose the first one names as Shrike and not the shrike flash library.
-We are almost done with the setup lets continue and blink en led on FPGA using the arduino IDE. 
+Install the library named **Shrike**.
 
-### Step 4. Programming the FPGA from ArduinoIDE
-Lets program out first bitstream to fpga using the arduino. We will be blinking an led.
+## Step 4. Programming the FPGA from the Arduino IDE
 
-StartArduino IDE and look for Shrike >- shrike_flash in the example section of IDE and then save it with a name of you choice and at a location of your choice. This will create a folder with the name, now in the folder/dir create a subfolder by name `data` keep the case and in mind. 
+Open **Shrike → shrike_flash** from the IDE examples and save a copy. Create a subfolder named `data` (lowercase) inside the saved sketch folder.
 
-Any bitstream that needs to be uploaded to the board should be placed in the folder. 
-We have already generated and hosted a bitstream to blink led [here](https://github.com/vicharak-in/shrike/blob/main/test/bitstreams/v1_4/led_blink.bin) save this bitstream to the data subfolder.
+Save the [LED blink bitstream](https://raw.githubusercontent.com/vicharak-in/shrike/main/test/bitstreams/v1_4/led_blink.bin) in that subfolder.
 
-Checkout guide to learn how to generate your own fpga design [here](./generating_your_first_bitstream.md).
+To build your own design, see [Generating Your First Bitstream](./generating_your_first_bitstream.md).
 
-Onces you have done this go to arduino and hit compile your compilation should finish without error if error occurs don't we have s discord hope on there. 
+Compile the sketch in the Arduino IDE.
 
-If the compilation has been done without any error then it's time to connect the board in boot mode " PRESS THE BOOT BUTTON WHILE CONNECTING THE BOARD WITH PC" ( this should be done only the first time of setting up if arduino are if you have programmed the board with any other way last time).
+For the first Arduino upload, or after programming the board with another tool, hold the boot button while connecting the board to your computer.
 
-And then hit upload on the board. 
+Upload the sketch.
 
-You should see the beautiful blue led blinking on board.
-
-Congratulation you have you arduino IDE and shrike ready to programmed using the Arduino infrastructure. 
+The blue FPGA LED should blink.
 
 
->Credit and Gratitude  to [earlephilhower](https://github.com/earlephilhower/) to creating the board support for RP2040/RP2350 in ArduinoIDE and the little FS tool. 
+
+> Thanks to [Earle Philhower](https://github.com/earlephilhower/) for the RP2040/RP2350 board support and the LittleFS tool.

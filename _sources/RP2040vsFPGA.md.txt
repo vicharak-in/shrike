@@ -1,27 +1,26 @@
-# Comparing the computing time of RP2040 to the FORGE FPGA SLG47910
+# Comparing Fibonacci runtimes on the RP2040 and SLG47910 FPGA
 
-In the project We have tried to compare the computing of FPGA with The RP2040 MCU. The Compute is to calculate the first 100 elements of the Fibonacci Sequence .
-The nature of this task in sequential it will iterate a for loop 100 times.
+This benchmark calculates the first 100 elements of the Fibonacci sequence on each device. The computation is sequential and runs for 100 iterations.
 
-The Project could be found here [Fibonaci_FPGA](https://github.com/vicharak-in/shrike/tree/794a7d25827e05db31fe0e50e0069f86ef372e7a/Projects/fibonaci_fpga) (removed from the repository in the October 2025 cleanup; the link points to the last version) 
+The [archived Fibonacci project](https://github.com/vicharak-in/shrike/tree/794a7d25827e05db31fe0e50e0069f86ef372e7a/Projects/fibonaci_fpga) shows the last version before its removal in October 2025.
 
-This test is consist of two part: 
+The test has two implementations:
 
-    1. MicroPython Programme for RP2040.
-    2. FPGA Project to be Exicuted on SLG47910 Forge FPGA.
+1. A MicroPython program for the RP2040.
+2. An FPGA design for the SLG47910 ForgeFPGA.
 
 
-### Run Time Comparison Table 
+## Runtime comparison
    | Platform    | Time Taken |  Frequency |
    | ----------- | -----------| -----------|
    | RP2040      | 1241 us    | 125 MHz     |
    | FPGA        | 3.7 us     | 50 MHz     |
 
 
- ### LA Output for the FPGA Implmentation 
+## Logic analyzer output for the FPGA
 
- ![alt text](<images/Screenshot (1320).png>)
+![FPGA timing trace](images/fibonacci_timing.png)
 
- ### Terminal OutPut for RP2040 
+## Terminal output for the RP2040
 
  ![alt text](images/image.png)

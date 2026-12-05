@@ -21,16 +21,16 @@
 <meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
 <meta content="#030711" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Shrike Dev Board Pin Outs | Shrike Documentation</title>
-<meta content="Shrike Dev Board Pin Outs | Shrike Documentation" property="og:title"/>
-<meta content="Shrike Dev Board Pin Outs | Shrike Documentation" name="twitter:title"/>
+<title>Shrike Board Pinouts | Shrike Documentation</title>
+<meta content="Shrike Board Pinouts | Shrike Documentation" property="og:title"/>
+<meta content="Shrike Board Pinouts | Shrike Documentation" name="twitter:title"/>
 <link href="_static/pygments.css?v=e72c8e07" rel="stylesheet" type="text/css"/>
 <link href="_static/theme.css?v=009055c6" rel="stylesheet" type="text/css"/>
 <link href="_static/sphinx-design.min.css?v=95c83b7e" rel="stylesheet" type="text/css"/>
 <link href="_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="search.html" rel="search" title="Search"/>
 <link href="genindex.html" rel="index" title="Index"/>
-<link href="shrike_cli_guide.html" rel="next" title="User guide to access and use shrike from your terminal(CLI)"/>
+<link href="shrike_cli_guide.html" rel="next" title="Using Shrike from the Terminal"/>
 <link href="verilog_style_guide.html" rel="prev" title="Verilog Style Guide for Shrike"/>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -110,11 +110,11 @@
 <path d="M240 856h120V616h240v240h120V496L480 316 240 496v360Zm-80 80V456l320-240 320 240v480H520V696h-80v240H160Zm320-350Z"></path>
 </svg>
 </a>
-<div class="mr-1">/</div><span aria-current="page" class="font-medium text-foreground overflow-hidden text-ellipsis whitespace-nowrap">Shrike Dev Board Pin Outs</span>
+<div class="mr-1">/</div><span aria-current="page" class="font-medium text-foreground overflow-hidden text-ellipsis whitespace-nowrap">Shrike Board Pinouts</span>
 </nav>
 <div id="content" role="main">
-<section id="shrike-dev-board-pin-outs">
-<span id="shrike-pinouts"></span><h1>Shrike Dev Board Pin Outs<a class="headerlink" href="#shrike-dev-board-pin-outs" title="Link to this heading">¶</a></h1>
+<section id="shrike-board-pinouts">
+<span id="shrike-pinouts"></span><h1>Shrike Board Pinouts<a class="headerlink" href="#shrike-board-pinouts" title="Link to this heading">¶</a></h1>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio"/>
 <label class="sd-tab-label" for="sd-tab-item-0">
@@ -124,13 +124,12 @@ Shrike/Shrike-lite</label><div class="sd-tab-content docutils">
 </a>
 </div>
 <p class="rubric" id="fpga-rp2040-rp2350-communication-pin-outs">FPGA RP2040/RP2350 Communication Pin-outs</p>
-<p>To make communication between RP2040/RP2350 and FPGA simple we have connected a 6 bit IO bus on the PCB .
-Its actually a 8 bit bus however 2 pin are always pre-occupied with EN and PWR pins these are used to reset and control the initialization of FPGA.</p>
-<p>Out of remaining 6 pins, 4 pins are dual purpose which works both as configuration pins ( to program the fpga) and then IO bus. This pins are completely internally routed however test pads are available in the top of the board in case need arises to probe them.</p>
-<p>The remaining 2 pins  FPGA PIN 17 , 18 are both internally connected and routed to IO header , mode of can be configuration by soldering/de-soldering the 0ohm resistor on board (check schematic for details).</p>
-<p>In default these resistor are placed and thus these pins are connected to respective RP2040/RP2350 IO (see table below) internally. Thus in this case it is recommended to NOT use them as IO on header even tho they are present. Same goes for RP2040 pin number 14 , 15.</p>
-<p class="rubric" id="user-led-s">User LED’s</p>
-<p>The Shrike/Shrike-lite has two user LED’s one each for FPGA and MCU. The Pin Number for the same are</p>
+<p>Eight signals connect the RP2040/RP2350 and the FPGA. EN and PWR control FPGA reset and initialization, leaving six signals for I/O.</p>
+<p>Four pins carry configuration data during programming and serve as I/O afterward. You can probe them at the test pads on top of the board.</p>
+<p>FPGA pins 17 and 18 also connect to the I/O header. The onboard 0 Ω resistors determine their connection to the MCU. See the schematic for details.</p>
+<p>By default, these resistors connect FPGA pins 17 and 18 to MCU pins 14 and 15, as shown below. Avoid using those header pins as independent I/O with the resistors fitted.</p>
+<p class="rubric" id="user-leds">User LEDs</p>
+<p>Shrike and Shrike-lite each have two user LEDs:</p>
 <ul class="simple">
 <li><p>MCU LED - RP2040/RP2350 - GPIO04</p></li>
 <li><p>FPGA                      GPIO16</p></li>
@@ -198,11 +197,10 @@ Shrike-fi</label><div class="sd-tab-content docutils">
 </a>
 </div>
 <p class="rubric" id="fpga-esp32-communication-pin-outs">FPGA ESP32 Communication Pin-outs</p>
-<p>To make communication between ESP32 and FPGA simple we have connected a 4 bit IO bus on the PCB .
-Its actually a 6 bit bus however 2 pin are always pre-occupied with EN and PWR pins these are used to reset and control the initialization of FPGA.</p>
-<p>These 4 pins are dual purpose which works both as configuration pins ( to program the fpga) and then IO bus. This pins are completely internally routed however test pads are available in the top of the board in case need arises to probe them.</p>
-<p class="rubric" id="id1">User LED’s</p>
-<p>The Shrike-fi has two user LED’s one each for FPGA and MCU. The Pin Number for the same are</p>
+<p>Six signals connect the ESP32-S3 and the FPGA. EN and PWR control FPGA reset and initialization, leaving four signals for I/O.</p>
+<p>These four pins carry configuration data during programming and serve as I/O afterward. You can probe them at the test pads on top of the board.</p>
+<p class="rubric" id="id1">User LEDs</p>
+<p>Shrike-fi has two user LEDs:</p>
 <ul class="simple">
 <li><p>MCU LED - ESP32S3 - GPIO21</p></li>
 <li><p>FPGA                GPIO16</p></li>
@@ -265,7 +263,7 @@ Its actually a 6 bit bus however 2 pin are always pre-occupied with EN and PWR p
 </div>
 <div class="ml-auto">
 <a class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors border border-input hover:bg-accent hover:text-accent-foreground py-2 px-4" href="shrike_cli_guide.html">
-        User guide to access and use shrike from your terminal(CLI)
+        Using Shrike from the Terminal
         <svg class="ml-2 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
 <polyline points="9 18 15 12 9 6"></polyline>
 </svg>

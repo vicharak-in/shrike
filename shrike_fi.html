@@ -115,7 +115,7 @@
 <h1>Setting Up the Shrike-fi board<a class="headerlink" href="#setting-up-the-shrike-fi-board" title="Link to this heading">¶</a></h1>
 <p>To flash the firmware</p>
 <ol class="arabic simple">
-<li><p>Get the esptools ( install from pip)</p></li>
+<li><p>Install esptool with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">esptool</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">esptool</span> <span class="pre">erase_flash</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">esptool</span> <span class="pre">--chip</span> <span class="pre">esp32s3</span> <span class="pre">-b</span> <span class="pre">460800</span> <span class="pre">--before</span> <span class="pre">default_reset</span> <span class="pre">--after</span> <span class="pre">hard_reset</span> <span class="pre">write_flash</span> <span class="pre">--flash_mode</span> <span class="pre">dio</span> <span class="pre">--flash_size</span> <span class="pre">4MB</span> <span class="pre">--flash_freq</span> <span class="pre">80m</span> <span class="pre">0x0</span> <span class="pre">firmware.bin</span></code></p></li>
 </ol>

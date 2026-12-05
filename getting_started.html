@@ -30,7 +30,7 @@
 <link href="_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="search.html" rel="search" title="Search"/>
 <link href="genindex.html" rel="index" title="Index"/>
-<link href="tools_setup_guide.html" rel="next" title="Setting Up the tools for Shrike"/>
+<link href="tools_setup_guide.html" rel="next" title="Setting Up the Tools for Shrike"/>
 <link href="hardware_overview.html" rel="prev" title="Shrike - Hardware Overview"/>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -115,26 +115,26 @@
 <div id="content" role="main">
 <section id="getting-started">
 <span id="id1"></span><h1>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading">¶</a></h1>
-<p>In this getting started guide we will see how to blink an led on shrike both on fpga and MCU.</p>
+<p>This guide shows you how to blink the LEDs connected to the FPGA and MCU on a Shrike board.</p>
 <p>You can program the microcontroller on Shrike using three methods:<br/></p>
 <p> <strong>1. Arduino (C/C++)</strong><br/>
  <strong>2. MicroPython</strong>
- <strong>3. Circuit-Python</strong></p>
+ <strong>3. CircuitPython</strong></p>
 <p>All are beginner-friendly, and you can switch between them anytime.</p>
 <p>Let’s follow the steps and get Shrike up and running!</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio"/>
 <label class="sd-tab-label" for="sd-tab-item-0">
-ArduinoIDE</label><div class="sd-tab-content docutils">
-<p class="rubric" id="shrike-with-arduinoide">Shrike with ArduinoIDE</p>
+Arduino IDE</label><div class="sd-tab-content docutils">
+<p class="rubric" id="shrike-with-arduino-ide">Shrike with Arduino IDE</p>
 <p>If you already know Arduino and love working with the Arduino IDE, you can continue using it with Shrike. You do not have to switch to MicroPython unless you want to.</p>
-<p>We will follow these steps to setup our arduino IDE for shrike. If you don’t have arduino IDE already ,you can download it from <a class="reference external" href="https://www.arduino.cc/en/software/">here</a> or if you are using linux(ubuntu)then just run</p>
+<p>Download the <a class="reference external" href="https://www.arduino.cc/en/software/">Arduino IDE</a>. On Ubuntu, you can also install it with:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">sudo</span> <span class="n">apt</span> <span class="n">install</span> <span class="n">arduino</span>
 </span></code></pre></div>
 </div>
 <p class="rubric" id="step-1-adding-the-board-support-for-shrike">Step 1. Adding the board support for Shrike</p>
-<p>The Shrike has a on board RP2040/RP2350/ESP32-S3 has a host controller the Arduino IDE doesn’t native support them however we can add the board support for the same.</p>
-<p>It is quit straight forward we need to add this URL in the addition board URL section of arduino IDE which you can find in File-&gt;Preferences.</p>
+<p>Install board support for the host microcontroller on your Shrike variant.</p>
+<p>Open <strong>File → Preferences</strong> and add the URL for your board under <strong>Additional Boards Manager URLs</strong>.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-3" name="sd-tab-set-1" type="radio"/>
 <label class="sd-tab-label" data-sync-group="tab" data-sync-id="Shrike/Shrike-lite" for="sd-tab-item-3">
@@ -151,18 +151,18 @@ Shrike-fi</label><div class="sd-tab-content docutils">
 </div>
 </div>
 </div>
-<p>If you already have another board URL just add a “,” between the two URL’s.</p>
+<p>If another URL is already listed, separate the URLs with a comma.</p>
 <div align="center">
 <a class="reference internal image-reference" href="_images/board_URL.png"><img alt="ADD BOARD URL" src="_images/board_URL.png" style="width: 90%;"/>
 </a>
 </div>
-<p>These board support had been created by <a class="reference external" href="https://github.com/earlephilhower">earlephilhower</a> and you can check out github <a class="reference external" href="https://github.com/earlephilhower/arduino-pico">repository</a> for more details.</p>
+<p>For details about the RP2040/RP2350 board package, see <a class="reference external" href="https://github.com/earlephilhower/arduino-pico">Earle Philhower’s Arduino-Pico repository</a>.</p>
 <p>After adding the URL go to Tools-&gt;Boards-&gt;Board Manager in the Arduino IDE.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-5" name="sd-tab-set-2" type="radio"/>
 <label class="sd-tab-label" data-sync-group="tab" data-sync-id="Shrike/Shrike-lite" for="sd-tab-item-5">
 Shrike/Shrike-lite</label><div class="sd-tab-content docutils">
-<p>Then search for pico and the board from Earle F. Philhower.</p>
+<p>Search for <strong>pico</strong> and install the package by Earle F. Philhower.</p>
 <div align="center">
 <a class="reference internal image-reference" href="_images/board_manager.png"><img alt="ADD BOARD" src="_images/board_manager.png" style="width: 90%;"/>
 </a>
@@ -171,19 +171,18 @@ Shrike/Shrike-lite</label><div class="sd-tab-content docutils">
 <input id="sd-tab-item-6" name="sd-tab-set-2" type="radio"/>
 <label class="sd-tab-label" data-sync-group="tab" data-sync-id="Shrike-fi" for="sd-tab-item-6">
 Shrike-fi</label><div class="sd-tab-content docutils">
-<p>Then search for ESP32 by Espressif Systems.</p>
+<p>Search for <strong>esp32</strong> and install the package by Espressif Systems.</p>
 
 </div>
 </div>
-<p>Perfect we have successfully add the board support for the Shrike.</p>
 <p>As we discussed earlier, in Shrike the micro-controller (RP/ESP32) is responsible for configuring the FPGA.</p>
-<p>To make this possible, we developed a simple mechanism: we store the FPGA bit-streams in the MCU’s flash memory and retrieve them whenever we need to configure the FPGA. To do this we will need to use a file system called littleFS.</p>
+<p>To make this possible, we developed a simple mechanism: we store the FPGA bit-streams in the MCU’s flash memory and retrieve them whenever we need to configure the FPGA. To do this we will need to use a file system called LittleFS.</p>
 <p class="rubric" id="step-2-adding-the-littlefs-tool">Step 2. Adding the LittleFS Tool</p>
 <p>The LittleFS library in Arduino allows you to store, load, and update the bitstream in the flash memory through the microcontroller.</p>
-<p>We need to add a Little-FS utility to bind a bin file (FPGA bitstream with code for Shrike). We can find the utility <a class="reference external" href="https://github.com/earlephilhower/arduino-littlefs-upload/releases">here</a> download the latest release ZIP.</p>
-<p>Now for setting up these tools for Arduino IDE version 2.x.x please follow <a class="reference external" href="https://randomnerdtutorials.com/arduino-ide-2-install-esp32-littlefs/">this</a> guide and after proper setup please continue the below steps.</p>
-<p>This works for both the RP2040 and ESP32-S3 based boards. ( even tho name says esp32).</p>
-<p>You will need to restart the Arduino IDE and you should see the Little FS tool like this in your Tools menu.</p>
+<p>Download the latest ZIP from the <a class="reference external" href="https://github.com/earlephilhower/arduino-littlefs-upload/releases">LittleFS uploader releases</a>.</p>
+<p>Follow the <a class="reference external" href="https://randomnerdtutorials.com/arduino-ide-2-install-esp32-littlefs/">Arduino IDE 2.x installation guide</a> to install the uploader.</p>
+<p>The guide also applies to RP2040 boards.</p>
+<p>Restart the Arduino IDE to load the tool.</p>
 
 <p>For more details on the LittleFS tool checkout this <a class="reference external" href="https://github.com/earlephilhower/arduino-littlefs-upload">repository</a>.</p>
 <p class="rubric" id="step-3-installing-the-shrike-library">Step 3. Installing the Shrike Library</p>
@@ -193,157 +192,136 @@ Shrike-fi</label><div class="sd-tab-content docutils">
 <a class="reference internal image-reference" href="_images/shrike_lib.png"><img alt="ADD SHRIKE lib" src="_images/shrike_lib.png" style="width: 90%;"/>
 </a>
 </div>
-<p>We are almost done with the setup lets continue and blink en led on FPGA using the arduino IDE.</p>
-<p class="rubric" id="step-4-programming-the-fpga-from-arduinoide">Step 4. Programming the FPGA from ArduinoIDE</p>
-<p>Lets program out first bitstream to fpga using the arduino. We will be blinking an led.</p>
-<p>Start Arduino IDE and look for Shrike -&gt; shrike_flash in the example section of IDE and then save it with a name of your choice and at a location of your choice. This will create a folder with the name, now in the folder/dir create a subfolder by name <code class="docutils literal notranslate"><span class="pre">data</span></code> keep the case in mind.</p>
-<p>Any bitstream that needs to be uploaded to the board should be placed in the folder.
-We have already generated and hosted a bitstream to blink led <a class="reference external" href="https://github.com/vicharak-in/shrike/blob/main/test/bitstreams/v1_4/led_blink.bin">here</a> save this bitstream to the data subfolder.</p>
-<p>Checkout guide to learn how to generate your own fpga design <a class="reference internal" href="generating_your_first_bitstream.html"><span class="std std-doc">here</span></a>.</p>
-<p>Once you have done this, open Arduino IDE and click on Compile. The compilation should complete without any errors. If you encounter any errors, don’t worry,we have a Discord community. Hop in there and we’ll help you out or you can always use claude or chatgpt.</p>
-<p>If the compilation has been done without any error then it’s time to connect the board in boot mode “ PRESS THE BOOT BUTTON WHILE CONNECTING THE BOARD WITH PC” ( this should be done only the first time of setting up if arduino are if you have programmed the board with any other way last time).</p>
+<p class="rubric" id="step-4-programming-the-fpga-from-arduino-ide">Step 4. Programming the FPGA from Arduino IDE</p>
+<p>The first bitstream blinks the FPGA LED.</p>
+<p>Open <strong>Shrike → shrike_flash</strong> from the Arduino IDE examples and save a copy. Inside the new sketch folder, create a subfolder named <code class="docutils literal notranslate"><span class="pre">data</span></code> (lowercase).</p>
+<p>Save the <a class="reference external" href="https://raw.githubusercontent.com/vicharak-in/shrike/main/test/bitstreams/v1_4/led_blink.bin">LED blink bitstream</a> in the <code class="docutils literal notranslate"><span class="pre">data</span></code> subfolder.</p>
+<p>To build your own design, follow <a class="reference internal" href="generating_your_first_bitstream.html"><span class="std std-doc">Generating Your First Bitstream</span></a>.</p>
+<p>Compile the sketch in the Arduino IDE.</p>
+<p>For the first Arduino upload, or after programming the board with another tool, hold the boot button while connecting the board to your computer.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-7" name="sd-tab-set-3" type="radio"/>
 <label class="sd-tab-label" data-sync-group="tab" data-sync-id="Shrike/Shrike-lite" for="sd-tab-item-7">
 Shrike/Shrike-lite</label><div class="sd-tab-content docutils">
-<p>In the tools section select the Board as VICHARAK Shrike Lite / VICHARAK Shrike based on your board version and flash size as 4MB Sketch:2MB and FS:2MB and CPU Speed as 125 Mhz.</p>
+<p>Under <strong>Tools</strong>, select <strong>VICHARAK Shrike Lite</strong> or <strong>VICHARAK Shrike</strong>, as appropriate. Set flash size to 4 MB (2 MB sketch, 2 MB filesystem) and CPU speed to 125 MHz.</p>
 </div>
 <input id="sd-tab-item-8" name="sd-tab-set-3" type="radio"/>
 <label class="sd-tab-label" data-sync-group="tab" data-sync-id="Shrike-fi" for="sd-tab-item-8">
 Shrike-fi</label><div class="sd-tab-content docutils">
-<p>In the tools section select the Board as Generic ESP32-S3 based on your board version and flash size as 8MB Sketch:4MB and FS:4MB .</p>
+<p>Under <strong>Tools</strong>, select <strong>Generic ESP32-S3</strong> and set flash size to 8 MB (4 MB sketch, 4 MB filesystem).</p>
 </div>
 </div>
-<p>Now you need to upload the file system to the board to do so press <code class="docutils literal notranslate"><span class="pre">ctrl+shift+p</span></code> you will see the drop down menu.</p>
+<p>Press <strong>Ctrl+Shift+P</strong> to open the command palette.</p>
 <p>Search for Build LittleFS command and run it.</p>
 <p>After that in the same menu look for Upload LittleFS command and run that too.</p>
-<p>If both of these options are executed properly then then hit upload.</p>
-<p>You should see the beautiful blue led blinking on board.</p>
-<p>Congratulation you have your arduino IDE and shrike ready to be programmed using the Arduino infrastructure.</p>
+<p>Once both commands finish, upload the sketch.</p>
+<p>The blue FPGA LED should blink.</p>
 <blockquote>
-<div><p>Credit and Gratitude to <a class="reference external" href="https://github.com/earlephilhower/">earlephilhower</a> for creating the board support for RP2040/RP2350 in ArduinoIDE and the little FS tool.</p>
+<div><p>Thanks to <a class="reference external" href="https://github.com/earlephilhower/">Earle Philhower</a> for the RP2040/RP2350 board support and the LittleFS uploader.</p>
 </div></blockquote>
-
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio"/>
 <label class="sd-tab-label" for="sd-tab-item-1">
-Micro-python</label><div class="sd-tab-content docutils">
-<p class="rubric" id="shrike-with-micro-python">Shrike with Micro-python</p>
-<p>We have created custom binary for shrike this contains a shrike.py library that has custom function to flash fpga and few other functions as well.</p>
-<p class="rubric" id="uploading-the-shrike-binary">1. Uploading the shrike binary</p>
+MicroPython</label><div class="sd-tab-content docutils">
+<p class="rubric" id="shrike-with-micropython">Shrike with MicroPython</p>
+<p>The custom Shrike MicroPython firmware includes the <code class="docutils literal notranslate"><span class="pre">shrike.py</span></code> library for configuring the FPGA.</p>
+<p class="rubric" id="uploading-the-shrike-firmware">1. Uploading the Shrike firmware</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-9" name="sd-tab-set-4" type="radio"/>
 <label class="sd-tab-label" data-sync-group="tab" data-sync-id="Shrike/Shrike-lite" for="sd-tab-item-9">
 Shrike/Shrike-lite</label><div class="sd-tab-content docutils">
 <ol class="arabic simple">
-<li><p>Download the binary corresponding to your board version from the shrike’s <a class="reference external" href="https://github.com/vicharak-in/shrike/releases/">Releases</a></p></li>
-<li><p>Hold the boot button on the board and connect it the your pc now shrike will show up as as storage device.</p></li>
-<li><p>Copy the downloaded uf2 in storage device you can simply drag and drop in mostly all the devices.</p></li>
-<li><p>After the successful copying the storage device should disappear.</p></li>
+<li><p>Download the binary corresponding to your board version from <a class="reference external" href="https://github.com/vicharak-in/shrike/releases/">Shrike releases</a></p></li>
+<li><p>Hold the boot button on the board and connect it to your computer. The board appears as a storage device.</p></li>
+<li><p>Drag the downloaded UF2 file onto that device.</p></li>
+<li><p>The device disconnects when the transfer finishes.</p></li>
 </ol>
-<p>Check the video tutorial on how to upload the uf2 Shrike dev board(its a generic board video and uf2 will differ in our case) <a class="reference external" href="https://www.youtube.com/watch?v=os4mv_8jWfU">here</a>.</p>
-<p>Congratulations you have successfully uploaded the uf2.</p>
+<p>This <a class="reference external" href="https://www.youtube.com/watch?v=os4mv_8jWfU">video demonstrates a UF2 upload on a similar board</a>.</p>
 <p class="rubric" id="shrike-mass-storage-device">Shrike Mass Storage Device</p>
-<p>Onces that you have copied the uf2 to the Shrike.  The board will disconnect momentary and so up as both a mass storage device and tty/ACM device now the mass storage is the part where you would need to save you bitstream (read step 3).</p>
-<p>The default device ID for mass storage device is <code class="docutils literal notranslate"><span class="pre">5221-0000</span></code> this could be changed as per your choice.
-For windows simply right click and rename for changing the name in linux read <a class="reference external" href="https://superuser.com/questions/223527/renaming-a-fat16-volume">this</a>.</p>
+<p>After restarting, the board appears as both a storage device and a serial device. Save bitstreams on the storage device.</p>
+<p>The default volume ID is <code class="docutils literal notranslate"><span class="pre">5221-0000</span></code>.
+To rename the volume in Windows, right-click it and select <strong>Rename</strong>. On Linux, see <a class="reference external" href="https://superuser.com/questions/223527/renaming-a-fat16-volume">Renaming a FAT16 volume</a>.</p>
 </div>
 <input id="sd-tab-item-10" name="sd-tab-set-4" type="radio"/>
 <label class="sd-tab-label" data-sync-group="tab" data-sync-id="Shrike-fi" for="sd-tab-item-10">
 Shrike-fi</label><div class="sd-tab-content docutils">
 <ol class="arabic simple">
-<li><p>Download the binary corresponding to your board version from the shrike’s <a class="reference external" href="https://github.com/vicharak-in/shrike/releases/">Releases</a>.</p></li>
-<li><p>Install the ESP tools <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">esptool</span></code>.
-You might need to activate a python virtual environment. Check this guide to know how to do so.</p></li>
-<li><p>Then execute  this command <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">esptool</span> <span class="pre">erase_flash</span></code></p></li>
-<li><p>And Flash the binary to ESP32-S3 using this command</p></li>
+<li><p>Download the binary corresponding to your board version from <a class="reference external" href="https://github.com/vicharak-in/shrike/releases/">Shrike releases</a>.</p></li>
+<li><p>Install esptool with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">esptool</span></code>.
+If needed, <a class="reference external" href="https://docs.python.org/3/library/venv.html">create and activate a Python virtual environment</a> first.</p></li>
+<li><p>Erase the flash with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">esptool</span> <span class="pre">erase_flash</span></code>.</p></li>
+<li><p>Write the downloaded firmware to the ESP32-S3:</p></li>
 </ol>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">esptool</span> <span class="o">--</span><span class="n">chip</span> <span class="n">esp32s3</span> <span class="o">-</span><span class="n">b</span> <span class="mi">460800</span> <span class="o">--</span><span class="n">before</span> <span class="n">default_reset</span> <span class="o">--</span><span class="n">after</span> <span class="n">hard_reset</span> <span class="n">write_flash</span> <span class="o">--</span><span class="n">flash_mode</span> <span class="n">dio</span> <span class="o">--</span><span class="n">flash_size</span> <span class="mi">4</span><span class="n">MB</span> <span class="o">--</span><span class="n">flash_freq</span> <span class="mi">80</span><span class="n">m</span> <span class="mh">0x0</span> <span class="n">firmware</span><span class="o">.</span><span class="n">bin</span>
 </span></code></pre></div>
 </div>
-<hr class="docutils"/>
-<p>Congratulations you have successfully uploaded the binary.</p>
 </div>
 </div>
-<p class="rubric" id="get-the-bitstream-bin-for-led-blink">2. Get the bitstream(.bin) for led blink</p>
-<p>To program a FPGA you will require  bitstream file this is much like a firmware for MCU’s we will see how to generate these but for now we have uploaded the bitstream required for led_bin you can download them the corresponding to your board’s version <a class="reference external" href="https://github.com/vicharak-in/shrike/tree/main/test/bitstreams">here</a>.</p>
-<p>Now that you have both uf2 and bin file settled up lets move forward and upload the bitstream to board.</p>
-<p class="rubric" id="getting-the-thonny-ide">3. Getting the Thonny IDE</p>
-<p>The bitstream can be uploaded on the shrike using one of these two ways</p>
+<p class="rubric" id="get-the-led-blink-bitstream">2. Get the LED blink bitstream</p>
+<p>Download <code class="docutils literal notranslate"><span class="pre">led_blink.bin</span></code> for your board revision from the <a class="reference external" href="https://github.com/vicharak-in/shrike/tree/main/test/bitstreams">test bitstreams</a>.</p>
+<p class="rubric" id="install-thonny">3. Install Thonny</p>
+<p>This guide uses Thonny. To work from a terminal, follow the <a class="reference internal" href="shrike_cli_guide.html"><span class="std std-doc">Shrike CLI Guide</span></a>.</p>
+<p>Download and install <a class="reference external" href="https://thonny.org/">Thonny</a>.</p>
+<p>Open Thonny and connect the board without holding the boot button.</p>
 <ol class="arabic simple">
-<li><p>Using a GUI Based-IDE (Thonny)</p></li>
-<li><p>Using Command line interface (CLI)</p></li>
-</ol>
-<p>In this guide we will use Thonny however guide to programme using CLI can be found <a class="reference internal" href="shrike_cli_guide.html"><span class="std std-doc">here</span></a>.</p>
-<p>Now we will need to get thonny on our pc. Installation is quite straight forward You can download it from <a class="reference external" href="https://thonny.org/">here</a>.</p>
-<p>Now that we have got all the required tools set-ed up let blink some leds.</p>
-<p>Open thonny and connect the board to the laptop (do not press boot button this time). And do these two things</p>
-<ol class="arabic simple">
-<li><p>Connect the board from the bottom right corner of Thonny IDE.</p></li>
-<li><p>Go to file view mode in the thonny to see the RP2350/RP2040 as a file system.</p></li>
+<li><p>Select the board in the bottom right of the Thonny window.</p></li>
+<li><p>Open the Files view to see the board’s filesystem.</p></li>
 </ol>
 <p class="rubric" id="flashing-the-bitstream">4. Flashing the bitstream</p>
-<p>You should in thonny see both the your pc and Shrike file’s on the left windows now we have to transfer the led_blink.bin file to the Shrike.
-To do so find the file on your system then right click and upload.</p>
-<p>Now we will have to flash this file to the fpga to do so we will use the function</p>
+<p>In Thonny’s Files pane, locate <code class="docutils literal notranslate"><span class="pre">led_blink.bin</span></code> on your computer.
+Right-click the file and upload it to the board.</p>
+<p>To configure the FPGA, pass the uploaded filename to this function:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">    <span class="n">shrike</span><span class="o">.</span><span class="n">flash</span><span class="p">(</span><span class="s2">"&lt;your_bitstream_name&gt;.bin"</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>For any custom project the bitstream file that you need to copy will be named as “FPGA_bitstream_MCU.bin” found in fpga -&gt; build -&gt; bitstream folder in your project directory.<br/>
-If you copy any other file present in the bitstream folder the fpga wont be programmed.
-You are free to change the name of this file however you please.</p>
+<p>For a custom project, use <code class="docutils literal notranslate"><span class="pre">FPGA_bitstream_MCU.bin</span></code> from the build’s bitstream folder. You can rename the file after copying it.</p>
 </div>
-<p>In thonny open a new python file and write this python script</p>
+<p>In Thonny, create a new Python file with the following contents:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">    <span class="kn">import</span><span class="w"> </span><span class="nn">shrike</span>
 </span><span id="line-2">    <span class="n">shrike</span><span class="o">.</span><span class="n">flash</span><span class="p">(</span><span class="s2">"led_blink.bin"</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
-<p>Save this file to your board and run it. (to run this file on board boot up just name it as main.py)</p>
+<p>Save the file to your board and run it. To run it automatically at startup, name it <code class="docutils literal notranslate"><span class="pre">main.py</span></code>.</p>
 </div>
 <input id="sd-tab-item-2" name="sd-tab-set-0" type="radio"/>
 <label class="sd-tab-label" for="sd-tab-item-2">
-Circuit-Python</label><div class="sd-tab-content docutils">
-<p class="rubric" id="shrike-with-circuit-python">Shrike with Circuit Python</p>
-<p>CircuitPython is a programming language designed by adafruit to simplify experimenting and learning to code on low-cost microcontroller boards. It build on a fork of Micropython , thus its seems very similar yet very different.</p>
-<p>The way Circuit-Python works with Shrike is we have a custom circuit python build (binary). One must follow these steps to get started with the Circuit-Python on Shrike.</p>
-<p class="rubric" id="id2">1. Uploading the Shrike binary</p>
+CircuitPython</label><div class="sd-tab-content docutils">
+<p class="rubric" id="shrike-with-circuitpython">Shrike with CircuitPython</p>
+<p>Adafruit’s CircuitPython is based on MicroPython and runs on microcontroller boards.</p>
+<p>Shrike’s custom CircuitPython build includes a library for configuring the FPGA.</p>
+<p class="rubric" id="uploading-the-shrike-binary">1. Uploading the Shrike binary</p>
 <ol class="arabic simple">
-<li><p>Download the binary corresponding to your board version from the shrike’s <a class="reference external" href="https://github.com/vicharak-in/shrike/releases/">Release</a>.</p></li>
-<li><p>Hold the boot button on the board and connect it the your pc now shrike will show up as as storage device.</p></li>
-<li><p>Copy the downloaded uf2 in storage device you can simply drag and drop in mostly all the devices.</p></li>
-<li><p>After the successful copying the storage device should disappear.</p></li>
+<li><p>Download the binary corresponding to your board version from <a class="reference external" href="https://github.com/vicharak-in/shrike/releases/">Shrike releases</a>.</p></li>
+<li><p>Hold the boot button on the board and connect it to your computer. The board appears as a storage device.</p></li>
+<li><p>Drag the downloaded UF2 file onto that device.</p></li>
+<li><p>The device disconnects when the transfer finishes.</p></li>
 </ol>
-<p>Check the video tutorial on how to upload the uf2 Shrike dev board(its a generic board video and uf2 will differ in our case) <a class="reference external" href="https://www.youtube.com/watch?v=os4mv_8jWfU">here</a>.</p>
-<p>Congratulations you have successfully uploaded the Circuit-Python uf2.</p>
-<p class="rubric" id="id3">2. Get the bitstream(.bin) for led blink</p>
-<p>To program a FPGA you will require  bitstream file this is much like a firmware for MCU’s we will see how to generate these but for now we have uploaded the bitstream required for led_bin you can download them the corresponding to your board’s version <a class="reference external" href="https://github.com/vicharak-in/shrike/tree/main/test/bitstreams">here</a>.</p>
-<p>Now that you have both uf2 and bin file settled up lets move forward and upload the bitstream to board.</p>
-<p>The board will showing up as a storage device on the pc now copy the downloaded bitstream to the board.</p>
-<p class="rubric" id="id4">3. Getting the Thonny IDE</p>
-<p>Now we will need to get thonny on our pc. Installation is quite straight forward You can download it from <a class="reference external" href="https://thonny.org/">here</a>.</p>
-<p>Now that we have got all the required tools set-ed up let blink some leds.</p>
-<p>Open thonny and connect the board to the laptop (do not press boot button this time). And connect the board from the bottom right corner of Thonny IDE.</p>
-<p class="rubric" id="id5">4. Flashing the bitstream</p>
-<p>The custom binary of circuit-python contain a python library for flashing and resting  the fpga and a few other functions as well.</p>
-<p>So we will use this library to flash this bitstream file to the fpga, to do so we will use the function</p>
+<p>This <a class="reference external" href="https://www.youtube.com/watch?v=os4mv_8jWfU">video demonstrates a UF2 upload on a similar board</a>.</p>
+<p class="rubric" id="id2">2. Get the LED blink bitstream</p>
+<p>Download <code class="docutils literal notranslate"><span class="pre">led_blink.bin</span></code> for your board revision from the <a class="reference external" href="https://github.com/vicharak-in/shrike/tree/main/test/bitstreams">test bitstreams</a>.</p>
+<p>Copy the downloaded bitstream to the board’s storage volume.</p>
+<p class="rubric" id="id3">3. Install Thonny</p>
+<p>Download and install <a class="reference external" href="https://thonny.org/">Thonny</a>.</p>
+<p>Open Thonny, connect the board without holding the boot button, and select it in the bottom right of the window.</p>
+<p class="rubric" id="id4">4. Flashing the bitstream</p>
+<p>The Shrike library can configure and reset the FPGA.</p>
+<p>To configure the FPGA, pass the bitstream filename to this function:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">    <span class="n">shrike</span><span class="o">.</span><span class="n">flash</span><span class="p">(</span><span class="s2">"&lt;your_bitstream_name&gt;.bin"</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
-<p>If you are using the test bitstream provided by use it is named as led_blink.bin</p>
+<p>The test bitstream is named <code class="docutils literal notranslate"><span class="pre">led_blink.bin</span></code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>For any custom project the bitstream file that you need to copy will be named as “FPGA_bitstream_MCU.bin” found in fpga -&gt; build -&gt; bitstream folder in your project directory.<br/>
-If you copy any other file present in the bitstream folder the fpga wont be programmed.
-You are free to change the name of this file however you please.</p>
+<p>For a custom project, use <code class="docutils literal notranslate"><span class="pre">FPGA_bitstream_MCU.bin</span></code> from the build’s bitstream folder. You can rename the file after copying it.</p>
 </div>
-<p>In thonny open a new python file and write this python script</p>
+<p>In Thonny, create a new Python file with the following contents:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">    <span class="kn">import</span><span class="w"> </span><span class="nn">shrike</span>
 </span><span id="line-2">    <span class="n">shrike</span><span class="o">.</span><span class="n">flash</span><span class="p">(</span><span class="s2">"led_blink.bin"</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
-<p>Save this file to your board and run it. (to run this file on board boot up just name it as main.py)</p>
+<p>Save the file to your board and run it. To run it automatically at startup, name it <code class="docutils literal notranslate"><span class="pre">main.py</span></code>.</p>
 </div>
 </div>
 </section>
@@ -358,7 +336,7 @@ You are free to change the name of this file however you please.</p>
 </div>
 <div class="ml-auto">
 <a class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors border border-input hover:bg-accent hover:text-accent-foreground py-2 px-4" href="tools_setup_guide.html">
-        Setting Up the tools for Shrike
+        Setting Up the Tools for Shrike
         <svg class="ml-2 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
 <polyline points="9 18 15 12 9 6"></polyline>
 </svg>

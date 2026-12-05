@@ -2,9 +2,8 @@
 
 # Shrike - Hardware Overview
 
-Shrike is a family low-cost, low-power, and easy-to-use FPGA development board that combines both the Renesas FPGA and microcontroller. It is designed for hobbyists, students, and professionals to explore and prototype FPGA-based designs with ease.
+Shrike is a family of low-cost, low-power development boards that pair a Renesas FPGA with a microcontroller. Hobbyists, students, and professionals can use the boards to prototype FPGA designs.
 
-The board features a variety of peripherals to support various applications. Some of the key features include:
 
 
 ::::{tab-set}
@@ -12,75 +11,67 @@ The board features a variety of peripherals to support various applications. Som
 
 ## Hardware Features
 
-- Renesas FPGA with 1120 5 Input LUT's  
+- Renesas FPGA with 1120 5-input LUTs
 - MCU - RP2350/RP2040  
 - PMOD Connector  
 - Reset Button  
 - Boot Select Button  
-- USB Type C for Power & Programming  
+- USB Type-C for Power & Programming
 - MCU User LED  
 - FPGA User LED  
 - 23 MCU GPIO  
-- 14 FPGA GPIO's  
+- 14 FPGA GPIOs
 - 6 Bit FPGA MCU Link  
-- Bread Board Compatible  
+- Breadboard compatible
 
----
 
-## GPIO's
+## GPIOs
 
-The Shrike Packed with User IO's I have 23 MCU IO's and 14 FPGA IO's all of which are 3.3V compatible.
+Shrike and Shrike-lite expose 23 MCU I/O pins and 14 FPGA I/O pins. All use 3.3 V logic.
 
-The Board also has Header for 3.3V and 5V Power Rails for powering external peripherals.
+The headers provide 3.3 V and 5 V power rails for external peripherals.
 
----
 
 ## PMOD Connector
 
-The Shrike Board has a PMOD connector for connecting to various peripherals, the PMOD connector is 3.3 V Compatible
+The PMOD connector supports peripherals that use 3.3 V logic.
 
-> **Note:** All the pins on shrike are 3.3 V compatible supplying anything more than that will result in damage to IC's on board which are beyond repair.
+> **Note:** Applying more than 3.3 V to an I/O pin can permanently damage the board.
 
----
 
 ## Type C Port
 
-The Board has a USB type C connector for both programming and power.  
-Connect the board to a host PC using a type c cable and you are good to go.
+Connect the board to a host computer with a USB Type-C cable for programming and power.
 
----
 
-## User LED's
+## User LEDs
 
-The board has two user LED's one for the RP2350/RP2040 and one for the FPGA. The LED's are connected to GPIO pins of the respective chips.  
+The board has one user LED for the MCU and one for the FPGA.
 The RP2350/RP2040 LED is connected to GPIO 04 and the FPGA LED is connected to GPIO 16.
 
-The LED's are active high meaning that when the GPIO pin is set to high the LED will turn on and when the GPIO pin is set to low the LED will turn off.
+Both LEDs are active high. A high GPIO output turns the LED on, and a low output turns it off.
 
----
 
 ## FLASH
 
-The Shrike Dev Board features a 32Mb/4MB QSPI based Flash memory which is connected to RP2350/RP2040. The part number for which is W25Q32JV. This flash is used to store the fpga bitstream and RP2350/RP2040 firmware.
+The RP2350/RP2040 uses a W25Q32JV QSPI flash chip (32 Mbit / 4 MB) to store firmware and the FPGA bitstream.
 
----
 
 ## Programming
 
-Both the IC on the board have separate programming models. The RP2040 can be programmed using MicroPython, Arduino or RPi's C SDK whereas the FPGA needs to be programmed using Verilog in the Renesas Go Configure hub.
+Program the RP2040/RP2350 with MicroPython, Arduino, or the Raspberry Pi Pico C SDK. Use Verilog and Renesas Go Configure Software Hub for the FPGA.
 
----
 
 ## Powering the Board
 
 The board can be powered using one of these two methods:
 
-1. The USB Type C port  
+1. The USB Type-C port
 2. Header 1 marked 5V and any of the GND pins on the board  
 
-> **Note:** The board can be powered using the USB Type C port or the header marked 5V. Do not power the board using both methods at the same time as this will damage the board.
+> **Note:** The board can be powered using the USB Type-C port or the header marked 5V. Do not power the board using both methods at the same time as this will damage the board.
 
-The voltage on the Type C and header both should be 5V only. The board has a voltage regulator that converts the 5V to 3.3V for the RP2350/RP2040 and the FPGA.
+Supply only 5 V through USB Type-C or the power header. The board has a voltage regulator that converts 5 V to 3.3 V for the RP2350/RP2040 and the FPGA.
 
 The voltage on the PMOD connector is 3.3V.
 
@@ -95,69 +86,62 @@ The voltage on the PMOD connector is 3.3V.
 
 ## Hardware Features
 
-- Renesas FPGA with 1120 5 Input LUT's  
-- MCU - ESP32S3  
+- Renesas FPGA with 1120 5-input LUTs
+- MCU - ESP32-S3
 - PMOD Connector  
 - Reset Button  
 - Boot Select Button  
-- USB Type C for Power & Programming  
+- USB Type-C for Power & Programming
 - MCU User LED  
 - FPGA User LED  
 - 24 MCU GPIO  
-- 14 FPGA GPIO's  
+- 14 FPGA GPIOs
 - 4 Bit FPGA MCU Link  
-- Bread Board Compatible  
+- Breadboard compatible
 
----
 
-## GPIO's
+## GPIOs
 
-The Shrike-fi Packed with User IO's I have 24 MCU IO's and 14 FPGA IO's all of which are 3.3V compatible.
+Shrike-fi exposes 24 MCU I/O pins and 14 FPGA I/O pins. All use 3.3 V logic.
 
-The Board also has Header for 3.3V and 5V Power Rails for powering external peripherals.
+The headers provide 3.3 V and 5 V power rails for external peripherals.
 
----
 
 ## PMOD Connector
 
-The Shrike-fi Board has a PMOD connector for connecting to various peripherals, the PMOD connector is 3.3 V Compatible
+The PMOD connector supports peripherals that use 3.3 V logic.
 
-> **Note:** All the pins on Shrike-fi are 3.3 V compatible supplying anything more than that will result in damage to IC's on board which are beyond repair.
+> **Note:** Applying more than 3.3 V to an I/O pin can permanently damage the board.
 
----
 
 ## Type C Port
 
-The Board has two USB type C connector for programming and power.  
-Connect the board to a host PC using a type c cable and you are good to go.
+Shrike-fi has two USB Type-C connectors for programming and power.
 
----
 
-## User LED's
+## User LEDs
 
-The board has two user LED's one for the ESP32S3 and one for the FPGA. The LED's are connected to GPIO pins of the respective chips.  
-The ESP32S3 LED is connected to GPIO 21 and the FPGA LED is connected to GPIO 16.
+The board has one user LED for the MCU and one for the FPGA.
+The ESP32-S3 LED is connected to GPIO 21 and the FPGA LED is connected to GPIO 16.
 
-The LED's are active high meaning that when the GPIO pin is set to high the LED will turn on and when the GPIO pin is set to low the LED will turn off.
+Both LEDs are active high. A high GPIO output turns the LED on, and a low output turns it off.
 
----
 
 ## WiFi and BLE
 
-The Shrike-fi dev board with ESP32S3 supports 2.4 GHz, 802.11 b/g/n Wi-Fi 4 and Bluetooth 5 (LE).
-These are on-chip features of ESP32S3.
+The Shrike-fi dev board with ESP32-S3 supports 2.4 GHz, 802.11 b/g/n Wi-Fi 4 and Bluetooth 5 (LE).
+These are on-chip features of ESP32-S3.
 
 ## FLASH
 
-The Shrike Dev Board features a 32Mb/4MB QSPI based Flash memory which is connected to ESP32S3. The part number for which is W25Q32JV. This flash is used to store the fpga bitstream and firmware.
+The ESP32-S3 uses a W25Q32JV QSPI flash chip (32 Mbit / 4 MB) to store firmware and the FPGA bitstream.
 
-The board also has optional 8MB PSRAM in the ESP32S3.
+Shrike-fi also supports optional 8 MB PSRAM.
 
----
 
 ##  Optional Add-On
 
-The Shrike-fi Dev also has two optional add on's hardware features. 
+Shrike-fi supports two optional hardware add-ons.
 
 ### 1. PSRAM
 
@@ -166,9 +150,8 @@ Shrike-fi can be equipped with an optional 8 MB PSRAM. Depending on the variant 
 
 ### 2. Battery Management System  
 
-Shrike-fi features an onboard battery management and charging circuit. However, in the base version, these parts are designated as do not place (DNP). A future version with these components pre-soldered will be available soon.
+The base board leaves the battery management and charging components unpopulated (DNP).
 
-In the meantime, we are providing the necessary details for all the parts if you wish to solder them yourself. 
 
 The complete BOM for the BMS and charging circuit is available in the table below. 
 
@@ -192,37 +175,33 @@ The complete BOM for the BMS and charging circuit is available in the table belo
 
 
 
----
 
 #### Part Designators 
 
-The complete out and pcb file's aren't open for Shrike-fi yet they will be open mid june. However to solder the above mentionded parts you can use this part Designators file available [here](./images/Shrike_fi_designator.pdf).
+Use the [component placement drawing](./images/Shrike_fi_designator.pdf) to locate the parts listed above.
 
----
 
-> **Note:** Both of these add-ons are not placed in the base version of Shrike-fi. We will launch a board with these components pre-soldered soon. In the meantime, you can solder them yourself if you want these features.
+> **Note:** You can solder either add-on yourself on the base version of Shrike-fi.
 
----
 
 
 
 ## Programming
 
-Both the IC on the board have separate programming models. The ESP32S3 can be programmed using MicroPython, Arduino or ESP-SDK whereas the FPGA needs to be programmed using Verilog in the Renesas Go Configure hub.
+Program the ESP32-S3 with MicroPython, Arduino, or the ESP SDK. Use Verilog and Renesas Go Configure Software Hub for the FPGA.
 
 
----
 
 ## Powering the Board
 
 The board can be powered using one of these two methods:
 
-1. The USB Type C port  
+1. The USB Type-C port
 2. Header 1 marked 5V and any of the GND pins on the board  
 
-> **Note:** The board can be powered using the USB Type C port or the header marked 5V. Do not power the board using both methods at the same time as this will damage the board.
+> **Note:** The board can be powered using the USB Type-C port or the header marked 5V. Do not power the board using both methods at the same time as this will damage the board.
 
-The voltage on the Type C and header both should be 5V only. The board has a voltage regulator that converts the 5V to 3.3V for the ESP32S3 and the FPGA.
+Supply only 5 V through USB Type-C or the power header. The board has a voltage regulator that converts 5 V to 3.3 V for the ESP32-S3 and the FPGA.
 
 The voltage on the PMOD connector is 3.3V.
 

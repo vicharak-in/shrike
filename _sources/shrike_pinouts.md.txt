@@ -1,6 +1,6 @@
 (shrike_pinouts)=
 
-# Shrike Dev Board Pin Outs 
+# Shrike Board Pinouts
 
 
 ::::{tab-set}
@@ -15,19 +15,18 @@
 
 ## FPGA RP2040/RP2350 Communication Pin-outs
 
-To make communication between RP2040/RP2350 and FPGA simple we have connected a 6 bit IO bus on the PCB . 
-Its actually a 8 bit bus however 2 pin are always pre-occupied with EN and PWR pins these are used to reset and control the initialization of FPGA.
+Eight signals connect the RP2040/RP2350 and the FPGA. EN and PWR control FPGA reset and initialization, leaving six signals for I/O.
 
-Out of remaining 6 pins, 4 pins are dual purpose which works both as configuration pins ( to program the fpga) and then IO bus. This pins are completely internally routed however test pads are available in the top of the board in case need arises to probe them. 
+Four pins carry configuration data during programming and serve as I/O afterward. You can probe them at the test pads on top of the board.
 
-The remaining 2 pins  FPGA PIN 17 , 18 are both internally connected and routed to IO header , mode of can be configuration by soldering/de-soldering the 0ohm resistor on board (check schematic for details).
+FPGA pins 17 and 18 also connect to the I/O header. The onboard 0 Ω resistors determine their connection to the MCU. See the schematic for details.
 
-In default these resistor are placed and thus these pins are connected to respective RP2040/RP2350 IO (see table below) internally. Thus in this case it is recommended to NOT use them as IO on header even tho they are present. Same goes for RP2040 pin number 14 , 15.
+By default, these resistors connect FPGA pins 17 and 18 to MCU pins 14 and 15, as shown below. Avoid using those header pins as independent I/O with the resistors fitted.
 
 
-### User LED's 
+### User LEDs
 
-The Shrike/Shrike-lite has two user LED's one each for FPGA and MCU. The Pin Number for the same are
+Shrike and Shrike-lite each have two user LEDs:
 
  * MCU LED - RP2040/RP2350 - GPIO04
  * FPGA                      GPIO16
@@ -65,15 +64,14 @@ The Shrike/Shrike-lite has two user LED's one each for FPGA and MCU. The Pin Num
 
 ## FPGA ESP32 Communication Pin-outs
 
-To make communication between ESP32 and FPGA simple we have connected a 4 bit IO bus on the PCB . 
-Its actually a 6 bit bus however 2 pin are always pre-occupied with EN and PWR pins these are used to reset and control the initialization of FPGA.
+Six signals connect the ESP32-S3 and the FPGA. EN and PWR control FPGA reset and initialization, leaving four signals for I/O.
 
-These 4 pins are dual purpose which works both as configuration pins ( to program the fpga) and then IO bus. This pins are completely internally routed however test pads are available in the top of the board in case need arises to probe them. 
+These four pins carry configuration data during programming and serve as I/O afterward. You can probe them at the test pads on top of the board.
 
 
-### User LED's 
+### User LEDs
 
-The Shrike-fi has two user LED's one each for FPGA and MCU. The Pin Number for the same are
+Shrike-fi has two user LEDs:
 
  * MCU LED - ESP32S3 - GPIO21
  * FPGA                GPIO16

@@ -2,22 +2,22 @@
 
 # Shrike FPGA Bitstream Generation Guide 
 
-Bitstream is a firmware that is used to programme the FPGA and map our design to it. Shrike uses a Renesas Forge FPGA SLGV SLG47910 1K Luts FPGA.The datasheet fr which can be found [here](https://www.renesas.com/en/products/slg47910) .
+A bitstream configures the FPGA to implement your design. Shrike uses the [Renesas SLG47910 ForgeFPGA](https://www.renesas.com/en/products/slg47910).
 
 
-For generating the bitstream for shrike we will use these steps. 
+Generating a bitstream takes three steps:
 
   1. Setup 
   2. Design & Synthesis 
   3. IO Mapping and Placement and Routing (PNR)
 
-I am here assuming that you have installed all the tools required if not check tools_setup_guide [HERE](./tools_setup_guide.md).
+Before you begin, install the tools in the [setup guide](./tools_setup_guide.md).
 
-We will create a LED Blinking Project for this guide and we will start by launching the Go Configure Software Hub.  
+In this guide, you’ll create a design that blinks an LED.
 
-### 1. Setup  
+## 1. Setup
 
-1. Launch the GO Configure Software Hub and move to the Forge FPGA tab under the Develop Tab. 
+1. Launch Go Configure Software Hub and select **Forge FPGA** under **Develop**.
 
 <div align="center">
 
@@ -25,8 +25,8 @@ We will create a LED Blinking Project for this guide and we will start by launch
 
 </div>
 
-2. Double click on the FPGA (SLG47910 (BB)) in our case.
-NOTE: You can also just open the led blink project available in the Projects section of github that can be done from the open option in the bottom right corner and then navigate to the ffpga file of that project. 
+2. Double-click **SLG47910 (BB)**.
+   To use the existing LED blink project instead, select **Open** in the bottom right and browse to the project’s `.ffpga` file.
 
 <div align="center">
 
@@ -42,7 +42,7 @@ NOTE: You can also just open the led blink project available in the Projects sec
 
 </div>
 
-4. Now you will see the "Project setting" window select the first values in each box by clicking the arrow beside it.
+4. In the project settings window, select the first value in each drop-down menu.
 It should look like this.
 
 <div align="center">
@@ -51,7 +51,7 @@ It should look like this.
 
 </div>
 
-5. Double click on the light blue square (FPGA Core) in and you should see this window. Now you are done with setup lets design our blink led hardware.    
+5. Double-click the light blue **FPGA Core** square to open the design window.
 
 <div align="center">
 
@@ -70,11 +70,9 @@ Check out this short video guide.
 </div>
 :::
 
-### 2. Design 
+## 2. Design
 
-Now we will how we can design a led_blink hardware. 
-
-So as of now we are aware that we need a led that should be blinked so lets declare that in verilog. 
+Declare an output for the LED and another for its output-enable signal.
 
 ```
 module led_blink (output led,
@@ -82,13 +80,9 @@ module led_blink (output led,
 endmodule
 ```
 
-Now every output requires a output enable for forge FPGA thus we will define a led_en pin as well and we will keep it high ( value = 1) by default so that led signal ( IO) is always a output from the board.
+The ForgeFPGA requires an enable signal for each output. Hold `led_en` high to keep the LED pin in output mode.
 
-We need to figure out a way to so how are we going to blink ( toggle ) this led , for convenience lets assume we want to blink it every second . So this tell's us that we need some kind of clock to check the time and how much time has passed. 
-
-We have a clock on out FPGA it is a pulsating signal that creates a 50Mhz square wave, we have to use this to calculate one second to do so we can simply add a counter that counts till 50_000_000 cycles as that how much we will require to reach one second at a 50 Mhz frequency. 
-
-Thus now we will create a hardware that blinks a led whenever its counter reaches 50_000_000 and the verilog for this will look like this 
+To toggle the LED about once a second, count cycles of the FPGA’s 50 MHz clock. The design below toggles the LED and clears the counter when the count reaches 50,000,000.
 
 
 ```
@@ -122,9 +116,9 @@ endmodule
 
 
 
-There are a lot other ways to blink an led as well and you can always use those however before writing verilog for shrike please checkout [Style Guide](./verilog_style_guide.md) for reference .
+Other LED blink designs work too. See the [Verilog Style Guide](./verilog_style_guide.md) for Shrike-specific requirements.
 
-However here we are assuming that you are using the code mentioned above . Get this code in the main.v in the software.
+Copy the design above into `main.v` in the project.
 
 <div align="center">
 
@@ -132,14 +126,13 @@ However here we are assuming that you are using the code mentioned above . Get t
 
 </div>
 
-Now the next step will be to synthesize the verilog for doing so click the button in the bottom left corner. It should take a minute and then you will a green tick beside it that should tell you that synthesis has happens without any error. 
+Click the synthesis button in the bottom left. A green check mark indicates that synthesis succeeded.
 
 
-Now we will move to IO planning and bitstream generation. 
 
-### 3. IO Planning and PNR 
+## 3. IO Planning and PNR
 
-Now that we have synthesized the verilog lets connect the signal to the Input outputs pins. Follow the command below to map the required pins.
+Map the design signals to FPGA pins as follows.
 
  1. Open the IO planner from the top bar in the software.
 
@@ -149,9 +142,8 @@ Now that we have synthesized the verilog lets connect the signal to the Input ou
 
 </div>
 
- 2. Now we will first map the clock pins , filter the selection by using CLK and OSC_ctrl tab.
-
- We have two clock related signal "clk" and "clk_en" map them to "OSC_CLK" and "OSC_EN" respectively.
+ 2. Filter the clock signals using the CLK and OSC_ctrl tabs.
+    Map `clk` to `OSC_CLK` and `clk_en` to `OSC_EN`.
 
 <div align="center">
 
@@ -160,9 +152,8 @@ Now that we have synthesized the verilog lets connect the signal to the Input ou
 </div>
  
 
- 3. Lets map the led out signals , filter the selection , select only the GPIO , un-tick all the other onces. 
-
- We have two signal related to led "LED" and "LED_en" as output, on shrike led is connected to pin number 16 we will connected these signals to "GPIO16_OUT"  and "GPIO16_OE" respectively.
+ 3. Select only GPIO in the filter.
+    The board’s FPGA LED connects to pin 16. Map `LED` to `GPIO16_OUT` and `LED_en` to `GPIO16_OE`.
 
 <div align="center">
 
@@ -170,7 +161,7 @@ Now that we have synthesized the verilog lets connect the signal to the Input ou
 
 </div>
 
- 4. IO planning has been done save the setting and press Generate Bitstream button in the left bottom . It will take some time to generate bitstream and you will see a green tick after its done. 
+ 4. Save the settings and click **Generate Bitstream** in the bottom left. A green check mark indicates completion.
 
 <div align="center">
 
@@ -178,15 +169,13 @@ Now that we have synthesized the verilog lets connect the signal to the Input ou
 
 </div>
 
- Congratulation's you have generated your first hardware. 
+ You’ve generated your first bitstream.
 
 
 
 > [!NOTE]
-> The bitstream file that you need to copy will be named as "FPGA_bitstream_MCU.bin" found in ffpga -> build -> bitstream folder in your project directory.  
-> If you copy any other file present in the bitstream folder the fpga wont be programmed.
-> You are free to change the name of this file however you please.
+> Copy `FPGA_bitstream_MCU.bin` from the project’s `ffpga/build/bitstream/` folder. The other files in that folder cannot program the FPGA. You may rename the file after copying it.
 
-Now that you have generated your first bitstream let's upload these on the FPGA, that will be pretty simple follow the step 3-4 in this guide or complete guide if you checking it for first time [getting_started](./getting_started.md) . 
+Follow [Getting Started](./getting_started.md) to upload the bitstream to your board.
 
 Check out the [Verilog Style Guide](./verilog_style_guide.md) next.

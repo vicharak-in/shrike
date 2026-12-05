@@ -30,7 +30,7 @@
 <link href="_static/awesome-sphinx-design.css?v=b41b1d54" rel="stylesheet" type="text/css"/>
 <link href="search.html" rel="search" title="Search"/>
 <link href="genindex.html" rel="index" title="Index"/>
-<link href="shrike_pinouts.html" rel="next" title="Shrike Dev Board Pin Outs"/>
+<link href="shrike_pinouts.html" rel="next" title="Shrike Board Pinouts"/>
 <link href="generating_your_first_bitstream.html" rel="prev" title="Shrike FPGA Bitstream Generation Guide"/>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -115,19 +115,16 @@
 <div id="content" role="main">
 <section id="verilog-style-guide-for-shrike">
 <span id="verilog-style-guide"></span><h1>Verilog Style Guide for Shrike<a class="headerlink" href="#verilog-style-guide-for-shrike" title="Link to this heading">¶</a></h1>
-<p>The renesas go configure software is a little  different from the vivado or Quartus Prime if you have used them before you will have to take care of these few things while design verilog for the same.</p>
-<p>Just read the log below to know about it.</p>
+<p>Designs for Shrike’s ForgeFPGA need the following synthesis attributes and pin settings in Renesas Go Configure Software Hub.</p>
 <section id="synthesis-attributes">
 <h2>Synthesis attributes<a class="headerlink" href="#synthesis-attributes" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#synthesis-attributes'">¶</a></h2>
-<p>Yosys used for synthesizing verilog for renesas forge fpga on shrike requires a few synthesis attributes to properly synthesis the design.
-These attribute’s are related to module hierarchy input output ports and clk;</p>
-<p>The main attributes are</p>
+<p>Yosys uses these attributes to identify the top module and its external ports:</p>
 <ol class="arabic simple">
-<li><p>(* top *) – This is identifier for top module, synthesizer will consider this modules as top module.</p></li>
-<li><p>(* iopad_external_pin, clkbuf_inhibit *) – This should be used for the clk signal so that the yosys creates a clk buffer for this signals path. Use this in only top module.</p></li>
-<li><p>(* iopad_external_pin *) – This needs to be used for every signal that needs to be mapped to the gpio. This the yosys will know not to optimize it or change its name. Only use this for top level io’s not in every module.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">(*</span> <span class="pre">top</span> <span class="pre">*)</span></code> identifies the top module for synthesis.</p></li>
+<li><p>Apply <code class="docutils literal notranslate"><span class="pre">(*</span> <span class="pre">iopad_external_pin,</span> <span class="pre">clkbuf_inhibit</span> <span class="pre">*)</span></code> to the top-level clock input.</p></li>
+<li><p>Apply <code class="docutils literal notranslate"><span class="pre">(*</span> <span class="pre">iopad_external_pin</span> <span class="pre">*)</span></code> to top-level ports that map to GPIO pins so that the I/O planner can identify them after synthesis.</p></li>
 </ol>
-<p>An example of all of these used in a i2c top</p>
+<p>The top module for this I²C example uses all three:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="p">(</span><span class="o">*</span> <span class="n">top</span> <span class="o">*</span><span class="p">)</span> <span class="n">module</span>  <span class="n">i2c_blink</span> <span class="c1">#( parameter I2C_SLAVE_ADR = 7'h32</span>
 </span><span id="line-2">   	  <span class="p">)</span> <span class="p">(</span> 
 </span><span id="line-3">   	<span class="p">(</span><span class="o">*</span> <span class="n">iopad_external_pin</span><span class="p">,</span> <span class="n">clkbuf_inhibit</span> <span class="o">*</span><span class="p">)</span> <span class="nb">input</span> <span class="n">i_clk</span><span class="p">,</span>
@@ -137,7 +134,7 @@ These attribute’s are related to module hierarchy input output ports and clk;<
 </span><span id="line-7">   	<span class="p">(</span><span class="o">*</span> <span class="n">iopad_external_pin</span> <span class="o">*</span><span class="p">)</span> <span class="n">output</span> <span class="n">o_sda</span><span class="p">,</span>
 </span><span id="line-8">   	<span class="p">(</span><span class="o">*</span> <span class="n">iopad_external_pin</span> <span class="o">*</span><span class="p">)</span> <span class="n">output</span> <span class="n">o_led</span><span class="p">,</span>
 </span><span id="line-9">   	  
-</span><span id="line-10">   	  <span class="o">//</span> <span class="n">ouput</span> <span class="n">enable</span> <span class="n">signal</span> 
+</span><span id="line-10">   	  <span class="o">//</span> <span class="n">output</span> <span class="n">enable</span> <span class="n">signal</span>
 </span><span id="line-11">   	<span class="p">(</span><span class="o">*</span> <span class="n">iopad_external_pin</span> <span class="o">*</span><span class="p">)</span> <span class="n">output</span> <span class="n">o_sda_oe</span><span class="p">,</span>
 </span><span id="line-12">   	<span class="p">(</span><span class="o">*</span> <span class="n">iopad_external_pin</span> <span class="o">*</span><span class="p">)</span> <span class="n">output</span> <span class="n">o_clk_en</span><span class="p">,</span>
 </span><span id="line-13">   	<span class="p">(</span><span class="o">*</span> <span class="n">iopad_external_pin</span> <span class="o">*</span><span class="p">)</span> <span class="n">output</span> <span class="n">o_led_en</span> <span class="p">);</span>
@@ -146,29 +143,25 @@ These attribute’s are related to module hierarchy input output ports and clk;<
 </section>
 <section id="output-enable">
 <h2>Output Enable<a class="headerlink" href="#output-enable" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#output-enable'">¶</a></h2>
-<p>The GPIO core of renesas forge fpga requires a select signal for the io mux to select any pin as input or output.
-That is every output requires a output enable associated with it and this oe pin should be assigned to 1 whenever we wish to use that pin as output in cases where that pin is not bidirectional and will always be one then enable can be permanently assigned as well.</p>
+<p>Each GPIO output on the ForgeFPGA has an output-enable signal. Drive it high when the pin is an output. For a dedicated output, you can hold it high permanently.</p>
 <p><img alt="alt text" src="_images/output.png"/></p>
-<p>In case of dedicated input signal you don’t need enable the io’s as they are by default set to input mode.</p>
+<p>Dedicated inputs default to input mode and do not need an output enable.</p>
 </section>
 <section id="inout">
 <h2>INOUT<a class="headerlink" href="#inout" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#inout'">¶</a></h2>
-<p>The IDE does not directly support use of INOUT signal type like vivado and other software.
-So now the question arises how do to create a bidirectional signal.</p>
-<p>We will understand that with a example. Lets say you want to assign a signal named sda as bidirectional then we will to make to separate signal in the completer design they could be named anything but for simplicity lets name them</p>
+<p>To implement a bidirectional signal such as SDA, declare separate input, output, and output-enable signals:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">    <span class="nb">input</span> <span class="n">i_sda</span><span class="p">;</span>
 </span><span id="line-2">    <span class="n">output</span> <span class="n">o_sda</span><span class="p">;</span>
 </span><span id="line-3">    <span class="n">output</span> <span class="n">o_sda_oe</span><span class="p">;</span>
 </span></code></pre></div>
 </div>
-<p>and we will need a third select signal for the mux to switch between input or output . So whenever you require the pin to be output the o_sda_oe signal should be driven high and the corresponding output values should be assigned to o_sda. And for using it as input the o_sda_oe should be driven to low and the input value can be latched from the i_sda.</p>
+<p>To drive SDA, set <code class="docutils literal notranslate"><span class="pre">o_sda_oe</span></code> high and drive the desired value on <code class="docutils literal notranslate"><span class="pre">o_sda</span></code>. To release the pin and read it, set <code class="docutils literal notranslate"><span class="pre">o_sda_oe</span></code> low and sample <code class="docutils literal notranslate"><span class="pre">i_sda</span></code>.</p>
 <p><img alt="alt text" src="_images/inout.png"/></p>
 </section>
 <section id="clock-enable">
-<h2>clock enable<a class="headerlink" href="#clock-enable" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#clock-enable'">¶</a></h2>
-<p>The fpga has a internal oscillator connected to the logic fabric and it gives out 50 Mhz clock.</p>
-<p>However top module of our design need to have a clock_enable signal for enabling in general cases this signal will always be one.
-Thus this is just a output signal assigned to one in the top module of the design.</p>
+<h2>Clock Enable<a class="headerlink" href="#clock-enable" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#clock-enable'">¶</a></h2>
+<p>The FPGA’s internal oscillator supplies a 50 MHz clock to the logic fabric.</p>
+<p>The top module must provide a clock-enable output. Hold it high if the design always uses the oscillator.</p>
 <p><img alt="alt text" src="_images/clk.png"/></p>
 </section>
 </section>
@@ -183,7 +176,7 @@ Thus this is just a output signal assigned to one in the top module of the desig
 </div>
 <div class="ml-auto">
 <a class="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors border border-input hover:bg-accent hover:text-accent-foreground py-2 px-4" href="shrike_pinouts.html">
-        Shrike Dev Board Pin Outs
+        Shrike Board Pinouts
         <svg class="ml-2 h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
 <polyline points="9 18 15 12 9 6"></polyline>
 </svg>
@@ -195,7 +188,7 @@ Thus this is just a output signal assigned to one in the top module of the desig
 <li><a :data-current="activeSection === '#synthesis-attributes'" class="reference internal" href="#synthesis-attributes">Synthesis attributes</a></li>
 <li><a :data-current="activeSection === '#output-enable'" class="reference internal" href="#output-enable">Output Enable</a></li>
 <li><a :data-current="activeSection === '#inout'" class="reference internal" href="#inout">INOUT</a></li>
-<li><a :data-current="activeSection === '#clock-enable'" class="reference internal" href="#clock-enable">clock enable</a></li>
+<li><a :data-current="activeSection === '#clock-enable'" class="reference internal" href="#clock-enable">Clock Enable</a></li>
 </ul>
 </div>
 </aside>
