@@ -14,9 +14,9 @@ This example implements a 4-bit up/down counter on the FPGA and demonstrates how
 
 | Board | Firmware | Status |
 |-------|----------|--------|
-| Shrike-Lite (RP2040) | `firmware/arduino-ide/` | ✅ Tested |
-| Shrike (RP2350) | `firmware/arduino-ide/` | ✅ Tested |
-| Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ❌ Not Tested Yet |
+| Shrike-Lite (RP2040) | Arduino IDE | ✅ Tested |
+| Shrike (RP2350) | Arduino IDE | ✅ Tested |
+| Shrike-fi (ESP32-S3) | Arduino IDE | ❌ Not Tested Yet |
 
 > FPGA bitstream is the same across all boards.
 
@@ -55,7 +55,7 @@ Control signals:
 3. Output will be in `ffpga/build/`  
 
 ### Firmware (MicroPython)
-1. Open `firmware/micropython/counter_test.py` in Thonny  
+1. Open `firmware/micropython/counter_4bit.py` in Thonny
 2. Select MicroPython (RP2040) interpreter  
 3. Run the script  
 

@@ -46,7 +46,7 @@ No external hardware required.
 
 ## Quick Start (Pre-Built Bitstream)
 1. Connect Shrike Lite via USB
-2. Upload `bitstream/cordic_coprocessor.bin` using ShrikeFlash
+2. Upload `bitstream/cordic.bin` using ShrikeFlash
 3. Run `test_cordic.py` on the RP2040
 4. Enter a mode (`cos`, `sin`, `tan`, `mul`) and provide the operand
 

@@ -30,7 +30,7 @@ that dummy, so **`0x00` is a fully legal payload**.
 | -------------------- | ----------------------- | ----------- |
 | Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   |
 | Shrike (RP2350)      | `firmware/micropython/` | ⬜ Untested |
-| Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ⬜ Untested |
+| Shrike-fi (ESP32-S3) | Arduino IDE | ⬜ Untested |
 
 > RP2350 note: the board-only self-test emulates the I²C slave on the RP2040 via
 > register writes at `I2C1_BASE = 0x40048000` (RP2040-specific; RP2350 differs).
@@ -74,8 +74,8 @@ For real use, put an actual sensor on the I²C pins.
 ## Quick Start (Pre-Built Bitstream)
 
 1. Connect the Shrike board over USB.
-2. Flash `bitstream/spi_to_i2c_bridge.bin` to the FPGA.
-3. Upload and run `firmware/micropython/spi_to_i2c_bridge.py`.
+2. Flash `bitstream/spi_to_i2c.bin` to the FPGA.
+3. Upload and run `firmware/micropython/spi_to_i2c.py`.
 4. The REPL runs both directions and prints `STATUS: SUCCESS`.
 
 ## Build From Source
@@ -112,7 +112,7 @@ For real use, put an actual sensor on the I²C pins.
 
 ### Firmware (MicroPython)
 
-1. Upload `firmware/micropython/spi_to_i2c_bridge.py`.
+1. Upload `firmware/micropython/spi_to_i2c.py`.
 2. For the self-test it configures the RP2040 I²C1 as a slave at `0x50`
    (reply = `byte + 0x05`) via register writes. For a real sensor, drop that
    emulation and just drive the SPI side.

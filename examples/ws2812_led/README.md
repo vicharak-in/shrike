@@ -16,9 +16,9 @@ The FPGA generates RGB values internally and transmits them using the precise ti
 
 | Board                | Firmware                | Status      |
 | -------------------- | ----------------------- | --------    |
-| Shrike-Lite (RP2040) | `firmware/arduino-ide/` | ✅ Tested   |
-| Shrike (RP2350)      | `firmware/arduino-ide/` | ✅ Tested   |
-| Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ⬜ Untested |
+| Shrike-Lite (RP2040) | Arduino IDE | ✅ Tested   |
+| Shrike (RP2350)      | Arduino IDE | ✅ Tested   |
+| Shrike-fi (ESP32-S3) | Arduino IDE | ⬜ Untested |
 
 > FPGA bitstream is the same across all boards.
 
@@ -45,7 +45,7 @@ The FPGA generates RGB values internally and transmits them using the precise ti
 
 1. Connect the LED strip data line to FPGA output (`DO`)
 2. Power the LED strip
-3. Upload `bitstream/ws2812_led_controller.bin` using ShrikeFlash
+3. Upload `bitstream/ws2823_led.bin` using ShrikeFlash
 4. Expected result: LEDs display continuously changing RGB colors
 
 ---

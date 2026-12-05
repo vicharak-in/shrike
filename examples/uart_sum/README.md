@@ -1,4 +1,4 @@
-# uart_alu
+# UART Sum
 
 **Difficulty:** Intermediate
 
@@ -47,7 +47,7 @@ No external hardware required.
 ## Quick Start (Pre-Built Bitstream)
 
 1. Connect Shrike board via USB
-2. Upload `bitstream/uart_alu.bin` using ShrikeFlash
+2. Upload `bitstream/uart_sum.bin` using ShrikeFlash
 3. Run `uart_sum.py` on RP2040
 4. Expected result:
 

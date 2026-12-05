@@ -10,14 +10,14 @@
 | 4 | LED PMOD | `pmod_led_blink` | GPIO & I/O | 🟢 Beginner | Direct pin drive, PMOD pinout awareness |
 | 5 | Logic Gates | `logic_gates` | Digital Logic | 🟢 Beginner | Pure combinational, no clock needed |
 | 6 | 4-Bit Counter | `counter_4bit` | Signal & Timing | 🟢 Beginner | Sequential logic, introduces registers |
-| 7 | PMOD Patterns | `pmod_patterns` | GPIO & I/O | 🟡 Intermediate | Sequenced output, simple state machine |
+| 7 | PMOD Patterns | `pmod_led_patterns` | GPIO & I/O | 🟡 Intermediate | Sequenced output, simple state machine |
 | 8 | GPIO Extender 8-Pin | `gpio_extender_8pin` | GPIO & I/O | 🟡 Intermediate | FPGA-to-RP2040 IO bridge, bus awareness |
 | 9 | GPIO Extender 14-Pin | `gpio_extender_14pin` | GPIO & I/O | 🟡 Intermediate | FPGA-to-RP2040 IO bridge, wider bus |
 | 10 | I2C LED | `i2c_led` | Communication Protocols | 🟡 Intermediate | I2C state machine, clock stretching awareness |
 | 11 | SPI Loopback LED | `spi_loopback_led` | Communication Protocols | 🟡 Intermediate | SPI shift register, MISO/MOSI routing |
 | 12 | UART LED | `uart_led` | Communication Protocols | 🟡 Intermediate | UART RX framing, baud clock generation |
 | 13 | Morse Blink | `morse_blink` | Communication Protocols | 🟡 Intermediate | UART input, timing/state machine, serial-to-LED translation |
-| 14 | UART ALU | `uart_alu` | Communication Protocols | 🟡 Intermediate | UART + datapath, multi-module design |
+| 14 | UART Sum | `uart_sum` | Communication Protocols | 🟡 Intermediate | UART + datapath, multi-module design |
 | 15 | PLL Oscillator | `pll_oscillator` | Signal & Timing | 🟡 Intermediate | PLL primitive instantiation, clock domain |
 | 16 | PWM 4-Channel | `pwm_4ch` | Signal & Timing | 🟡 Intermediate | Multi-channel counter, duty cycle control |
 | 17 | Ultrasonic Sensor | `ultrasonic_sensor` | Sensors & Peripherals | 🟡 Intermediate | Pulse timing, echo measurement FSM |
@@ -36,10 +36,8 @@
 | Difficulty | Count | Examples |
 |------------|-------|---------|
 | 🟢 Beginner | 6 | `led_blink`, `breathing_led`, `button_debouncer`, `pmod_led_blink`, `logic_gates`, `counter_4bit` |
-| 🟡 Intermediate | 14 | `pmod_patterns`, `gpio_extender_8pin`, `gpio_extender_14pin`, `i2c_led`, `spi_loopback_led`, `uart_led`, `morse_blink`, `uart_alu`, `pll_oscillator`, `pwm_4ch`, `ultrasonic_sensor`, `ws2812_led`, `quadrature_decoder`,`protocol_translator` |
+| 🟡 Intermediate | 14 | `pmod_led_patterns`, `gpio_extender_8pin`, `gpio_extender_14pin`, `i2c_led`, `spi_loopback_led`, `uart_led`, `morse_blink`, `uart_sum`, `pll_oscillator`, `pwm_4ch`, `ultrasonic_sensor`, `ws2812_led`, `quadrature_decoder`,`protocol_translator` |
 | 🔴 Advanced | 4 |  `stack_processor`, `vector4_cpu`, `vector8_cpu`, `shrike_picorv32` |
-
----
 
 ---
 

@@ -7,7 +7,7 @@ A utility to program the FPGA on the Shrike development board directly from your
 The flashing utility uses these key files:
 
 1. `shrike-ctl.py` – Python host-side tool running on the PC to send the FPGA bitstream over a serial port.  
-2. `shrike-ctl.uf2` – Prebuilt firmware image for the RP2040 MCU on board Shrike ; when flashed, it turns the board into an FPGA programmer.
+2. `shrike-ctl.uf2` – Prebuilt firmware image for the RP2040 MCU on Shrike. Flashing it turns the board into an FPGA programmer.
 
 ## Prerequisite: Flashing the UF2 Firmware
 
@@ -22,7 +22,7 @@ The flashing utility uses these key files:
 
 ## Programming the FPGA from PC
 
-Once the board is running the shrike-ctl firmware, the FPGA can be  programmed from the PC using `shrike-ctl.py`.
+Once the board is running the shrike-ctl firmware, the FPGA can be programmed from the PC using `shrike-ctl.py`.
 
 ### Requirements
 
@@ -32,12 +32,10 @@ Once the board is running the shrike-ctl firmware, the FPGA can be  programmed f
 
 ### Usage
 
-Execute the Python script with arguments for the serial port and bitstream path, 
-
-for example:
+Pass the serial port and bitstream path to the script:
 
 ```
-python shrike-ctl.py <PORT> <BitstreamFilePath>`
+python shrike-ctl.py <PORT> <BitstreamFilePath>
 ```
 
 Where:

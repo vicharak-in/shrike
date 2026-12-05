@@ -10,13 +10,13 @@ Whether you're fixing a bug, adding an example, improving docs, or sharing a pro
 
 **Add an FPGA example** — This is the single most valuable contribution you can make. New examples directly help learners. See [Submitting an Example](#submitting-an-example) below.
 
-**Report a bug** — Something broken? [Open a bug report](../../issues/new?template=bug_report.md). Include your board variant, firmware version, and steps to reproduce.
+**Report a bug** — Something broken? [Open a bug report](https://github.com/vicharak-in/shrike/issues/new?template=bug_report.md). Include your board variant, firmware version, and steps to reproduce.
 
 **Improve documentation** — Found something unclear in the docs? Fix it. Typos, better wording, missing steps — all welcome as PRs against the `docs/` folder.
 
-**Suggest a feature or example idea** — Head to [Discussions](../../discussions) and post in the Ideas category.
+**Suggest a feature or example idea** — Head to [Discussions](https://github.com/vicharak-in/shrike/discussions) and post in the Ideas category.
 
-**Share your project** — Built something cool with Shrike? Post it in the [Show & Tell](../../discussions) category. We feature community projects in our gallery.
+**Share your project** — Built something cool with Shrike? Post it in the [Show & Tell](https://github.com/vicharak-in/shrike/discussions) category. We feature community projects in our gallery.
 
 ---
 
@@ -184,8 +184,8 @@ See the [Platform-Agnostic Firmware Guide](docs/PLATFORM_AGNOSTIC_FIRMWARE_GUIDE
 
 ## Submitting a Bug Fix or Improvement
 
-1. Check [open issues](../../issues) to see if someone already reported it
-2. If not, [open an issue](../../issues/new) first so we can discuss the approach
+1. Check [open issues](https://github.com/vicharak-in/shrike/issues) to see if someone already reported it
+2. If not, [open an issue](https://github.com/vicharak-in/shrike/issues/new) first so we can discuss the approach
 3. Fork, branch, fix, test on hardware, submit PR
 4. Reference the issue number in your PR description (e.g., `Fixes #42`)
 

@@ -36,7 +36,7 @@ The FPGA drives all 8 PMOD pins through:
 
 1. Connect your Shrike board via USB
 2. Attach the LED PMOD module
-3. Upload `bitstream/pmod_led_controller.bin` using ShrikeFlash
+3. Upload `bitstream/pmod_led_blink.bin` using ShrikeFlash
 4. Expected result: All LEDs on the PMOD toggle ON and OFF together
 
 ## Build From Source

@@ -43,7 +43,7 @@ The project uses two **interconnects** between the **RP2040 MCU** and the **FPGA
 
 And also uses the already available led on the board which is connected to **FPGA** on `FPGA_IO16`
 These are used as input signals for the logic gates.
-See PINOUTS [here](https://vicharak-in.github.io/shrike-lite/shrike_pinouts.html)
+See PINOUTS [here](https://vicharak-in.github.io/shrike/shrike_pinouts.html)
 
 ---
 
@@ -70,7 +70,7 @@ endmodule
 
 ### 1. Open in Go-Configure
 
-Open the project folder in **Go-Configure** (as explained in the official documentation [here](https://vicharak-in.github.io/shrike-lite/index.html)).
+Open the project folder in **Go-Configure** (as explained in the official documentation [here](https://vicharak-in.github.io/shrike/index.html)).
 
 > Tip: To open an existing project, check the **bottom-right** corner of the Go-Configure Hub after launching.
 
@@ -112,9 +112,9 @@ and/ffpga/build/FPGA_bitstream_MCU.bin
 
 ## Flashing & Testing
 
-Follow the flashing instructions from the Shrike-Lite documentation [here](https://vicharak-in.github.io/shrike-lite/getting_started.html) to upload the generated `.bin` file to your FPGA.
+Follow the flashing instructions from the Shrike-Lite documentation [here](https://vicharak-in.github.io/shrike/getting_started.html) to upload the generated `.bin` file to your FPGA.
 
-> Tip: For faster way to access your shrike according to me you maybe interested in CLI based flashing and running micropython, [here is the guide for the same](https://vicharak-in.github.io/shrike-lite/shrike_cli_guide.html)
+> To flash the FPGA or run MicroPython from a terminal, follow the [CLI guide](https://vicharak-in.github.io/shrike/shrike_cli_guide.html).
 
 Then, on the RP2040 side, toggle the input GPIOs via **MicroPython**:
 

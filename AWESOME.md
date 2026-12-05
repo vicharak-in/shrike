@@ -2,7 +2,7 @@
 
 A curated collection of press coverage, tutorials, blog posts, community projects, and resources for the [Shrike](https://github.com/vicharak-in/shrike) family of FPGA development boards by [Vicharak](https://vicharak.in).
 
-Know something that should be here? [Open a PR](../../pulls) or [post in Discussions](../../discussions)!
+Know something that should be here? [Open a PR](https://github.com/vicharak-in/shrike/pulls) or [post in Discussions](https://github.com/vicharak-in/shrike/discussions)!
 
 ---
 
@@ -49,7 +49,7 @@ Hands-on guides by the community and third parties:
 |--------|-------|------|----------|
 | [CIRCUITSTATE](https://www.circuitstate.com/tutorials/getting-started-with-vicharak-shrike-lite-rp2040-slg47910-fpga-development-board/) | Getting Started with Vicharak Shrike-Lite RP2040 + SLG47910 FPGA Development Board | Jan 2026 | EN |
 
-> **Want to add your tutorial?** We'd love to feature it. Write about your experience with Shrike and [open a PR](../../pulls) to add it here.
+> **Want to add your tutorial?** We'd love to feature it. Write about your experience with Shrike and [open a PR](https://github.com/vicharak-in/shrike/pulls) to add it here.
 
 ## Community Projects
 
@@ -59,7 +59,7 @@ Projects built by the community using Shrike:
 |---------|--------|-------------|----------|
 | [shrike_flash Starter](https://github.com/stonedev-app/shrike_flash) | [@stonedev-app](https://github.com/stonedev-app) | LED blink starter project with full Japanese documentation | JP |
 
-> **Built something with Shrike?** Share it in [Discussions → Show & Tell](../../discussions) or [open a PR](../../pulls) to add it here!
+> **Built something with Shrike?** Share it in [Discussions → Show & Tell](https://github.com/vicharak-in/shrike/discussions) or [open a PR](https://github.com/vicharak-in/shrike/pulls) to add it here!
 
 ## Forum Discussions
 
@@ -84,7 +84,7 @@ Shrike's presence in the broader open-source ecosystem:
 | Store | Board | Region |
 |-------|-------|--------|
 | [Vicharak Store](https://store.vicharak.in/?product=shrike) | Shrike-Lite (RP2040) | Worldwide |
-| [Crowd Supply](https://www.crowdsupply.com/vicharak/shrike) | Shrike (RP2350) | Worldwide (coming soon) |
+| [Crowd Supply](https://www.crowdsupply.com/vicharak/shrike) | Shrike (RP2350) | See campaign for availability |
 | [Robu.in](https://robu.in/product/vicharak-shrike-lite-open-source-mcu-fpga-development-board/) | Shrike-Lite (RP2040) | India |
 | [Fab.to" Lab](https://www.fabtolab.com/vicharak-shrike-lite-fpga-1120-5-input-luts-rp2040-arm-cortex-m0-microcontroller) | Shrike-Lite (RP2040) | India |
 
@@ -94,7 +94,6 @@ Shrike's presence in the broader open-source ecosystem:
 |------------|-------------|
 | [vicharak-in/shrike](https://github.com/vicharak-in/shrike) | Main monorepo — examples, docs, hardware, tools |
 | [vicharak-in/shrike_arduino](https://github.com/vicharak-in/shrike_arduino) | ShrikeFlash Arduino library for FPGA bitstream flashing |
-| [vicharak-in/shrike-lite](https://github.com/vicharak-in/shrike-lite) | Legacy repo (merged into main shrike repo) |
 | [vicharak-in/shrike_fpga](https://github.com/vicharak-in/shrike_fpga) | Legacy repo — archived, merged into main shrike repo |
 
 ## Learning Resources

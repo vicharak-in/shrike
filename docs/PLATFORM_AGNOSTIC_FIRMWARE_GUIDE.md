@@ -261,7 +261,7 @@ void setup() {
 
 ## MicroPython — Using `sys.platform`
 
-### How It Works
+### How the firmware selects the platform
 
 MicroPython doesn't have a preprocessor. Instead, you detect the platform at runtime using `sys.platform`:
 

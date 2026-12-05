@@ -1,28 +1,18 @@
 .. _shrike-home:
 
-..
-   Vicharak master file, created by
-   sphinx-quickstart on Tue May  9 19:32:34 2023.
-   You can adapt this file completely to your liking, but it should at least
-   contain the root `toctree` directive.
-
 .. rst-class:: lead
 
 ##############################################
- Welcome to Shrike documentation!
+ Welcome to the Shrike documentation!
 ##############################################
 
-Shrike is a family of low cost affordable FPGA development board along with a host microcontroller. 
-Currently the family features these three members -: 
+Shrike is a family of low-cost development boards that pair an FPGA with a host microcontroller. The family includes three boards:
 
 1. Shrike-lite (FPGA with RP2040) 
 2. Shrike      (FPGA with RP2350)
 3. Shrike-fi   (FPGA with ESP32-S3)
  
-And a lot version under development.
-
-
-We at vicharak have kept in mind need of a learner, maker and a hobbyist while designing this art. This dev board will be your stepping stone in the field of FPGA , reconfigurable and heterogenous computing.
+We designed Shrike for learners, makers, and hobbyists who want to explore FPGAs, reconfigurable computing, and heterogeneous computing.
 
 .. image:: ./../asset/shrike_block.svg
    :width: 100%

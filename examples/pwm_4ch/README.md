@@ -18,9 +18,9 @@ This example teaches multi-channel PWM generation, duty-cycle control, and seque
 
 | Board                | Firmware                | Status   |
 | -------------------- | ----------------------- | -------- |
-| Shrike-Lite (RP2040) | `firmware/arduino-ide/` | ✅ Tested |
-| Shrike (RP2350)      | `firmware/arduino-ide/` | ✅ Tested |
-| Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ✅ Tested |
+| Shrike-Lite (RP2040) | Arduino IDE | ✅ Tested |
+| Shrike (RP2350)      | Arduino IDE | ✅ Tested |
+| Shrike-fi (ESP32-S3) | Arduino IDE | ✅ Tested |
 
 > FPGA bitstream is the same across all boards.
 
@@ -38,7 +38,7 @@ No external hardware required.
 ## Quick Start (Pre-Built Bitstream)
 
 1. Connect Shrike board via USB
-2. Upload `bitstream/pwm_4channel.bin` using ShrikeFlash
+2. Upload `bitstream/pwm_4ch.bin` using ShrikeFlash
 3. Expected result:
 
    * LEDs 0–3 show PWM-based brightness variation

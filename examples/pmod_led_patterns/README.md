@@ -38,7 +38,7 @@ Signals:
 
 1. Connect your Shrike board via USB
 2. Attach the LED PMOD
-3. Upload `bitstream/pmod_pattern_generator.bin` using ShrikeFlash
+3. Upload `bitstream/pmod_led_patterns.bin` using ShrikeFlash
 4. Expected result: LED patterns automatically cycle on the PMOD
 
 ## Build From Source

@@ -35,7 +35,7 @@ Mechanical switches do not change state cleanly when pressed or released. Instea
 
 ## Features
 - Configurable multi-channel support using `NUM_PORTS`
-- Eliminates the unwanted bounces made by mechanical swithes  
+- Eliminates the unwanted bounces made by mechanical switches
 - Default 10 ms debounce at 50 MHz (can be configurable) 
 - Clean, stable output (`o_pulse`)
 
@@ -113,11 +113,11 @@ The following screenshot shows the `i_pulse` input (raw switch signal) and the `
 Read the firmware file(s) under [firmware](firmware) directory to get an overview on how to interface and test the debouncer example on ShrikeLite.
 
 ### Quick steps for Arduino IDE
-- Connect the board as per the [block diagram](https://github.com/vicharak-in/shrike/tree/main/examples/debouncer#block-diagram).
+- Connect the board as per the [block diagram](#block-diagram).
 - Connect the board to your machine via USB.
-- Open [Arduino IDE](https://github.com/vicharak-in/shrike/blob/main/docs/getting_started.md#using-it-with-arduinoide) and select the correct board configuration.
+- Open [Arduino IDE](https://github.com/vicharak-in/shrike/blob/main/docs/getting_started.md#shrike-with-arduino-ide) and select the correct board configuration.
 - Copy the code or open the ino file in the Arduino IDE.
-- Copy the [generated](https://github.com/vicharak-in/shrike/blob/main/docs/generating_your_first_bitstream.md) [bitstream](ffpga/src/) to [data](https://github.com/vicharak-in/shrike/blob/main/docs/getting_started.md#step-4-programming-the-fpga-from-arduinoide) folder.
+- Copy the [generated](https://github.com/vicharak-in/shrike/blob/main/docs/generating_your_first_bitstream.md) [bitstream](ffpga/src/) to [data](https://github.com/vicharak-in/shrike/blob/main/docs/getting_started.md#step-4-programming-the-fpga-from-arduino-ide) folder.
 - Build and upload the file system ([littleFS](https://github.com/vicharak-in/shrike/blob/main/docs/getting_started.md#step-2-adding-the-littlefs-tool)) and the sketch.
 - Open the [serial terminal](https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-monitor/) and view the logs after button press and release events.
 
@@ -162,5 +162,5 @@ The button is released
 ```
 
 > **Observation:**  
-> For a single button press and release event, the associated events have been reported succesfully.
+> For a single button press and release event, the associated events have been reported successfully.
 >

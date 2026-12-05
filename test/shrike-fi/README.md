@@ -3,7 +3,7 @@
 This script is used to verify the functionality of the GPIO pins on the Shrike Fi, check PSRAM detection, and determine the available PSRAM size.
 
 ## Setup & Execution
-### Install Python3 Environment and serial screen tool (Required). If both are already Install then skip.
+### Install Python 3 and the serial tools. Skip any tools you already have.
 1. Install Python3 and pip
 ```bash 
 sudo apt update
@@ -36,13 +36,13 @@ git clone https://github.com/vicharak-in/shrike.git
 Explanation:
 This command downloads the project files from the remote Git repository to your local system.
 
-### Nevigate the project directory 
+### Navigate to the project directory
 ``` bash
 cd shrike/test/shrike-fi/
 ```
 ### Repository Contents
 
-After cloning, ensure the following essential files and folder are present in the project directory and their functions.
+The project directory contains the following files.
 
 1. ``` flash_test.sh ```
 - Flashes firmware to multiple Shrike-Fi (ESP32-S3) boards
@@ -55,16 +55,16 @@ After cloning, ensure the following essential files and folder are present in th
 2. ``` test_firmware.bin ```
 - Initializes the ESP32-S3 at startup
 
-3. ``` bootloder.bin ```
+3. ``` bootloader.bin ```
 - Initializes the ESP32-S3 at startup
 
 4. ``` partition-table.bin```
 - Defines memory layout (flash partitions)
 
-5. ``` bin_streamer.py ```
+5. ``` serial_flash_tool/bin_streamer.py ```
 - Reads .bin file data from the PC and sends it over serial (UART) to all active ports.
 
-### Follow the below steps to run the script on a Linux system terminal:
+### Run the script from a Linux terminal
 
 1. Make the Script Executable
 ```bash
@@ -83,7 +83,7 @@ newgrp dialout
 ```bash
 ./flash_test.sh
 ```
-"After the setup only run ``` ./flash_tesh.sh ``` command only to Run the script." 
+After setup, run `./flash_test.sh` for subsequent tests.
 
 **Important:**
 Start serial logging only if ```PSRAM``` is connected.
@@ -99,13 +99,13 @@ sudo screen /dev/ttyACM0 115200
 5. To exit the session, press `Ctrl + A`, then type `:quit`. Alternatively, you can disconnect the Shrike-Fi board's USB cable.
 
 
-## After Run the Script successfully
-Open serial_flash_tool folder using command ```cd serial_flash_tool``` and **python file** and **blink_all.bin** in the folder then run Command.
+## After running the script
+Change to the `serial_flash_tool` directory, which contains the Python script and `blink_all.bin`, then run:
 
 ```bash
 python3 bin_streamer.py blink_all.bin 
 ```
-Wait until all .bin file (bytes) are fully send on UART; only after the entire transfer is complete FPGA flashing process begin.
+Wait for the entire bitstream to transfer over UART. FPGA flashing begins once the transfer finishes.
 
 **Check that the generated logs match the expected output shown in the Images folder.**
 

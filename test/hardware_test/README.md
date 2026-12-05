@@ -1,16 +1,16 @@
-# Test Bed for shrike hardware
+# Shrike Hardware Test Setup
 
-### Follow these steps to use 
+## Run the hardware test
 
-1. Clone the Shrike-lite Project 
+1. Clone the Shrike repository
 ```
-git clone https://github.com/vicharak-in/shrike-lite.git
+git clone https://github.com/vicharak-in/shrike.git
 ```
 
-2. Change directory to the hardware_test dir in test dir
+2. Open the test directory
 
 ```
-cd shrike-lite/test/hardware_test
+cd shrike/test/hardware_test
 ```
 
 3. Execute the setup file 
@@ -26,6 +26,6 @@ sudo chmod +x test_shrike.sh
 sudo ./test_shrike.sh
 ```
 
-5. Connect the Boards One after another and you are good to Go
+5. Connect the boards one at a time.
 
 

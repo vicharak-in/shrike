@@ -80,7 +80,7 @@ To prevent damage:
 ## Quick Start (Pre-Built Bitstream)
 
 1. Connect ultrasonic sensor to FPGA
-2. Upload `bitstream/ultrasonic.bin` using ShrikeFlash
+2. Upload `bitstream/ultrasonic_sensor.bin` using ShrikeFlash
 3. Upload Arduino firmware
 4. Observe detection events on serial terminal
 

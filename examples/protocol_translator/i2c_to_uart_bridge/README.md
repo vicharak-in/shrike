@@ -33,7 +33,7 @@ example instead (there the FPGA is the I²C master).
 | -------------------- | ----------------------- | ----------- |
 | Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   |
 | Shrike (RP2350)      | `firmware/micropython/` | ⬜ Untested |
-| Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ⬜ Untested |
+| Shrike-fi (ESP32-S3) | Arduino IDE | ⬜ Untested |
 
 > The FPGA bitstream is the same across all boards. The RP2350 self-test uses
 > the RP2040 I²C register addresses only where noted (not needed here — the
@@ -78,8 +78,8 @@ the fixed on-board RP2040↔FPGA wiring.
 ## Quick Start (Pre-Built Bitstream)
 
 1. Connect the Shrike board over USB.
-2. Flash `bitstream/i2c_to_uart_bridge.bin` to the FPGA (ShrikeFlash / `shrike.flash`).
-3. Upload and run `firmware/micropython/i2c_to_uart_bridge.py` on the RP2040.
+2. Flash `bitstream/i2c_to_uart.bin` to the FPGA (ShrikeFlash / `shrike.flash`).
+3. Upload and run `firmware/micropython/i2c_to_uart.py` on the RP2040.
 4. Watch the REPL — it runs both directions and prints `STATUS: SUCCESS`.
 
 ## Build From Source
@@ -111,7 +111,7 @@ the fixed on-board RP2040↔FPGA wiring.
 
 ### Firmware (MicroPython)
 
-1. Upload `firmware/micropython/i2c_to_uart_bridge.py`.
+1. Upload `firmware/micropython/i2c_to_uart.py`.
 2. Run it. The RP2040 uses `machine.I2C(1)` as master and `machine.UART(0)` as
    the peer — no register pokes needed.
 

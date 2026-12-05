@@ -1,6 +1,6 @@
-# FPGA Flasher over Wi-Fi (Shrike fi)
+# FPGA Flasher over Wi-Fi (Shrike-fi)
 
-This project lets you upload an FPGA bitstream file from a browser to an Shrike fi over Wi-Fi, store it in SPIFFS, and stream it to an FPGA over SPI.
+This project lets you upload an FPGA bitstream file from a browser to a Shrike-fi board over Wi-Fi, store it in SPIFFS, and stream it to an FPGA over SPI.
 
 ## Features
 
@@ -35,7 +35,7 @@ const char *password = <"PASSWORD">;
 
 ## Build and Flash
 
-1. Open `fpga_flasher.ino` in Arduino IDE.
+1. Open [Web_FPGA_programmer.ino](firmware/Web_FPGA_programmer.ino) in the Arduino IDE.
 2. Select your ESP32-S3 board and correct serial port.
 3. Make sure ESP32 core for Arduino is installed.
 4. Upload the sketch.
@@ -46,7 +46,7 @@ const char *password = <"PASSWORD">;
 2. Wait for Wi-Fi connection and note the printed IP address.
 3. Open that `IP` in your browser.
 4. Drag/drop or select your `FPGA_bitstream` file.
-5. Wait for completion message:
+5. Wait for the completion message:
    `FILE UPLOADED IN ESP32S3 & FPGA FLASHING DONE`
 
 ## Serial Output (Expected)
@@ -61,7 +61,7 @@ You should see logs similar to:
 
 ## Notes
 
-- SPI clock is configured as `16 MHz` (`SPI_CLOCK = 1000 * 16000`) as per configuration Documentation.
+- SPI clock is configured as `16 MHz` (`SPI_CLOCK = 1000 * 16000`).
 - Upload files are saved in SPIFFS using their uploaded filename.
 - The upload handler writes to SPIFFS first, then transmits file contents to FPGA.
 

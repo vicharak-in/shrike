@@ -25,8 +25,8 @@ The module:
 | Board                | Firmware                | Status               |
 | -------------------- | ----------------------- | -------------------- |
 | Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested |
-| Shrike (RP2350)      | `firmware/arduino-ide/` | ⬜ Untested           |
-| Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ⬜ Untested           |
+| Shrike (RP2350)      | Arduino IDE | ⬜ Untested           |
+| Shrike-fi (ESP32-S3) | Arduino IDE | ⬜ Untested           |
 
 > FPGA bitstream is the same across all boards.
 

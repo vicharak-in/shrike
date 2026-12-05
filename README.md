@@ -2,26 +2,26 @@
 
 ![image](./asset/shrike_cover.svg)
 
-Shrike is a family of low cost affordable FPGA development board along with a host microcontroller. 
-Currently the family features these two members -: 
+Shrike is a family of low-cost development boards that pair an FPGA with a host microcontroller.
+The family includes three boards:
 
 1. Shrike-lite (FPGA with RP2040) 
 2. Shrike      (FPGA with RP2350)
 3. Shrike-fi   (FPGA with ESP32-S3) 
 
-And a lot version under development.
+More variants are in development.
 
 We usually work on very complex FPGA-based projects built around [Vaaman](https://vicharak.in/vaaman) and its upcoming series. However, Shrike is a passion project at Vicharak, driven by our love for engineering across both embedded microcontrollers and FPGAs.
 
 Our goal is to make FPGAs accessible to everyone by offering robust toolchains, high-quality hardware, and strong ecosystem support. We’re committed to keeping the hardware prices extremely low, and every piece of software for Shrike will be completely open-source.
 
-We at vicharak have kept in mind need of a learner, maker and a hobbyist while designing this art. This dev board will be your stepping stone in the field of FPGA, reconfigurable and heterogenous computing.
+We designed Shrike for learners, makers, and hobbyists who want to explore FPGAs, reconfigurable computing, and heterogeneous computing.
 
 We invite contributors from all over the world to join us in this mission. Together, let’s make FPGA technology truly accessible to all. 
 
 ### Get the Hardware 
 
-Shrike-lite the RP2040 version of the family is available at our store for worldwide shipping and the Shrike RP2350 version will be available on the crowdsupply soon. You can follow the links below to get both.
+The Vicharak Store ships Shrike-lite worldwide. See the listings below for each board’s availability.
 
 
 #### 1. [Shrike-lite](https://store.vicharak.in/?product=shrike&post_type=product&name=shrike&v=13b5bfe96f3e)
@@ -30,7 +30,7 @@ Shrike-lite the RP2040 version of the family is available at our store for world
 
 #### 3. [Shrike-fi](https://store.vicharak.in/?product=v002743)
 
-### Board level Block Diagram
+### Board-Level Block Diagram
 
 <div align="center">
 
@@ -39,7 +39,7 @@ Shrike-lite the RP2040 version of the family is available at our store for world
 </div>
 
 
-### Key Features : 
+### Key Features
 
 | **Feature**                          | **Shrike**             | **Shrike-lite**        |**Shrike-fi**       |
 |:-----------------------------------:|:-----------------------:|:----------------------:|:------------------:|
@@ -54,65 +54,57 @@ Shrike-lite the RP2040 version of the family is available at our store for world
 | WiFi                                | ❌                      | ❌                     | ✅                 |
 | BLE                                 | ❌                      | ❌                     | ✅                 |
 | Optional Add-on Features                                                                                    |
-| PSRAM (QSPI) ( Optional )           | ❌                      | ❌                     | Upto 8 MB          |
-| BMS On Board ( Optional )           | ❌                      | ❌                     | ✅                 | 
+| PSRAM (QSPI) (optional)           | ❌                      | ❌                     | Up to 8 MB          |
+| Onboard BMS (optional)           | ❌                      | ❌                     | ✅                 |
 
 
 #### **Note**
 
-The optional add on for the Shrike-fi are not soldered in the base version , board version with these part soldered will be launched at later date.
-However you can solder them yourself in the base version as well read more [here](https://vicharak-in.github.io/shrike/hardware_overview.html#shrike-hardware-overview).
+The base Shrike-fi ships without the optional PSRAM and battery management components.
+You can solder them yourself using the [parts list and placement guide](https://vicharak-in.github.io/shrike/hardware_overview.html#optional-add-on).
 
 ### Check out 
  1. [Documentation](https://vicharak-in.github.io/shrike/index.html)
- 2. [Pin_outs](https://vicharak-in.github.io/shrike/shrike_pinouts.html)
- 3. [FPGA_CPU_Interconnect](https://vicharak-in.github.io/shrike/shrike_pinouts.html#fpga-rp2040-communication-pin-outs)
+ 2. [Pinouts](https://vicharak-in.github.io/shrike/shrike_pinouts.html)
+ 3. [FPGA–MCU interconnect](https://vicharak-in.github.io/shrike/shrike_pinouts.html#fpga-rp2040-rp2350-communication-pin-outs)
 
 
 
 ## Shrike Projects
 
-Want to see what people have built with Shrike , or show off your own build?
+Want to see what people have built with Shrike or show off your own build?
 
 Check out **[shrike_projects](https://github.com/vicharak-in/shrike_projects)**.
 
-The [`examples/`](examples/) folder here is focused on *teaching* , one
-concept per example. Built something cool with your Shrike? Add it to the
-projects repo , creative scope is unlimited.
+Each design in the [examples folder](examples/) teaches one concept. If you’ve built a project of your own, share it in the projects repository.
 
 Not sure which repo your contribution belongs in? See the
 [classification criteria](EXAMPLE_OR_PROJECT.md).
 
 
-## 📫 Join our communities at :
+## 📫 Join our communities
   
    [<img src="./asset/discord-icon.svg" width="10%"/>](https://discord.com/invite/EhQy97CQ9G)  &nbsp; [<img src="./asset/x_icon.png" width="10%"/>](https://x.com/Vicharak_In)  &nbsp; [<img src="./asset/vicharak_icon.png" width="10%"/>](https://discuss.vicharak.in/)  &nbsp; [<img src="https://img.icons8.com/color/48/000000/linkedin.png" width="10%"/>](https://www.linkedin.com/company/vicharak-in)  &nbsp; [<img src="./asset/reddit_icon.jpeg" width="10%"/>](https://www.reddit.com/r/Vicharak/)  &nbsp;
 
-### Note
- 
-We are building a ecosystem for learners , makers and hobbyist around shrike and the projects that will follow in future, thus we request you contribution in the same. Join our communities across all the platforms, pitch and showcase your ideas with Shrike. 
+Join the Shrike community to pitch ideas and share what you’ve built.
 
-Thank You 
+## Contribution Guidelines
 
-## Contribution Guideline  
-
-Your contribution to the Shrike project are always welcome.
-To contribute fork the project test your changes and create a PR. Few things in to keep in mind for better contribution. 
-Please read the Contribution [Guide](./CONTRIBUTING.md) to know them.
+We welcome contributions. Fork the repository, test your changes, and open a pull request. See the [contribution guide](./CONTRIBUTING.md) for details.
 
 
-### What to contribute ? 
+### What can I contribute?
 
-You can contribute the project's and example's that you have designed on Shrike or any utils that you might have designed.
+Share projects, examples, or utilities you’ve built for Shrike.
 
-We also have live bounty from time to time check it [here](./bounty.md) 
+We also post [bounties](./bounty.md) from time to time.
 
 ## LICENSE 
 
 ### Software
 
 This project’s software is licensed under the GNU General Public License v2.0 (GPL-2.0).
-See the [LICENSE](./LICENSE.md)for details.
+See the [LICENSE](./LICENSE.md) for details.
 
 ### Hardware
 

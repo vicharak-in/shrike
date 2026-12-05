@@ -43,14 +43,14 @@ No external hardware required. The configuration utilizes the internal routing b
 
 1. Connect your Shrike board via USB.
 2. Upload `bitstream/dspi_pio_echo.bin` using ShrikeFlash.
-3. To view raw bit transmissions, run `firmware/micropython/dspi_pio_echo.py` on the MCU.
+3. To view raw bit transmissions, run `firmware/micropython/combined/dspi_pio_echo.py` on the MCU.
 4. Open the serial monitor and type characters.
 5. **Expected result:** The MCU will transmit the characters, and the terminal will print the clock-by-clock dual-bit transmission alongside periodic `0xFF` async alerts.
 
 ## Build From Source
 
 ### FPGA (Verilog)
-1. Open `ffpga/dspi_pio_echo.ffpga` in Go Configure Software Hub.
+1. Open `dspi_pio_echo.ffpga` in Go Configure Software Hub.
 2. Click Synthesize → Generate Bitstream.
 3. Output will be in `ffpga/build/`.
 
