@@ -29,7 +29,9 @@
 // SPI LOAD PROTOCOL (Mode 0, MSB-first, 8-bit; reuse spi_target.v):
 //   0xA0  enter load (halt core, reset write pointer)
 //   4096 bytes  program image, little-endian, zero-padded to the fixed length
-//   0xA2  run (release the core)     0xA3  halt (re-arm before a new 0xA0)
+//   0xA2  run (release the core)     0xA3  halt (hold the core before 0xA2)
+//   The SPI target is off while the core runs (pin 4 is then UART TX), so 0xA3
+//   and 0xA0 are not heard after 0xA2; the host re-flashes to load again.
 //
 // UART BUS (board's dedicated FPGA<->RP2040 UART pins, 115200 8N1):
 //   FPGA pin 4 = TX (-> RP2040 GPIO1, its UART0 RX)

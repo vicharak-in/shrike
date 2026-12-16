@@ -22,7 +22,13 @@
 #   0xA0             enter load (halt core, reset write pointer)
 #   <4096 bytes>     program image, little-endian, zero-padded to the fixed length
 #   0xA2             run (release the core)
-#   0xA3             halt (re-arm before loading a new program)
+#   0xA3             halt (only heard before 0xA2, see below)
+#
+# Once 0xA2 releases the core, the FPGA stops listening on SPI: pin 4 is the SPI
+# chip-select during load and becomes the UART TX while the core runs, so the
+# top switches its SPI target off. 0xA3 and 0xA0 sent after that are not heard,
+# and the old program keeps running. A fresh flash resets the fabric, so
+# load_and_run() re-flashes first whenever the core may have been released.
 #
 # USAGE (on the board, via Thonny/mpremote):
 #   1. Copy bitstream/shrike_serv.bin + this file + the serv_tests/ dir to the board.
@@ -61,6 +67,11 @@ spi = SPI(CONFIG['spi_id'],
           sck=Pin(CONFIG['sck']), mosi=Pin(CONFIG['mosi']), miso=Pin(CONFIG['miso']))
 cs = Pin(CONFIG['cs'], Pin.OUT, value=1)
 
+# True when the core may be running, so the loader cannot hear SPI until the
+# FPGA is flashed again. It starts True because this script cannot know what an
+# earlier run left on the FPGA.
+core_released = True
+
 
 def spi_cmd(byte):
     """Send one control byte as its own chip-select frame (one FSM step)."""
@@ -70,20 +81,28 @@ def spi_cmd(byte):
 
 
 def load_and_run(image):
-    """Stream a program image into BRAM (padded to 4096 bytes) and start the core."""
+    """Stream a program image into BRAM (padded to 4096 bytes) and start the core.
+    Re-flashes first if the core may already be running, since a running core
+    cannot be halted or reloaded over SPI."""
+    global core_released
     img = (bytes(image) + b'\x00' * PROG_BYTES)[:PROG_BYTES]
-    spi_cmd(0xA3)                 # halt + re-arm
+    if core_released:
+        flash_bitstream()         # the only way back to the loader
     spi_cmd(0xA0)                 # enter load
     cs.value(0)                   # one burst for the whole payload (fast)
     spi.write(img)
     cs.value(1)
-    spi_cmd(0xA2)                 # run
+    spi_cmd(0xA2)                 # run: the loader stops listening from here
+    core_released = True
 
 
 def flash_bitstream():
-    """Load the FPGA bitstream and let the fabric settle. Call once at start."""
+    """Load the FPGA bitstream and let the fabric settle. This resets the
+    fabric, so the core is held and the loader listens again."""
+    global core_released
     shrike.flash(CONFIG['bitstream'])
     time.sleep(1)
+    core_released = False
 
 
 def read_result(settle=0.3):
