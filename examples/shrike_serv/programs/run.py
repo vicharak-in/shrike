@@ -97,7 +97,8 @@ def main():
     ap.add_argument("--port", default=None)
     ap.add_argument("--keep", action="store_true", help="keep the built .elf/.bin")
     ap.add_argument("--compile-only", action="store_true", help="build the .bin, skip the board")
-    ap.add_argument("--no-flash", action="store_true", help="don't re-flash the bitstream first")
+    ap.add_argument("--no-flash", action="store_true", help="don't flash before loading; run_test() still re-flashes when "
+                         "a program may be running, since a running core cannot be reloaded")
     ap.add_argument("--shell", action="store_true",
                     help="load a UART program and open its interactive terminal")
     a = ap.parse_args()
