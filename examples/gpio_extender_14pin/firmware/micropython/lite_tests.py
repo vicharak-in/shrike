@@ -53,6 +53,13 @@ print("  - MISO: GPIO 0, MOSI: GPIO 3, SCK: GPIO 2, CS: GPIO 1")
 # STEP 2: Define Helper Functions
 # ==============================================================================
 
+# The FPGA writes a whole bank (pins 0-7 or pins 8-13) with each command, so we
+# keep a copy of what we last sent. Changing one pin updates its bit in the copy
+# and sends the whole byte, which leaves the other pins in that bank as they were.
+# These start at the FPGA's reset values: all pins inputs, all outputs LOW.
+dir_state = 0x3FFF   # 1 = input, 0 = output
+out_state = 0x0000   # 1 = HIGH,  0 = LOW
+
 def send_command(cmd_byte, data_byte):
     """
     Send a 2-byte command to the FPGA.
@@ -120,29 +127,23 @@ def set_pin_direction(pin_num, is_input):
         print(f"Error: Pin {pin_num} is out of range (0-13)")
         return
     
+    global dir_state
+
     # The FPGA uses these commands:
     # 0x10 = Set direction for pins 0-7
     # 0x11 = Set direction for pins 8-13
-    
-    # We need to set the correct bit: 1=input, 0=output
-    if pin_num < 8:
-        # Pins 0-7: use command 0x10
-        # For simplicity, we'll set one pin at a time
-        # In real use, you'd read-modify-write to preserve other pins
-        bit_value = 1 if is_input else 0
-        mask = 1 << pin_num
-        if is_input:
-            send_command(0x10, 0xFF)  # Set all to input first (simple approach)
-        else:
-            send_command(0x10, 0x00)  # Set all to output first
+
+    # Change only this pin's bit (1=input, 0=output), keep the others
+    if is_input:
+        dir_state |= (1 << pin_num)
     else:
-        # Pins 8-13: use command 0x11
-        bit_value = 1 if is_input else 0
-        if is_input:
-            send_command(0x11, 0x3F)  # Set all to input
-        else:
-            send_command(0x11, 0x00)  # Set all to output
-    
+        dir_state &= ~(1 << pin_num)
+
+    if pin_num < 8:
+        send_command(0x10, dir_state & 0xFF)         # Pins 0-7
+    else:
+        send_command(0x11, (dir_state >> 8) & 0x3F)  # Pins 8-13
+
     direction = "INPUT" if is_input else "OUTPUT"
     print(f"  Pin {pin_num} set as {direction}")
 
@@ -163,19 +164,23 @@ def write_pin(pin_num, value):
         print(f"Error: Pin {pin_num} is out of range (0-13)")
         return
     
+    global out_state
+
     # The FPGA uses these commands:
     # 0x20 = Write to pins 0-7
     # 0x21 = Write to pins 8-13
-    
-    if pin_num < 8:
-        # Create a byte with just this pin set
-        data = (1 << pin_num) if value else 0
-        send_command(0x20, data)
+
+    # Change only this pin's bit, keep the others
+    if value:
+        out_state |= (1 << pin_num)
     else:
-        # Pins 8-13
-        data = (1 << (pin_num - 8)) if value else 0
-        send_command(0x21, data)
-    
+        out_state &= ~(1 << pin_num)
+
+    if pin_num < 8:
+        send_command(0x20, out_state & 0xFF)         # Pins 0-7
+    else:
+        send_command(0x21, (out_state >> 8) & 0x3F)  # Pins 8-13
+
     state = "HIGH" if value else "LOW"
     print(f"  Pin {pin_num} set to {state}")
 
@@ -192,6 +197,9 @@ def write_all_pins(value):
         write_all_pins(0x0000)  # Set all pins LOW
         write_all_pins(0x1234)  # Set pattern 0001001000110100
     """
+    global out_state
+    out_state = value & 0x3FFF
+
     # Send lower 8 bits (pins 0-7)
     send_command(0x20, value & 0xFF)
     
@@ -213,6 +221,9 @@ def set_all_directions(value):
         set_all_directions(0x3FFF)  # All inputs
         set_all_directions(0x00AA)  # Pins 1,3,5,7 as inputs, rest outputs
     """
+    global dir_state
+    dir_state = value & 0x3FFF
+
     # Send lower 8 bits (pins 0-7)
     send_command(0x10, value & 0xFF)
     
