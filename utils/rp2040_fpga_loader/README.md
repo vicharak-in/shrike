@@ -70,8 +70,9 @@ A loader image without a patched bitstream blinks the LED fast and does not touc
 
 ## Tested
 
-- Shrike Lite: bitstreams built with the open forgefpga-flow (a blinky; a design toggling FPGA GPIO17/18, seen on RP2040 GPIO15/14) configure and run with the RAM flavour.
-- Both flavours build with Pico SDK 2.x / `arm-none-eabi-gcc`; the flash flavour image was checked to contain the bitstream, but has **not** been run on a board yet.
+- Shrike Lite: bitstreams built with the open forgefpga-flow (blinkies; a design toggling FPGA GPIO17/18, seen on RP2040 GPIO15/14) configure and run with the RAM flavour, including `--reboot-secs` (back to the firmware on flash afterwards).
+- Shrike Lite: the flash `.uf2` (blinky embedded) boots straight into the loader from flash (USB CDC enumerates).
+- Both flavours build with Pico SDK 2.x (TinyUSB submodule initialised) / `arm-none-eabi-gcc`.
 
 ## Limitations
 
