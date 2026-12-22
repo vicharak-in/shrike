@@ -57,7 +57,12 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         p = os.path.join(d, "loader_patched.bin")
         open(p, "wb").write(patched)
-        rc = run([a.picotool, "load", "-x", "-t", "bin", p, "-o", "0x20000000"])
+        # the BOOTSEL device can take several seconds to enumerate after the reboot
+        for _ in range(10):
+            rc = run([a.picotool, "load", "-x", "-t", "bin", p, "-o", "0x20000000"])
+            if rc == 0 or a.no_reboot_to_bootsel:
+                break
+            time.sleep(1.5)
     sys.exit(rc)
 
 
