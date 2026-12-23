@@ -51,11 +51,21 @@ static void out(uint pin, bool v)
 
 static void fpga_configure(const uint8_t *bs, size_t len)
 {
-    /* SS, EN and PWR low: FPGA off, SS selects configuration mode */
+    /*
+     * Power-cycle the FPGA twice: SS, EN and PWR low (FPGA off, SS low selects
+     * configuration mode) for 100 ms, then EN and PWR high for 100 ms. On this
+     * board a single cycle is only reliable on the first load after a USB
+     * power-up; after that the fabric can come up configured but with its
+     * GPIO outputs frozen. A second cycle fixes it (20/20 loads in testing of
+     * the shrike-usb-dfu loader); why is not understood.
+     */
     out(PIN_SS, 0); out(PIN_EN, 0); out(PIN_PWR, 0);
-    sleep_ms(100);
-    gpio_put(PIN_EN, 1); gpio_put(PIN_PWR, 1);
-    sleep_ms(100);
+    for (int cycle = 0; cycle < 2; cycle++) {
+        gpio_put(PIN_SS, 0); gpio_put(PIN_EN, 0); gpio_put(PIN_PWR, 0);
+        sleep_ms(100);
+        gpio_put(PIN_EN, 1); gpio_put(PIN_PWR, 1);
+        sleep_ms(100);
+    }
     /* SS high for 2 ms, then low: FPGA ready for the stream */
     gpio_put(PIN_SS, 1);
     sleep_us(2000);
@@ -71,9 +81,9 @@ static void fpga_configure(const uint8_t *bs, size_t len)
     gpio_put(PIN_SS, 1);
     sleep_ms(100);
 
-    /* hand SCK/MOSI/MISO back as plain inputs; the FPGA design owns them now */
+    /* hand SCK/MOSI/MISO/SS back as plain inputs; the FPGA design owns them now */
     spi_deinit(spi0);
-    gpio_init(PIN_SCK); gpio_init(PIN_MOSI); gpio_init(PIN_MISO);
+    gpio_init(PIN_SCK); gpio_init(PIN_MOSI); gpio_init(PIN_MISO); gpio_init(PIN_SS);
 }
 
 int main(void)

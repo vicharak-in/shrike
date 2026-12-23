@@ -23,10 +23,11 @@ The RAM flavour is handy for trying bitstreams: nothing is erased, and a reset b
 
 1. SS, EN, PWR low, 100 ms
 2. EN, PWR high, 100 ms
-3. SS high 2 ms, then low
-4. stream the SPI `.bin` on `spi0`, 1 MHz, mode 0, MSB first
-5. SS high, 100 ms
-6. SCK/MOSI/MISO released as inputs (the FPGA design owns them from here); LED blinks slowly
+3. steps 1 and 2 once more (two power cycles in total, see Warm reload below)
+4. SS high 2 ms, then low
+5. stream the SPI `.bin` on `spi0`, 1 MHz, mode 0, MSB first
+6. SS high, 100 ms
+7. SCK/MOSI/MISO/SS released as inputs (the FPGA design owns them from here); LED blinks slowly
 
 ## Build
 
@@ -50,6 +51,10 @@ cmake --build build_flash
 ```
 
 `design.bin` is the SPI bitstream (46,408 bytes) produced by the Go Configure Software Hub flow or the open flow (Yosys + nextpnr-himbaechel, forgefpga-flow), e.g. `examples/led_blink/bitstream/led_blink.bin`.
+
+## Warm reload
+
+A single power cycle is only reliable on the first load after a USB power-up. A later load (second load without replugging) could configure the fabric but leave plain FPGA GPIO outputs frozen. The loader therefore power-cycles the FPGA twice before configuring, and releases SS together with SCK/MOSI/MISO afterwards; this is the sequence used by the shrike-usb-dfu firmware for the same board. Why the second cycle is needed is not understood.
 
 ## Use (RAM flavour)
 
@@ -80,6 +85,8 @@ A loader image without a patched bitstream blinks the LED fast and does not touc
 - Bitstream slot is 64 KiB (`BS_MAX`).
 - The FPGA is configured volatilely: it has to be loaded again after power loss.
 - No readback/verification of the configuration.
+- TinyUSB: the SDK's `lib/tinyusb` submodule must be initialised (or `-DPICO_TINYUSB_PATH=...` given). Without it CMake only warns and the loader builds without USB: it still configures the FPGA, but the board then does not enumerate on USB.
+- Warm reload: Measured on a Shrike Lite (a design was already loaded, so every load was a warm reload; design toggling FPGA GPIO17, read back on RP2040 GPIO15 for 3 x 4 s per load): 3/3 loads with the old single-cycle sequence and 3/3 loads with the two-cycle sequence showed the output toggling (6 transitions in 4 s each). The frozen-output case seen earlier was therefore not reproduced in this test, and these runs do not show a difference between the two sequences. Two power cycles stays because it is what the shrike-usb-dfu firmware needed for reliable loading, but treat the warm-reload behaviour of this loader as not fully characterised.
 
 ## Licence
 
