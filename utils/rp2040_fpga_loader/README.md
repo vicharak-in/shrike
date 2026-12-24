@@ -21,13 +21,15 @@ The RAM flavour is handy for trying bitstreams: nothing is erased, and a reset b
 | MISO | 0 |
 | LED | 4 |
 
-1. SS, EN, PWR low, 100 ms
-2. EN, PWR high, 100 ms
-3. steps 1 and 2 once more (two power cycles in total, see Warm reload below)
-4. SS high 2 ms, then low
-5. stream the SPI `.bin` on `spi0`, 1 MHz, mode 0, MSB first
-6. SS high, 100 ms
-7. SCK/MOSI/MISO/SS released as inputs (the FPGA design owns them from here); LED blinks slowly
+Bit-banged on plain GPIO, following the Renesas ForgeFPGA Configuration Guide (section 7.1, Figure 26). MISO is the FPGA's CONFIG signal (FPGA GPIO6).
+
+1. SS, SCK, MOSI low; MISO is a plain input **without pull-up**
+2. PWR low, 20 ms, EN low as well, both low for 300 ms, then EN and PWR high
+3. wait for CONFIG (MISO) to go **low** (within 5 ms); if it does not, the load fails
+4. wait 3 ms, SS high for 3 us, SS low
+5. stream the bitstream, MSB first, SPI mode 0, roughly 300 kHz
+6. clock zeros until CONFIG goes **high** (up to 10 ms, normally no extra clock is needed); if it does not, the load fails
+7. SS high, then SS/SCK/MOSI/MISO released as inputs (the FPGA design owns them from here); LED blinks slowly (fast blink = load failed)
 
 ## Build
 
@@ -52,11 +54,9 @@ cmake --build build_flash
 
 `design.bin` is the SPI bitstream (46,408 bytes) produced by the Go Configure Software Hub flow or the open flow (Yosys + nextpnr-himbaechel, forgefpga-flow), e.g. `examples/led_blink/bitstream/led_blink.bin`.
 
-## Warm reload
+## Loading again without a power cycle
 
-A single power cycle is only reliable on the first load after a USB power-up. A later load (second load without replugging) could configure the fabric but leave plain FPGA GPIO outputs frozen. The loader therefore power-cycles the FPGA twice before configuring, and releases SS together with SCK/MOSI/MISO afterwards; this is the sequence used by the shrike-usb-dfu firmware for the same board. Why the second cycle is needed is not understood.
-
-Update (later test with the shrike-usb-dfu firmware, which uses the same two-cycle sequence): on a Shrike Lite, loading a blinky into the FPGA twice without replugging left the FPGA LED steady on the second load, and only removing USB power recovered it. The same was seen on a Shrike-Fi. So, in practice, expect one reliable FPGA load per power-up: if a reloaded design does not run, unplug and replug the board. EN/PWR appear to act as sleep/reset controls rather than switching the FPGA supply, so the loader cannot do a real power cycle itself.
+The loader resets the FPGA itself and uses the documented CONFIG handshake, so a design can be loaded repeatedly without replugging the board; the new design runs after every load. The earlier SPI-peripheral sequence (SS pulse of 2 ms, no look at CONFIG, two EN/PWR cycles) configured the fabric but left a second design not running; the handshake above fixed it. Do not enable a pull-up on the MISO pad while loading. Without the reset (PWR/EN low) and the wait for CONFIG low, a warm load is not reliable.
 
 ## Use (RAM flavour)
 
@@ -88,7 +88,7 @@ A loader image without a patched bitstream blinks the LED fast and does not touc
 - The FPGA is configured volatilely: it has to be loaded again after power loss.
 - No readback/verification of the configuration.
 - TinyUSB: the SDK's `lib/tinyusb` submodule must be initialised (or `-DPICO_TINYUSB_PATH=...` given). Without it CMake only warns and the loader builds without USB: it still configures the FPGA, but the board then does not enumerate on USB.
-- Warm reload: Measured on a Shrike Lite (a design was already loaded, so every load was a warm reload; design toggling FPGA GPIO17, read back on RP2040 GPIO15 for 3 x 4 s per load): 3/3 loads with the old single-cycle sequence and 3/3 loads with the two-cycle sequence showed the output toggling (6 transitions in 4 s each). The frozen-output case seen earlier was therefore not reproduced in this test, and these runs do not show a difference between the two sequences. Two power cycles stays because it is what the shrike-usb-dfu firmware needed for reliable loading, but treat the warm-reload behaviour of this loader as not fully characterised (see Warm reload above: one reliable load per power-up).
+- Warm reload: the CONFIG handshake was verified on a Shrike Lite in one run without unplugging or rebooting the RP2040: a slow blink was replaced by a fast blink, and CONFIG went low after the reset and high after the stream on every load. This loader build was board-tested the same way: the RAM flavour loaded a slow blink, then, without unplugging, a fast blink over the running design; the FPGA LED changed from slow to fast and the loader reported success both times.
 
 ## Licence
 
