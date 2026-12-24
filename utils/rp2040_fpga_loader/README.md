@@ -56,6 +56,8 @@ cmake --build build_flash
 
 A single power cycle is only reliable on the first load after a USB power-up. A later load (second load without replugging) could configure the fabric but leave plain FPGA GPIO outputs frozen. The loader therefore power-cycles the FPGA twice before configuring, and releases SS together with SCK/MOSI/MISO afterwards; this is the sequence used by the shrike-usb-dfu firmware for the same board. Why the second cycle is needed is not understood.
 
+Update (later test with the shrike-usb-dfu firmware, which uses the same two-cycle sequence): on a Shrike Lite, loading a blinky into the FPGA twice without replugging left the FPGA LED steady on the second load, and only removing USB power recovered it. The same was seen on a Shrike-Fi. So, in practice, expect one reliable FPGA load per power-up: if a reloaded design does not run, unplug and replug the board. EN/PWR appear to act as sleep/reset controls rather than switching the FPGA supply, so the loader cannot do a real power cycle itself.
+
 ## Use (RAM flavour)
 
 ```
@@ -86,7 +88,7 @@ A loader image without a patched bitstream blinks the LED fast and does not touc
 - The FPGA is configured volatilely: it has to be loaded again after power loss.
 - No readback/verification of the configuration.
 - TinyUSB: the SDK's `lib/tinyusb` submodule must be initialised (or `-DPICO_TINYUSB_PATH=...` given). Without it CMake only warns and the loader builds without USB: it still configures the FPGA, but the board then does not enumerate on USB.
-- Warm reload: Measured on a Shrike Lite (a design was already loaded, so every load was a warm reload; design toggling FPGA GPIO17, read back on RP2040 GPIO15 for 3 x 4 s per load): 3/3 loads with the old single-cycle sequence and 3/3 loads with the two-cycle sequence showed the output toggling (6 transitions in 4 s each). The frozen-output case seen earlier was therefore not reproduced in this test, and these runs do not show a difference between the two sequences. Two power cycles stays because it is what the shrike-usb-dfu firmware needed for reliable loading, but treat the warm-reload behaviour of this loader as not fully characterised.
+- Warm reload: Measured on a Shrike Lite (a design was already loaded, so every load was a warm reload; design toggling FPGA GPIO17, read back on RP2040 GPIO15 for 3 x 4 s per load): 3/3 loads with the old single-cycle sequence and 3/3 loads with the two-cycle sequence showed the output toggling (6 transitions in 4 s each). The frozen-output case seen earlier was therefore not reproduced in this test, and these runs do not show a difference between the two sequences. Two power cycles stays because it is what the shrike-usb-dfu firmware needed for reliable loading, but treat the warm-reload behaviour of this loader as not fully characterised (see Warm reload above: one reliable load per power-up).
 
 ## Licence
 
