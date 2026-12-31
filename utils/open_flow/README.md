@@ -63,7 +63,8 @@ The bitstreams are the same for every board, and the script detects which one is
 
 On Shrike-fi, FPGA GPIO17 and 18 go to the header and not to the ESP32-S3, so the three protocol bridges are skipped. So is
 `gpio_extender_14pin`: it drives FPGA GPIO2, which is connected to the 50 MHz oscillator's output on that board. Do not
-load that example on a Shrike-fi.
+load that example on a Shrike-fi, or `pll_oscillator`, which drives the same pin. `quadrature_decoder` uses GPIO2 as an
+input, so it needs another pin there. This applies to the pre-built bitstreams too.
 
 ## Status
 
