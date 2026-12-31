@@ -4,16 +4,112 @@
 
 A bitstream configures the FPGA to implement your design. Shrike uses the [Renesas SLG47910 ForgeFPGA](https://www.renesas.com/en/products/slg47910).
 
+Before you begin, install the tools in the [setup guide](./tools_setup_guide.md).
+
+In this guide, you’ll create a design that blinks an LED.
+
+::::::{tab-set}
+
+:::::{tab-item} Open source
+:sync: open-source
+
+Generating a bitstream takes three steps:
+
+  1. Write the design
+  2. Map its ports to pins
+  3. Build
+
+## 1. Write the design
+
+In the `open-shrike` folder, create the folder `examples/led_blink/fpga`. Save this design in it as `led_blink.v`:
+
+```
+module led_blink (
+  input  clk,
+  output LED,
+  output clk_en
+  );
+
+  reg [31:0] counter = 0;
+  reg LED_status = 0;
+
+  assign clk_en = 1'b1;
+
+  always @ (posedge clk) begin
+    counter <= counter + 1'b1;
+    if (counter == 50_000_000) begin
+      LED_status <= !LED_status;
+      counter <= 32'b0;
+    end
+  end
+
+  assign LED = LED_status;
+
+endmodule
+```
+
+The design counts cycles of the FPGA’s 50 MHz clock and toggles the LED about once a second. `clk_en` switches the on-chip oscillator on, so hold it high.
+
+The top module must have the same name as the file.
+
+:::{note}
+
+The open-source flow has no separate output-enable pin. An `output` port is always driven. For a pin that you both drive and read, use an `inout` port and release it with `1'bz`:
+
+```
+assign sda  = sda_oe ? sda_out : 1'bz;
+assign sda_in = sda;
+```
+
+:::
+
+## 2. Map the pins
+
+In the same folder, save this pin file as `led_blink.pcf`:
+
+```
+set_io clk    W0
+set_io clk_en OSC_CTRL_EN
+set_io LED    GPIO16
+```
+
+`W0` is the on-chip 50 MHz oscillator, `OSC_CTRL_EN` is its enable, and the board’s FPGA LED connects to `GPIO16`. The [pin reference](https://github.com/Project-Inkwell/open-shrike/blob/main/docs/reference.pcf) lists every pin and option, including pull-ups, the PLL and block RAM.
+
+## 3. Build
+
+```
+make EXAMPLE=led_blink
+```
+
+To use the tools on your computer instead of a container, add `ENGINE=native`.
+
+The build ends with the highest clock speed the design can run at, followed by the location of the bitstream:
+
+```
+  Fmax clk: 53.8 MHz worst case (PASS at 50 MHz), 99.7 MHz typical
+Bitstream ready: build/led_blink/bitstream_spi.bin
+```
+
+Your numbers may differ. *Worst case* covers slow chips at high temperature. A `FAIL` is a warning: the build still makes a bitstream, but it may not work reliably on every board.
+
+You’ve generated your first bitstream.
+
+:::{note}
+
+Copy `bitstream_spi.bin` to your board. The `bitstream_mcu.bin` file next to it is an intermediate file and cannot program the FPGA. You may rename the file after copying it.
+
+:::
+
+:::::
+
+:::::{tab-item} Renesas Go Configure
+:sync: renesas
 
 Generating a bitstream takes three steps:
 
   1. Setup 
   2. Design & Synthesis 
   3. IO Mapping and Placement and Routing (PNR)
-
-Before you begin, install the tools in the [setup guide](./tools_setup_guide.md).
-
-In this guide, you’ll create a design that blinks an LED.
 
 ## 1. Setup
 
@@ -175,6 +271,10 @@ Map the design signals to FPGA pins as follows.
 
 > [!NOTE]
 > Copy `FPGA_bitstream_MCU.bin` from the project’s `ffpga/build/bitstream/` folder. The other files in that folder cannot program the FPGA. You may rename the file after copying it.
+
+:::::
+
+::::::
 
 Follow [Getting Started](./getting_started.md) to upload the bitstream to your board.
 

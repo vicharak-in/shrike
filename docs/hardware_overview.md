@@ -59,7 +59,7 @@ The RP2350/RP2040 uses a W25Q32JV QSPI flash chip (32 Mbit / 4 MB) to store firm
 
 ## Programming
 
-Program the RP2040/RP2350 with MicroPython, Arduino, or the Raspberry Pi Pico C SDK. Use Verilog and Renesas Go Configure Software Hub for the FPGA.
+Program the RP2040/RP2350 with MicroPython, Arduino, or the Raspberry Pi Pico C SDK. Use Verilog for the FPGA, with the [open-source tools or Renesas Go Configure Software Hub](./tools_setup_guide.md).
 
 
 ## Powering the Board
@@ -188,7 +188,7 @@ Use the [component placement drawing](./images/Shrike_fi_designator.pdf) to loca
 
 ## Programming
 
-Program the ESP32-S3 with MicroPython, Arduino, or the ESP SDK. Use Verilog and Renesas Go Configure Software Hub for the FPGA.
+Program the ESP32-S3 with MicroPython, Arduino, or the ESP SDK. Use Verilog for the FPGA, with the [open-source tools or Renesas Go Configure Software Hub](./tools_setup_guide.md).
 
 
 

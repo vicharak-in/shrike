@@ -4,13 +4,57 @@
 
 Shrike boards pair a Renesas SLG47910 ForgeFPGA with a host microcontroller.
 
-Install these two tools on your computer:
+Set up these tools on your computer:
 
-1. Go Configure Software Hub for FPGA development
+1. An FPGA flow: the open-source tools, or Renesas Go Configure Software Hub
 2. Thonny IDE for working with MicroPython on the microcontroller
 
 
-## 1. Setting Up the Go Configure Software Hub
+## 1. Setting Up the FPGA Tools
+
+Choose one of the two flows. Both make a bitstream that the board loads in the same way.
+
+:::::{tab-set}
+
+::::{tab-item} Open source
+:sync: open-source
+
+The open-source flow uses [Yosys](https://github.com/YosysHQ/yosys) for synthesis and a version of [nextpnr](https://github.com/Project-Inkwell/nextpnr) that supports the SLG47910 for placement and routing. The [open-shrike](https://github.com/Project-Inkwell/open-shrike) project ties them together. You do not need an account.
+
+ 1. Clone open-shrike with its submodules:
+
+    ```
+    git clone --recurse-submodules https://github.com/Project-Inkwell/open-shrike
+    cd open-shrike
+    ```
+
+ 2. Choose how to run the tools.
+
+    **In a container:** install [Podman](https://podman.io) or [Docker](https://www.docker.com). The first build sets up the tools for you.
+
+    **Directly on your computer:** install Yosys 0.70 or newer, for example from the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build/releases). Then install the build tools and build nextpnr once. On Ubuntu:
+
+    ```
+    sudo apt install build-essential cmake ninja-build python3 libeigen3-dev \
+        libboost-dev libboost-filesystem-dev libboost-program-options-dev \
+        libboost-thread-dev libboost-iostreams-dev
+    ./forgefpga-flow/install-native.sh
+    ```
+
+    The nextpnr in the OSS CAD Suite does not support the SLG47910, so this step is needed even if you already have the suite.
+
+ 3. Build the blink example to check the setup:
+
+    ```
+    make EXAMPLE=blink
+    ```
+
+    If you did not choose a container, add `ENGINE=native`. The build ends with `Bitstream ready: build/blink/bitstream_spi.bin`.
+
+::::
+
+::::{tab-item} Renesas Go Configure
+:sync: renesas
 
 Renesas provides Go Configure Software Hub free of charge. You need a Renesas account to download it.
 
@@ -51,6 +95,9 @@ Renesas provides Go Configure Software Hub free of charge. You need a Renesas ac
 
  6. Run the installer on your computer.
 
+::::
+
+:::::
 
 
 ## 2. Setting up Thonny IDE

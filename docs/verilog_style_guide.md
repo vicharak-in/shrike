@@ -4,6 +4,12 @@
 
 Designs for Shrike’s ForgeFPGA need the following synthesis attributes and pin settings in Renesas Go Configure Software Hub.
 
+:::{note}
+
+The open-source flow does not need these attributes, and it handles output enables differently: use a plain `output`, or an `inout` port for a bidirectional pin. See [Generating Your First Bitstream](./generating_your_first_bitstream.md).
+
+:::
+
 
 
 ## Synthesis attributes 

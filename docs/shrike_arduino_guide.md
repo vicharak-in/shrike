@@ -2,7 +2,7 @@
 
 # Using Shrike with the Arduino IDE
 
-Use the Arduino IDE to program the RP2040 or RP2350. To generate FPGA bitstreams, use Renesas Go Configure Software Hub.
+Use the Arduino IDE to program the RP2040 or RP2350. To generate FPGA bitstreams, use the [open-source tools or Renesas Go Configure Software Hub](./tools_setup_guide.md).
 
 Download the [Arduino IDE](https://www.arduino.cc/en/software/). On Ubuntu, you can also install it with:
 ```
