@@ -76,7 +76,7 @@ board clock is 50 MHz. A design below that on the first number may not work on e
 | `logic_gates/not` | Yes | no clock | Not tested |
 | `logic_gates/or` | Yes | no clock | Not tested |
 | `logic_gates/xor` | Yes | no clock | Not tested |
-| `morse_blink` | Yes | 26.8 / 50.8 | Not tested |
+| `morse_blink` | Yes | 26.8 / 50.8 | Pass |
 | `pll_oscillator` | Yes | 128.5 / 228.2 | Not tested |
 | `pmod_dual_7seg` | Yes | 52.5 / 96.1 | Not tested |
 | `pmod_led_blink` | Yes | 57.7 / 105.0 | Not tested |
@@ -95,7 +95,7 @@ board clock is 50 MHz. A design below that on the first number may not work on e
 | `spi_loopback_led` | Yes | 78.1 / 142.6 | Pass |
 | `spi_to_usb` | No: Yosys stops on a parameter name mismatch in the source | - | - |
 | `stack_processor` | Yes | 7.1 / 13.4 | Pass |
-| `uart_led` | Yes | 40.6 / 76.6 | Not tested |
+| `uart_led` | Yes | 40.6 / 76.6 | Pass |
 | `uart_sum` | Yes | 49.3 / 90.3 | Pass |
 | `ultrasonic_sensor` | No: Yosys stops on a non-integer constant in the source | - | - |
 | `usb_to_spi` | Yes | 49.4 / 90.3 | Not tested |
