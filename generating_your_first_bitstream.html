@@ -116,16 +116,91 @@
 <section id="shrike-fpga-bitstream-generation-guide">
 <span id="generating-your-first-bitstream"></span><h1>Shrike FPGA Bitstream Generation Guide<a class="headerlink" href="#shrike-fpga-bitstream-generation-guide" title="Link to this heading">¶</a></h1>
 <p>A bitstream configures the FPGA to implement your design. Shrike uses the <a class="reference external" href="https://www.renesas.com/en/products/slg47910">Renesas SLG47910 ForgeFPGA</a>.</p>
+<p>Before you begin, install the tools in the <a class="reference internal" href="tools_setup_guide.html"><span class="std std-doc">setup guide</span></a>.</p>
+<p>In this guide, you’ll create a design that blinks an LED.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio"/>
+<label class="sd-tab-label" data-sync-group="tab" data-sync-id="open-source" for="sd-tab-item-0">
+Open source</label><div class="sd-tab-content docutils">
+<p>This flow uses <a class="reference external" href="https://github.com/Project-Inkwell/open-shrike">open-shrike</a> by Project Inkwell. Our thanks to its authors and contributors.</p>
+<p>Generating a bitstream takes three steps:</p>
+<ol class="arabic simple">
+<li><p>Write the design</p></li>
+<li><p>Map its ports to pins</p></li>
+<li><p>Build</p></li>
+</ol>
+<p>To build one of the <a class="reference external" href="https://github.com/vicharak-in/shrike/tree/main/examples">Shrike examples</a> instead, run <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">-C</span> <span class="pre">examples/&lt;name&gt;/open_source</span></code> in the Shrike repository. See <a class="reference external" href="https://github.com/vicharak-in/shrike/tree/main/utils/open_flow#status">the list of examples that build</a>.</p>
+<p class="rubric" id="write-the-design">1. Write the design</p>
+<p>In the <code class="docutils literal notranslate"><span class="pre">open-shrike</span></code> folder, create the folder <code class="docutils literal notranslate"><span class="pre">examples/led_blink/fpga</span></code>. Save this design in it as <code class="docutils literal notranslate"><span class="pre">led_blink.v</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">module led_blink (
+</span><span id="line-2">  input  clk,
+</span><span id="line-3">  output LED,
+</span><span id="line-4">  output clk_en
+</span><span id="line-5">  );
+</span><span id="line-6">
+</span><span id="line-7">  reg [31:0] counter = 0;
+</span><span id="line-8">  reg LED_status = 0;
+</span><span id="line-9">
+</span><span id="line-10">  assign clk_en = 1'b1;
+</span><span id="line-11">
+</span><span id="line-12">  always @ (posedge clk) begin
+</span><span id="line-13">    counter &lt;= counter + 1'b1;
+</span><span id="line-14">    if (counter == 50_000_000) begin
+</span><span id="line-15">      LED_status &lt;= !LED_status;
+</span><span id="line-16">      counter &lt;= 32'b0;
+</span><span id="line-17">    end
+</span><span id="line-18">  end
+</span><span id="line-19">
+</span><span id="line-20">  assign LED = LED_status;
+</span><span id="line-21">
+</span><span id="line-22">endmodule
+</span></code></pre></div>
+</div>
+<p>The design counts cycles of the FPGA’s 50 MHz clock and toggles the LED about once a second. <code class="docutils literal notranslate"><span class="pre">clk_en</span></code> switches the on-chip oscillator on, so hold it high.</p>
+<p>The top module must have the same name as the file.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The open-source flow has no separate output-enable pin. An <code class="docutils literal notranslate"><span class="pre">output</span></code> port is always driven. For a pin that you both drive and read, use an <code class="docutils literal notranslate"><span class="pre">inout</span></code> port and release it with <code class="docutils literal notranslate"><span class="pre">1'bz</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">assign sda  = sda_oe ? sda_out : 1'bz;
+</span><span id="line-2">assign sda_in = sda;
+</span></code></pre></div>
+</div>
+</div>
+<p class="rubric" id="map-the-pins">2. Map the pins</p>
+<p>In the same folder, save this pin file as <code class="docutils literal notranslate"><span class="pre">led_blink.pcf</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">set_io</span> <span class="n">clk</span>    <span class="n">W0</span>
+</span><span id="line-2"><span class="n">set_io</span> <span class="n">clk_en</span> <span class="n">OSC_CTRL_EN</span>
+</span><span id="line-3"><span class="n">set_io</span> <span class="n">LED</span>    <span class="n">GPIO16</span>
+</span></code></pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">W0</span></code> is the on-chip 50 MHz oscillator, <code class="docutils literal notranslate"><span class="pre">OSC_CTRL_EN</span></code> is its enable, and the board’s FPGA LED connects to <code class="docutils literal notranslate"><span class="pre">GPIO16</span></code>. The <a class="reference external" href="https://github.com/Project-Inkwell/open-shrike/blob/main/docs/reference.pcf">pin reference</a> lists every pin and option, including pull-ups, the PLL and block RAM.</p>
+<p class="rubric" id="build">3. Build</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">make</span> <span class="n">EXAMPLE</span><span class="o">=</span><span class="n">led_blink</span>
+</span></code></pre></div>
+</div>
+<p>To use the tools on your computer instead of a container, add <code class="docutils literal notranslate"><span class="pre">ENGINE=native</span></code>.</p>
+<p>The build ends with the highest clock speed the design can run at, followed by the location of the bitstream:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">  <span class="n">Fmax</span> <span class="n">clk</span><span class="p">:</span> <span class="mf">53.8</span> <span class="n">MHz</span> <span class="n">worst</span> <span class="n">case</span> <span class="p">(</span><span class="n">PASS</span> <span class="n">at</span> <span class="mi">50</span> <span class="n">MHz</span><span class="p">),</span> <span class="mf">99.7</span> <span class="n">MHz</span> <span class="n">typical</span>
+</span><span id="line-2"><span class="n">Bitstream</span> <span class="n">ready</span><span class="p">:</span> <span class="n">build</span><span class="o">/</span><span class="n">led_blink</span><span class="o">/</span><span class="n">bitstream_spi</span><span class="o">.</span><span class="n">bin</span>
+</span></code></pre></div>
+</div>
+<p>Your numbers may differ. <em>Worst case</em> covers slow chips at high temperature. A <code class="docutils literal notranslate"><span class="pre">FAIL</span></code> is a warning: the build still makes a bitstream, but it may not work reliably on every board.</p>
+<p>You’ve generated your first bitstream.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Copy <code class="docutils literal notranslate"><span class="pre">bitstream_spi.bin</span></code> to your board. The <code class="docutils literal notranslate"><span class="pre">bitstream_mcu.bin</span></code> file next to it is an intermediate file and cannot program the FPGA. You may rename the file after copying it.</p>
+</div>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio"/>
+<label class="sd-tab-label" data-sync-group="tab" data-sync-id="renesas" for="sd-tab-item-1">
+Renesas Go Configure</label><div class="sd-tab-content docutils">
 <p>Generating a bitstream takes three steps:</p>
 <ol class="arabic simple">
 <li><p>Setup</p></li>
 <li><p>Design &amp; Synthesis</p></li>
 <li><p>IO Mapping and Placement and Routing (PNR)</p></li>
 </ol>
-<p>Before you begin, install the tools in the <a class="reference internal" href="tools_setup_guide.html"><span class="std std-doc">setup guide</span></a>.</p>
-<p>In this guide, you’ll create a design that blinks an LED.</p>
-<section id="setup">
-<h2>1. Setup<a class="headerlink" href="#setup" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#setup'">¶</a></h2>
+<p class="rubric" id="setup">1. Setup</p>
 <ol class="arabic simple">
 <li><p>Launch Go Configure Software Hub and select <strong>Forge FPGA</strong> under <strong>Develop</strong>.</p></li>
 </ol>
@@ -169,9 +244,7 @@ It should look like this.</p></li>
 <source src="bitstream_gen/go_config_launch.webm" type="video/webm"/>
     Your browser does not support the video tag.
   </video>
-</div></section>
-<section id="design">
-<h2>2. Design<a class="headerlink" href="#design" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#design'">¶</a></h2>
+</div><p class="rubric" id="design">2. Design</p>
 <p>Declare an output for the LED and another for its output-enable signal.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">module</span> <span class="n">led_blink</span> <span class="p">(</span><span class="n">output</span> <span class="n">led</span><span class="p">,</span>
 </span><span id="line-2">                  <span class="n">output</span> <span class="n">led_en</span><span class="p">);</span>
@@ -214,9 +287,7 @@ It should look like this.</p></li>
 </a>
 </div>
 <p>Click the synthesis button in the bottom left. A green check mark indicates that synthesis succeeded.</p>
-</section>
-<section id="io-planning-and-pnr">
-<h2>3. IO Planning and PNR<a class="headerlink" href="#io-planning-and-pnr" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#io-planning-and-pnr'">¶</a></h2>
+<p class="rubric" id="io-planning-and-pnr">3. IO Planning and PNR</p>
 <p>Map the design signals to FPGA pins as follows.</p>
 <ol class="arabic simple">
 <li><p>Open the IO planner from the top bar in the software.</p></li>
@@ -253,9 +324,10 @@ The board’s FPGA LED connects to pin 16. Map <code class="docutils literal not
 <div><p>[!NOTE]
 Copy <code class="docutils literal notranslate"><span class="pre">FPGA_bitstream_MCU.bin</span></code> from the project’s <code class="docutils literal notranslate"><span class="pre">ffpga/build/bitstream/</span></code> folder. The other files in that folder cannot program the FPGA. You may rename the file after copying it.</p>
 </div></blockquote>
+</div>
+</div>
 <p>Follow <a class="reference internal" href="getting_started.html"><span class="std std-doc">Getting Started</span></a> to upload the bitstream to your board.</p>
 <p>Check out the <a class="reference internal" href="verilog_style_guide.html"><span class="std std-doc">Verilog Style Guide</span></a> next.</p>
-</section>
 </section>
 </div><div class="flex justify-between items-center pt-6 mt-12 border-t border-border gap-4">
 <div class="mr-auto">
@@ -274,15 +346,7 @@ Copy <code class="docutils literal notranslate"><span class="pre">FPGA_bitstream
 </svg>
 </a>
 </div>
-</div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
-<div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
-<ul>
-<li><a :data-current="activeSection === '#setup'" class="reference internal" href="#setup">1. Setup</a></li>
-<li><a :data-current="activeSection === '#design'" class="reference internal" href="#design">2. Design</a></li>
-<li><a :data-current="activeSection === '#io-planning-and-pnr'" class="reference internal" href="#io-planning-and-pnr">3. IO Planning and PNR</a></li>
-</ul>
-</div>
-</aside>
+</div></div>
 </main>
 </div>
 </div><footer class="py-6 border-t border-border md:py-0">

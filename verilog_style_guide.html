@@ -116,6 +116,10 @@
 <section id="verilog-style-guide-for-shrike">
 <span id="verilog-style-guide"></span><h1>Verilog Style Guide for Shrike<a class="headerlink" href="#verilog-style-guide-for-shrike" title="Link to this heading">¶</a></h1>
 <p>Designs for Shrike’s ForgeFPGA need the following synthesis attributes and pin settings in Renesas Go Configure Software Hub.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The open-source flow does not need these attributes, and it handles output enables differently: use a plain <code class="docutils literal notranslate"><span class="pre">output</span></code>, or an <code class="docutils literal notranslate"><span class="pre">inout</span></code> port for a bidirectional pin. See <a class="reference internal" href="generating_your_first_bitstream.html"><span class="std std-doc">Generating Your First Bitstream</span></a>.</p>
+</div>
 <section id="synthesis-attributes">
 <h2>Synthesis attributes<a class="headerlink" href="#synthesis-attributes" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#synthesis-attributes'">¶</a></h2>
 <p>Yosys uses these attributes to identify the top module and its external ports:</p>

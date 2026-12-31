@@ -116,13 +116,52 @@
 <section id="setting-up-the-tools-for-shrike">
 <span id="tools-setup-guide"></span><h1>Setting Up the Tools for Shrike<a class="headerlink" href="#setting-up-the-tools-for-shrike" title="Link to this heading">¶</a></h1>
 <p>Shrike boards pair a Renesas SLG47910 ForgeFPGA with a host microcontroller.</p>
-<p>Install these two tools on your computer:</p>
+<p>Set up these tools on your computer:</p>
 <ol class="arabic simple">
-<li><p>Go Configure Software Hub for FPGA development</p></li>
+<li><p>An FPGA flow: the open-source tools, or Renesas Go Configure Software Hub</p></li>
 <li><p>Thonny IDE for working with MicroPython on the microcontroller</p></li>
 </ol>
-<section id="setting-up-the-go-configure-software-hub">
-<h2>1. Setting Up the Go Configure Software Hub<a class="headerlink" href="#setting-up-the-go-configure-software-hub" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#setting-up-the-go-configure-software-hub'">¶</a></h2>
+<section id="setting-up-the-fpga-tools">
+<h2>1. Setting Up the FPGA Tools<a class="headerlink" href="#setting-up-the-fpga-tools" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#setting-up-the-fpga-tools'">¶</a></h2>
+<p>Choose one of the two flows. Both make a bitstream that the board loads in the same way.</p>
+<div class="sd-tab-set docutils">
+<input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio"/>
+<label class="sd-tab-label" data-sync-group="tab" data-sync-id="open-source" for="sd-tab-item-0">
+Open source</label><div class="sd-tab-content docutils">
+<p>The open-source flow uses <a class="reference external" href="https://github.com/YosysHQ/yosys">Yosys</a> for synthesis and a version of <a class="reference external" href="https://github.com/Project-Inkwell/nextpnr">nextpnr</a> that supports the SLG47910 for placement and routing. The <a class="reference external" href="https://github.com/Project-Inkwell/open-shrike">open-shrike</a> project ties them together. You do not need an account.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Thank you to <a class="reference external" href="https://github.com/Project-Inkwell">Project Inkwell</a> and the <a class="reference external" href="https://github.com/Project-Inkwell/open-shrike">open-shrike</a> contributors. They built the open-source flow for the SLG47910 and made it available to everyone.</p>
+</div>
+<ol class="arabic">
+<li><p>Clone open-shrike with its submodules:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">git</span> <span class="n">clone</span> <span class="o">--</span><span class="n">recurse</span><span class="o">-</span><span class="n">submodules</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">Project</span><span class="o">-</span><span class="n">Inkwell</span><span class="o">/</span><span class="nb">open</span><span class="o">-</span><span class="n">shrike</span>
+</span><span id="line-2"><span class="n">cd</span> <span class="nb">open</span><span class="o">-</span><span class="n">shrike</span>
+</span></code></pre></div>
+</div>
+</li>
+<li><p>Choose how to run the tools.</p>
+<p><strong>In a container:</strong> install <a class="reference external" href="https://podman.io">Podman</a> or <a class="reference external" href="https://www.docker.com">Docker</a>. The first build sets up the tools for you.</p>
+<p><strong>Directly on your computer:</strong> install Yosys 0.70 or newer, for example from the <a class="reference external" href="https://github.com/YosysHQ/oss-cad-suite-build/releases">OSS CAD Suite</a>. Then install the build tools and build nextpnr once. On Ubuntu:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">sudo</span> <span class="n">apt</span> <span class="n">install</span> <span class="n">build</span><span class="o">-</span><span class="n">essential</span> <span class="n">cmake</span> <span class="n">ninja</span><span class="o">-</span><span class="n">build</span> <span class="n">python3</span> <span class="n">libeigen3</span><span class="o">-</span><span class="n">dev</span> \
+</span><span id="line-2">    <span class="n">libboost</span><span class="o">-</span><span class="n">dev</span> <span class="n">libboost</span><span class="o">-</span><span class="n">filesystem</span><span class="o">-</span><span class="n">dev</span> <span class="n">libboost</span><span class="o">-</span><span class="n">program</span><span class="o">-</span><span class="n">options</span><span class="o">-</span><span class="n">dev</span> \
+</span><span id="line-3">    <span class="n">libboost</span><span class="o">-</span><span class="n">thread</span><span class="o">-</span><span class="n">dev</span> <span class="n">libboost</span><span class="o">-</span><span class="n">iostreams</span><span class="o">-</span><span class="n">dev</span>
+</span><span id="line-4"><span class="o">./</span><span class="n">forgefpga</span><span class="o">-</span><span class="n">flow</span><span class="o">/</span><span class="n">install</span><span class="o">-</span><span class="n">native</span><span class="o">.</span><span class="n">sh</span>
+</span></code></pre></div>
+</div>
+<p>The nextpnr in the OSS CAD Suite does not support the SLG47910, so this step is needed even if you already have the suite.</p>
+</li>
+<li><p>Build the blink example to check the setup:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="n">make</span> <span class="n">EXAMPLE</span><span class="o">=</span><span class="n">blink</span>
+</span></code></pre></div>
+</div>
+<p>If you did not choose a container, add <code class="docutils literal notranslate"><span class="pre">ENGINE=native</span></code>. The build ends with <code class="docutils literal notranslate"><span class="pre">Bitstream</span> <span class="pre">ready:</span> <span class="pre">build/blink/bitstream_spi.bin</span></code>.</p>
+</li>
+</ol>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio"/>
+<label class="sd-tab-label" data-sync-group="tab" data-sync-id="renesas" for="sd-tab-item-1">
+Renesas Go Configure</label><div class="sd-tab-content docutils">
 <p>Renesas provides Go Configure Software Hub free of charge. You need a Renesas account to download it.</p>
 <ol class="arabic">
 <li><p>Open the <a class="reference external" href="https://www.renesas.com/en/software-tool/go-configure-software-hub">Go Configure Software Hub download page</a>.</p>
@@ -152,6 +191,8 @@
 <li><p>Return to the download page and sign in. If the download does not start automatically, select the link again.</p></li>
 <li><p>Run the installer on your computer.</p></li>
 </ol>
+</div>
+</div>
 </section>
 <section id="setting-up-thonny-ide">
 <h2>2. Setting up Thonny IDE<a class="headerlink" href="#setting-up-thonny-ide" title="Link to this heading" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#setting-up-thonny-ide'">¶</a></h2>
@@ -188,7 +229,7 @@
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
-<li><a :data-current="activeSection === '#setting-up-the-go-configure-software-hub'" class="reference internal" href="#setting-up-the-go-configure-software-hub">1. Setting Up the Go Configure Software Hub</a></li>
+<li><a :data-current="activeSection === '#setting-up-the-fpga-tools'" class="reference internal" href="#setting-up-the-fpga-tools">1. Setting Up the FPGA Tools</a></li>
 <li><a :data-current="activeSection === '#setting-up-thonny-ide'" class="reference internal" href="#setting-up-thonny-ide">2. Setting up Thonny IDE</a></li>
 </ul>
 </div>

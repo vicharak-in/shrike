@@ -272,7 +272,7 @@ To configure the FPGA, pass the uploaded filename to this function:
 
 :::{note}
 
-For a custom project, use `FPGA_bitstream_MCU.bin` from the build’s bitstream folder. You can rename the file after copying it.
+For a custom project, use `bitstream_spi.bin` from the open-source flow, or `FPGA_bitstream_MCU.bin` from the Go Configure build’s bitstream folder. You can rename the file after copying it.
 
 :::
 
@@ -337,7 +337,7 @@ The test bitstream is named `led_blink.bin`.
 
 :::{note}
 
-For a custom project, use `FPGA_bitstream_MCU.bin` from the build’s bitstream folder. You can rename the file after copying it.
+For a custom project, use `bitstream_spi.bin` from the open-source flow, or `FPGA_bitstream_MCU.bin` from the Go Configure build’s bitstream folder. You can rename the file after copying it.
 
 :::
 

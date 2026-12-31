@@ -40,3 +40,7 @@ We designed Shrike for learners, makers, and hobbyists who want to explore FPGAs
    We welcome contributions and bug reports through our `GitHub
    repository <https://github.com/vicharak-in/shrike>`_.
 
+Acknowledgements
+================
+
+The open-source FPGA flow for Shrike comes from `open-shrike <https://github.com/Project-Inkwell/open-shrike>`_ by `Project Inkwell <https://github.com/Project-Inkwell>`_. Thank you to its authors and contributors for making it possible to build for Shrike with open-source tools only.
