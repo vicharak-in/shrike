@@ -88,7 +88,11 @@ To prevent damage:
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+This example does not build with the open-source flow yet: Yosys stops on a non-integer constant in the source. Use Go Configure. See the [status of all examples](../../utils/open_flow/README.md#status).
+
+### FPGA with Renesas Go Configure
 
 1. Open project in Go Configure Software Hub
 2. Add modules and configure parameters

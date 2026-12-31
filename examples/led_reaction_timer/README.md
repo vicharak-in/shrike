@@ -37,7 +37,11 @@ No other external hardware is used other than the onboard led.
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+This example does not build with the open-source flow yet: the `%` operator needs a longer carry chain than the flow supports. Use Go Configure. See the [status of all examples](../../utils/open_flow/README.md#status).
+
+### FPGA with Renesas Go Configure
 1. Open `lfsr.ffpga` in Go Configure Software Hub (GCSH)
 2. Synthesize → Generate Bitstream
 3. Output `.bin` will appear in `ffpga/build/` 

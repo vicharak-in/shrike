@@ -41,7 +41,17 @@ The FPGA drives all 8 PMOD pins through:
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+Set up the [open-source flow](../../utils/open_flow/README.md), then run this in the example's folder:
+
+```
+make -C open_source
+```
+
+The bitstream is `open_source/build/pmod_led_blink_open.bin`.
+
+### FPGA with Renesas Go Configure
 
 1. Open `pmod_led_controller.ffpga` in Go Configure Software Hub
 2. Paste the provided Verilog into `main.v`

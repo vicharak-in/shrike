@@ -1,0 +1,11 @@
+# Generated from pmod_led_blink.ffpga by utils/open_flow/convert.py
+set_io clk_W0 W0
+set_io OSC_CTRL_EN OSC_CTRL_EN
+set_io -pullup 1x gpio8 GPIO8
+set_io -pullup 1x gpio9 GPIO9
+set_io -pullup 1x gpio10 GPIO10
+set_io -pullup 1x gpio11 GPIO11
+set_io -pullup 1x gpio12 GPIO12
+set_io -pullup 1x gpio13 GPIO13
+set_io -pullup 1x gpio14 GPIO14
+set_io -pullup 1x gpio15 GPIO15

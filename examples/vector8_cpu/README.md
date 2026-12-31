@@ -68,7 +68,19 @@ The system follows a hybrid controller-target design:
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+Set up the [open-source flow](../../utils/open_flow/README.md), then run this in the example's folder:
+
+```
+make -C open_source
+```
+
+The bitstream is `open_source/build/vector8_cpu_open.bin`.
+
+> **Known problem:** this build sometimes loses an instruction, because the design does not synchronise `spi_ss_n` to its clock. Use the pre-built bitstream until that is fixed.
+
+### FPGA with Renesas Go Configure
 
 1. Open `vector_cpu_8bit.ffpga` in Go Configure Software Hub
 2. Add CPU, ALU, and SPI modules

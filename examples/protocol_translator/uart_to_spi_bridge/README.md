@@ -95,7 +95,11 @@ A successful run should complete the test without any communication errors.
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+This example does not build with the open-source flow yet: flip-flop placement fails. Use Go Configure. See the [status of all examples](../../../utils/open_flow/README.md#status).
+
+### FPGA with Renesas Go Configure
 
 1. Open the FPGA project in Go Configure Software Hub (GCSH).
 2. Add the Verilog source files from:

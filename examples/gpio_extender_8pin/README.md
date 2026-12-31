@@ -56,7 +56,17 @@ The system functions as a soft-command bridge between the microcontroller and th
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+Set up the [open-source flow](../../utils/open_flow/README.md), then run this in the example's folder:
+
+```
+make -C open_source
+```
+
+The bitstream is `open_source/build/gpio_extender_8pin_open.bin`.
+
+### FPGA with Renesas Go Configure
 
 1. Load `top.v` and `spi_target.v` into Go Configure Software Hub
 2. Configure I/O Planner

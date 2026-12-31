@@ -65,7 +65,11 @@ This project can be tested using the pre-built FPGA bitstream and the Arduino sk
 
 ## 4. Build From Source
 
-### 4.1 FPGA (Verilog)
+### FPGA with the open-source tools
+
+This example does not build with the open-source flow yet: the design needs 869 LUT cells and the chip has 560. Use Go Configure. See the [status of all examples](../../utils/open_flow/README.md#status).
+
+### 4.1 FPGA with Renesas Go Configure
 
 1. Open the FPGA project in **Go Configure Software Hub (GCSH)** and select **SLG47910V (Rev BB)**.
 2. Add the Verilog code into `ffpga/src/main.v`.

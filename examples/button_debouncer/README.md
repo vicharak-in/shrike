@@ -105,6 +105,23 @@ The following screenshot shows the `i_pulse` input (raw switch signal) and the `
 ![Debounced Output](ffpga/images/debouncer_output.png)
 
 ---
+## Build From Source
+
+### FPGA with the open-source tools
+
+Set up the [open-source flow](../../utils/open_flow/README.md), then run this in the example's folder:
+
+```
+make -C open_source
+```
+
+The bitstream is `open_source/build/button_debouncer_open.bin`.
+
+### FPGA with Renesas Go Configure
+
+Open `button_debouncer.ffpga` in Go Configure Software Hub, then synthesize and generate the bitstream.
+
+---
 ## Firmware Overview
 - Firmware support to use FPGA as debouncer for buttons.
     1) `arduino-ide :` shrikeLite_debouncer.ino - demonstrates how to read a debounced button signal on an RP2040 pin from FPGA.

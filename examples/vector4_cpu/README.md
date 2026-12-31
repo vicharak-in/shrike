@@ -68,7 +68,17 @@ The system is a hybrid design:
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+Set up the [open-source flow](../../utils/open_flow/README.md), then run this in the example's folder:
+
+```
+make -C open_source
+```
+
+The bitstream is `open_source/build/vector4_cpu_open.bin`.
+
+### FPGA with Renesas Go Configure
 
 1. Open `vector_cpu_4bit.ffpga` in Go Configure Software Hub
 2. Add CPU, memory, and SPI modules

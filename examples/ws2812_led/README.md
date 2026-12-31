@@ -52,7 +52,17 @@ The FPGA generates RGB values internally and transmits them using the precise ti
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+Set up the [open-source flow](../../utils/open_flow/README.md), then run this in the example's folder:
+
+```
+make -C open_source
+```
+
+The bitstream is `open_source/build/ws2812_led_open.bin`.
+
+### FPGA with Renesas Go Configure
 
 1. Open `ws2812_led_controller.ffpga` in Go Configure Software Hub
 2. Paste the provided Verilog (`wstest` + `ws2811` modules)

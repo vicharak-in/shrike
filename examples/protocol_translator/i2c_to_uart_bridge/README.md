@@ -84,7 +84,17 @@ the fixed on-board RP2040↔FPGA wiring.
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+Set up the [open-source flow](../../../utils/open_flow/README.md), then run this in the example's folder:
+
+```
+make -C open_source
+```
+
+The bitstream is `open_source/build/i2c_to_uart_bridge_open.bin`.
+
+### FPGA with Renesas Go Configure
 
 1. Open the project in **Renesas Go Configure Software Hub**.
 2. Add the Verilog files from `ffpga/src/`:

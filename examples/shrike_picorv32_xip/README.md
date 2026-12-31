@@ -71,7 +71,11 @@ firmware and MicroPython is back at the next boot.
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+This example does not build with the open-source flow yet: the design needs 660 LUT cells and the chip has 560. Use Go Configure. See the [status of all examples](../../utils/open_flow/README.md#status).
+
+### FPGA with Renesas Go Configure
 1. Open `shrike_picorv32_xip.ffpga` in Go Configure Software Hub.
 2. Synthesize → Generate Bitstream.
 3. Copy the produced `FPGA_bitstream_MCU.bin` to

@@ -1,0 +1,4 @@
+# Generated from or.ffpga by utils/open_flow/convert.py
+set_io -pullup 1x gpio16 GPIO16
+set_io -pullup 1x gpio17 GPIO17
+set_io -pullup 1x gpio18 GPIO18

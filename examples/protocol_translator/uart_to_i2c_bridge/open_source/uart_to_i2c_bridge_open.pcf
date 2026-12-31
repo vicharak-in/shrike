@@ -1,0 +1,7 @@
+# Generated from uart_to_i2c_bridge.ffpga by utils/open_flow/convert.py
+set_io clk_W0 W0
+set_io OSC_CTRL_EN OSC_CTRL_EN
+set_io -pullup 1x gpio4 GPIO4
+set_io -pullup 1x gpio6 GPIO6
+set_io -pullup 1x gpio17 GPIO17
+set_io -pullup 1x gpio18 GPIO18

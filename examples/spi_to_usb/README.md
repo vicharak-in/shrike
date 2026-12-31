@@ -78,7 +78,11 @@ The Arduino Uno drives SCK, MOSI, and SS at 5 V. Use a resistor divider (e.g. 1.
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+This example does not build with the open-source flow yet: Yosys stops on a parameter name mismatch in the source. Use Go Configure. See the [status of all examples](../../utils/open_flow/README.md#status).
+
+### FPGA with Renesas Go Configure
 
 1. Open the project in Go Configure Software Hub.
 2. Ensure `top_arduino_master.v` and `spi_target.v` from `ffpga/src/` are included.

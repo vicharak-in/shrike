@@ -38,7 +38,17 @@ UART communication occurs between the MCU and FPGA internally. The FPGA drives a
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+Set up the [open-source flow](../../utils/open_flow/README.md), then run this in the example's folder:
+
+```
+make -C open_source
+```
+
+The bitstream is `open_source/build/uart_led_open.bin`.
+
+### FPGA with Renesas Go Configure
 
 1. Open `uart_led.ffpga` in Go Configure Software Hub
 2. Click **Synthesize → Generate Bitstream**

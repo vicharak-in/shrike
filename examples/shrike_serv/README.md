@@ -232,6 +232,12 @@ run. To add your own command, edit `programs/monitor.c` and rerun
 
 ## Build From Source
 
+### FPGA with the open-source tools
+
+This example does not build with the open-source flow yet: the design runs out of block RAM. Use Go Configure. See the [status of all examples](../../utils/open_flow/README.md#status).
+
+### FPGA with Renesas Go Configure
+
 ### Step 1 — Open in Go Configure
 
 Launch Go Configure Software Hub, **New Project**, target chip **SLG47910 (BB)**

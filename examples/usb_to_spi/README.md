@@ -94,7 +94,17 @@ The FPGA outputs (`m_sck`, `m_mosi`, `m_ss_n`) at 3.3 V are read fine by the Uno
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+Set up the [open-source flow](../../utils/open_flow/README.md), then run this in the example's folder:
+
+```
+make -C open_source
+```
+
+The bitstream is `open_source/build/usb_to_spi_open.bin`.
+
+### FPGA with Renesas Go Configure
 
 1. Open the project in Go Configure Software Hub.
 2. Add `top.v`, `spi_target.v`, and `spi_master.v` from `ffpga/src/`.

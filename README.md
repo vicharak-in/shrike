@@ -99,6 +99,10 @@ Share projects, examples, or utilities you’ve built for Shrike.
 
 We also post [bounties](./bounty.md) from time to time.
 
+## Acknowledgements
+
+The open-source FPGA flow for Shrike comes from [open-shrike](https://github.com/Project-Inkwell/open-shrike) by [Project Inkwell](https://github.com/Project-Inkwell). Thank you to its authors and contributors for making it possible to build for Shrike with open-source tools only. See [how to build the examples with it](./utils/open_flow/README.md).
+
 ## LICENSE 
 
 ### Software

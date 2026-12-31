@@ -1,0 +1,5 @@
+# Generated from button_debouncer.ffpga by utils/open_flow/convert.py
+set_io clk_W0 W0
+set_io OSC_CTRL_EN OSC_CTRL_EN
+set_io -pullup 1x gpio0 GPIO0
+set_io -pullup 1x gpio1 GPIO1

@@ -68,6 +68,18 @@ endmodule
 
 ##  Building the Project
 
+### FPGA with the open-source tools
+
+Set up the [open-source flow](../../utils/open_flow/README.md), then build a gate from its folder:
+
+```
+make -C and/open_source
+```
+
+The bitstream is `and/open_source/build/and_open.bin`. `nand` does not build with this flow yet, because its project file has the LED output and output-enable pins swapped.
+
+### FPGA with Renesas Go Configure
+
 ### 1. Open in Go-Configure
 
 Open the project folder in **Go-Configure** (as explained in the official documentation [here](https://vicharak-in.github.io/shrike/index.html)).

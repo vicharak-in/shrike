@@ -21,6 +21,12 @@ Choose one of the two flows. Both make a bitstream that the board loads in the s
 
 The open-source flow uses [Yosys](https://github.com/YosysHQ/yosys) for synthesis and a version of [nextpnr](https://github.com/Project-Inkwell/nextpnr) that supports the SLG47910 for placement and routing. The [open-shrike](https://github.com/Project-Inkwell/open-shrike) project ties them together. You do not need an account.
 
+:::{note}
+
+Thank you to [Project Inkwell](https://github.com/Project-Inkwell) and the [open-shrike](https://github.com/Project-Inkwell/open-shrike) contributors. They built the open-source flow for the SLG47910 and made it available to everyone.
+
+:::
+
  1. Clone open-shrike with its submodules:
 
     ```

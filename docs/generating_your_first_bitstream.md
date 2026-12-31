@@ -13,11 +13,15 @@ In this guide, you’ll create a design that blinks an LED.
 :::::{tab-item} Open source
 :sync: open-source
 
+This flow uses [open-shrike](https://github.com/Project-Inkwell/open-shrike) by Project Inkwell. Our thanks to its authors and contributors.
+
 Generating a bitstream takes three steps:
 
   1. Write the design
   2. Map its ports to pins
   3. Build
+
+To build one of the [Shrike examples](https://github.com/vicharak-in/shrike/tree/main/examples) instead, run `make -C examples/<name>/open_source` in the Shrike repository. See [the list of examples that build](https://github.com/vicharak-in/shrike/tree/main/utils/open_flow#status).
 
 ## 1. Write the design
 

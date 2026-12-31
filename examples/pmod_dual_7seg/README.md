@@ -51,7 +51,17 @@ This example demonstrates driving a dual 7-segment PMOD display using FPGA logic
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+Set up the [open-source flow](../../utils/open_flow/README.md), then run this in the example's folder:
+
+```
+make -C open_source
+```
+
+The bitstream is `open_source/build/pmod_dual_7seg_open.bin`.
+
+### FPGA with Renesas Go Configure
 
 1. Open `pmod_dual_7seg.ffpga` in Go Configure Software Hub
 2. Click **Synthesize → Generate Bitstream**

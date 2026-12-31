@@ -34,7 +34,17 @@ The example uses the onboard LED connected to **GPIO 16** of the FPGA.
 
 ## Build From Source
 
-### FPGA (Verilog)
+### FPGA with the open-source tools
+
+Set up the [open-source flow](../../utils/open_flow/README.md), then run this in the example's folder:
+
+```
+make -C open_source
+```
+
+The bitstream is `open_source/build/led_blink_open.bin`.
+
+### FPGA with Renesas Go Configure
 
 1. Open `led_blink.ffpga` in Go Configure Software Hub
 2. Click **Synthesize → Generate Bitstream**
