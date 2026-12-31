@@ -1,4 +1,4 @@
-# Shrike 
+# Shrike <a href="https://certification.oshwa.org/in000110.html"><picture><source media="(prefers-color-scheme: dark)" srcset="./asset/oshw_IN000110_white.svg"><img align="right" src="./asset/oshw_IN000110.svg" width="60" alt="Shrike-lite is OSHWA certified open source hardware, IN000110"></picture></a>
 
 ![image](./asset/shrike_cover.svg)
 
@@ -8,6 +8,8 @@ The family includes three boards:
 1. Shrike-lite (FPGA with RP2040) 
 2. Shrike      (FPGA with RP2350)
 3. Shrike-fi   (FPGA with ESP32-S3) 
+
+Shrike-lite is [OSHWA certified open source hardware (IN000110)](https://certification.oshwa.org/in000110.html).
 
 More variants are in development.
 
