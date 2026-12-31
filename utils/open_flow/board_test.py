@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 EXAMPLES = Path(__file__).resolve().parent.parent.parent / "examples"
@@ -236,6 +237,9 @@ def main():
             shutil.copy(image, Path(folder) / "design.bin")
             script = Path(folder) / "test.py"
             script.write_text((FI_PRELUDE if fi else PRELUDE) + code)
+            if fi:  # a soft reset leaves the last test's UART or I2C on the pins
+                subprocess.run([args.mpremote, "connect", args.port, "reset"], capture_output=True, timeout=30)
+                time.sleep(2)
             try:
                 run = subprocess.run([args.mpremote, "connect", args.port, "mount", folder, "run", str(script)],
                                      text=True, capture_output=True, timeout=90)

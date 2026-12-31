@@ -59,7 +59,7 @@ The bitstreams are the same for every board, and the script detects which one is
 |---|---|---|
 | Shrike-lite (RP2040) | All 13 | Yes |
 | Shrike (RP2350) | All 13, same pins as Shrike-lite | Not yet |
-| Shrike-fi (ESP32-S3) | 9 | Not yet |
+| Shrike-fi (ESP32-S3) | 9 | No reliable result yet |
 
 On Shrike-fi, FPGA GPIO17 and 18 go to the header and not to the ESP32-S3, so the three protocol bridges are skipped. So is
 `gpio_extender_14pin`: it drives FPGA GPIO2, which is connected to the 50 MHz oscillator's output on that board. Do not
