@@ -102,6 +102,21 @@
     
     reg [2:0] cnt;
     reg [7:0] A, B, C;
+
+    // Multiply and shift are registered before C takes them, to meet 50 MHz. A and B are loaded
+    // at least one SPI byte before they are used, so these are always up to date.
+    reg [7:0] mul_res, shl_res, shr_res;
+    always @(posedge clk) begin
+        mul_res <= A * B;
+        shl_res <= A << B;
+        shr_res <= A >> B;
+    end
+
+    // Divider: one quotient bit per clock, because a full division does not fit in one 50 MHz cycle.
+    // It takes 8 cycles, much less than the SPI byte that carries the next instruction.
+    reg  [3:0] div_cnt;
+    reg  [7:0] div_rem, div_quo;
+    wire [8:0] div_diff = {div_rem, div_quo[7]} - {1'b0, B};
     
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
@@ -110,6 +125,7 @@
             lifo_din     <= 4'b0;
             spi_tx_data  <= 8'b0;
             cnt <= 0;
+            div_cnt <= 0;
         end else begin
             lifo_we      <= 1'b0;
             lifo_re      <= 1'b0;
@@ -160,19 +176,32 @@
 
                     8'b1100_0000: C <= A + B;
                     8'b1100_0001: C <= A - B;
-                    8'b1100_0010: C <= A * B;
-                    8'b1100_0011: C <= A / B;
-                    8'b1100_0100: C <= A << B;
-                    8'b1100_0101: C <= A >> B;
+                    8'b1100_0010: C <= mul_res;
+                    8'b1100_0011: begin
+                        div_quo <= A;
+                        div_rem <= 8'b0;
+                        div_cnt <= 4'd8;
+                    end
+                    8'b1100_0100: C <= shl_res;
+                    8'b1100_0101: C <= shr_res;
                     8'b1100_0110: C <= {A[7], A[7:1]};
 
                     default: C <= C;
                 endcase
             end
 
+            if (div_cnt != 4'd0) begin
+                div_cnt <= div_cnt - 1;
+                div_rem <= div_diff[8] ? {div_rem[6:0], div_quo[7]} : div_diff[7:0];
+                div_quo <= {div_quo[6:0], ~div_diff[8]};
+                if (div_cnt == 4'd1)
+                    C <= {div_quo[6:0], ~div_diff[8]};
+            end
+
             if (cnt != 3'b000) begin
                 cnt <= cnt + 1;
-                if (cnt == 3'b100) begin 
+                // Block RAM needs more than one 50 MHz cycle to deliver the data, so wait one extra.
+                if (cnt == 3'b101) begin 
                     case (spi_rx_data)
                         8'b0010_0000 : spi_tx_data <= {lifo_empty, lifo_full, 2'b00, lifo_dout};
                         8'b0011_0011 : A <= {4'b0000, lifo_dout}; 
