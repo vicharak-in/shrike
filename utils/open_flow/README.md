@@ -82,21 +82,21 @@ board clock is 50 MHz. A design below that on the first number may not work on e
 | `button_debouncer` | Yes | 45.4 / 86.0 | [Bounty](../../bounty.md) | [Bounty](../../bounty.md) |
 | `cordic` | Yes | 40.7 / 75.9 | Pass | Pass |
 | `counter_4bit` | Yes | 52.1 / 98.0 | Pass | Pass |
-| `dspi_pio_echo` | Yes | 51.9 / 95.9 | Not tested | Not tested |
+| `dspi_pio_echo` | Yes | 51.9 / 95.9 | Pass | Not tested |
 | `evm` | No: the design needs 869 LUT cells and the chip has 560 | - | - | - |
 | `gpio_extender_14pin` | Yes | 71.3 / 129.7 | GPIO2 misreads, with the shipped bitstream too | Do not load |
 | `gpio_extender_8pin` | Yes | 82.6 / 149.7 | Pass | Pass |
 | `i2c_led` | Yes | 51.1 / 95.8 | Pass | Pass |
 | `led_blink` | Yes | 56.9 / 105.5 | Pass | Pass |
 | `led_reaction_timer` | No: the `%` operator needs a longer carry chain than the flow supports | - | - | - |
-| `logic_gates/and` | Yes | no clock | Not tested | Not tested |
+| `logic_gates/and` | Yes | no clock | Pass | Not tested |
 | `logic_gates/nand` | No: the project file has the LED output and output-enable pins swapped | - | - | - |
-| `logic_gates/nor` | Yes | no clock | Not tested | Not tested |
-| `logic_gates/not` | Yes | no clock | Not tested | Not tested |
-| `logic_gates/or` | Yes | no clock | Not tested | Not tested |
-| `logic_gates/xor` | Yes | no clock | Not tested | Not tested |
+| `logic_gates/nor` | Yes | no clock | Pass | Not tested |
+| `logic_gates/not` | Yes | no clock | Pass | Not tested |
+| `logic_gates/or` | Yes | no clock | Pass | Not tested |
+| `logic_gates/xor` | Yes | no clock | Pass | Not tested |
 | `morse_blink` | Yes | 26.8 / 50.8 | Pass | Pass |
-| `pll_oscillator` | Yes | 128.5 / 228.2 | Not tested | Do not load |
+| `pll_oscillator` | Yes | 128.5 / 228.2 | Pass, with `SEL` and `BYP` set in the design | Do not load |
 | `pmod_dual_7seg` | Yes | 52.5 / 96.1 | [Bounty](../../bounty.md) | [Bounty](../../bounty.md) |
 | `pmod_led_blink` | Yes | 57.7 / 105.0 | [Bounty](../../bounty.md) | [Bounty](../../bounty.md) |
 | `pmod_led_patterns` | Yes | 21.3 / 40.2 | [Bounty](../../bounty.md) | [Bounty](../../bounty.md) |

@@ -36,7 +36,7 @@ The **Verilog code** for the gate is located in `ffpga/src/main.v`.
 
 | Board                | Renesas | Open source |
 | -------------------- | ------- | ----------- |
-| Shrike-Lite (RP2040) | ⬜ Untested | ⬜ Untested |
+| Shrike-Lite (RP2040) | ⬜ Untested | ✅ Tested, except `nand` |
 | Shrike (RP2350)      | ⬜ Untested | ⬜ Untested |
 | Shrike-fi (ESP32-S3) | ⬜ Untested | ⬜ Untested |
 

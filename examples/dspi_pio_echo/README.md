@@ -14,7 +14,7 @@ The project includes two firmware implementations: a flat "logic analyzer" scrip
 
 | Board                | Firmware                | Renesas    | Open source |
 | -------------------- | ----------------------- | ---------- | ----------- |
-| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ⬜ Untested  |
+| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ✅ Tested    |
 | Shrike (RP2350)      | `firmware/micropython/` | ✅ Tested   | ⬜ Untested  |
 | Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested | ⬜ Untested  |
 

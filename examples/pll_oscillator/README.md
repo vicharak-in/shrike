@@ -16,7 +16,7 @@ It also includes a simple 4-bit counter driven by the PLL clock output, allowing
 
 | Board                | Renesas                                | Open source                            |
 | -------------------- | -------------------------------------- | -------------------------------------- |
-| Shrike-Lite (RP2040) | ✅ Tested                               | ⬜ Untested                             |
+| Shrike-Lite (RP2040) | ✅ Tested                               | ✅ Tested, with `SEL` and `BYP` set in the design |
 | Shrike (RP2350)      | ✅ Tested                               | ⬜ Untested                             |
 | Shrike-fi (ESP32-S3) | ❌ Do not load: GPIO2 is the oscillator | ❌ Do not load: GPIO2 is the oscillator |
 
