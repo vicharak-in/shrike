@@ -8,7 +8,8 @@
 Build the examples first: make -C examples/<name>/open_source
 
 Needs mpremote, and no wiring: only examples that the microcontroller can check over its own links to the FPGA
-are here. The bitstream is read from this computer, so nothing is written to the board's storage.
+are here. On Shrike-lite and Shrike the bitstream is read from this computer. On Shrike-fi, whose serial link is
+slower, it is first copied to the board as design.bin.
 
 The board is detected. The tests are written with the pin numbers of Shrike-lite and Shrike. On Shrike-fi they
 are translated to the ESP32-S3's pins, and the examples that need FPGA GPIO17 or 18 are skipped, because those
@@ -20,7 +21,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import time
 from pathlib import Path
 
 EXAMPLES = Path(__file__).resolve().parent.parent.parent / "examples"
@@ -41,7 +41,11 @@ def result(good, total, note=''): print('RESULT', good, total, note)
 FI_PINS = "{0: 13, 1: 10, 2: 12, 3: 11, 14: 14}"
 FI_PRELUDE = """
 import shrike, time, sys, machine as real
-shrike.flash('/remote/design.bin')
+# The last test may have left other functions on the loader's SPI pins: attach them again.
+shrike.SPI.deinit()
+shrike.SPI.init(baudrate=1600000, polarity=0, phase=0, sck=real.Pin(12), mosi=real.Pin(11), miso=real.Pin(13))
+shrike.reset()
+shrike.flash('/design.bin')
 class NoPin:
     def __init__(self): self.v = 0
     def value(self, *v):
@@ -199,8 +203,11 @@ def bitstream(name, shipped):
 
 
 def platform(mpremote, port):
-    run = subprocess.run([mpremote, "connect", port, "exec", "import sys, shrike; print('platform', sys.platform)"],
-                         text=True, capture_output=True, timeout=30)
+    try:
+        run = subprocess.run([mpremote, "connect", port, "exec", "import sys, shrike; print('platform', sys.platform)"],
+                             text=True, capture_output=True, timeout=10)
+    except subprocess.TimeoutExpired:
+        sys.exit("the board does not answer: press its reset button or plug it in again")
     found = re.search(r"platform (\w+)", run.stdout)
     if not found or found[1] not in ("rp2", "esp32"):
         sys.exit("no Shrike with the Shrike MicroPython firmware found: " + (run.stdout + run.stderr).strip()[-300:])
@@ -237,15 +244,17 @@ def main():
             shutil.copy(image, Path(folder) / "design.bin")
             script = Path(folder) / "test.py"
             script.write_text((FI_PRELUDE if fi else PRELUDE) + code)
-            if fi:  # a soft reset leaves the last test's UART or I2C on the pins
-                subprocess.run([args.mpremote, "connect", args.port, "reset"], capture_output=True, timeout=30)
-                time.sleep(2)
             try:
-                run = subprocess.run([args.mpremote, "connect", args.port, "mount", folder, "run", str(script)],
-                                     text=True, capture_output=True, timeout=90)
+                connect = [args.mpremote, "connect", args.port]
+                if fi:
+                    subprocess.run([*connect, "fs", "cp", str(Path(folder) / "design.bin"), ":design.bin"],
+                                   check=True, capture_output=True, timeout=40)
+                else:
+                    connect += ["mount", folder]
+                run = subprocess.run([*connect, "run", str(script)], text=True, capture_output=True, timeout=60)
                 text = run.stdout + run.stderr
-            except subprocess.TimeoutExpired as error:
-                text = "timeout " + (error.stdout or b"").decode(errors="replace")
+            except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as error:
+                text = "timeout or copy failed " + (error.stdout or b"").decode(errors="replace")
         good, total, note = judge(name, text)
         bad += good != total
         print(f"{name:42} {'PASS' if good == total else 'FAIL'} {good}/{total} {note}", flush=True)

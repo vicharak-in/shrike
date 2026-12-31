@@ -18,7 +18,7 @@ Supported characters: A–Z (case-insensitive), 0–9. Unsupported characters ar
 | -------------------- | ----------------------- | ---------- | ----------- |
 | Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ✅ Tested    |
 | Shrike (RP2350)      | `firmware/micropython/` | ⬜ Untested | ⬜ Untested  |
-| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested | ✅ Tested    |
 
 > FPGA bitstream is the same across all boards.
 

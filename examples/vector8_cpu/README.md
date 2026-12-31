@@ -20,7 +20,7 @@ Expanding upon the Vector-4 architecture, this CPU doubles the data width and si
 | -------------------- | ----------------------- | ---------- | --------------------------------- |
 | Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ⚠️ Sometimes loses an instruction |
 | Shrike (RP2350)      | `firmware/micropython/` | ✅ Tested   | ⬜ Untested                        |
-| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested | ⬜ Untested                        |
+| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested | ⚠️ Sometimes loses an instruction |
 
 > FPGA bitstream is the same across all boards.
 

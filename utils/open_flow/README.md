@@ -59,7 +59,12 @@ The bitstreams are the same for every board, and the script detects which one is
 |---|---|---|
 | Shrike-lite (RP2040) | All 13 | Yes |
 | Shrike (RP2350) | All 13, same pins as Shrike-lite | Not yet |
-| Shrike-fi (ESP32-S3) | 9 | No reliable result yet |
+| Shrike-fi (ESP32-S3) | 9 | Yes |
+
+On Shrike-fi, 8 of the 9 tests pass, and `vector8_cpu` has the problem listed below. `led_blink`, `breathing_led`,
+`morse_blink` and `uart_led` were checked by eye. The script copies each bitstream to the board as `design.bin`, and
+translates pin numbers, because most of the examples' own scripts use the RP2040's. Use the board's USB port that goes
+through the serial chip. Do not interrupt a load: the FPGA may then need the board to be plugged in again.
 
 On Shrike-fi, FPGA GPIO17 and 18 go to the header and not to the ESP32-S3, so the three protocol bridges are skipped. So is
 `gpio_extender_14pin`: it drives FPGA GPIO2, which is connected to the 50 MHz oscillator's output on that board. Do not

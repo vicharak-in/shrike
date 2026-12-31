@@ -16,7 +16,7 @@ This example demonstrates controlling an LED on the FPGA using I2C communication
 | -------------------- | ----------------------- | ---------- | ----------- |
 | Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ✅ Tested    |
 | Shrike (RP2350)      | `firmware/micropython/` | ✅ Tested   | ⬜ Untested  |
-| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested | ✅ Tested    |
 
 > FPGA bitstream is the same across all boards.
 

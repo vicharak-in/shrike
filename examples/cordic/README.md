@@ -11,7 +11,7 @@ A 4-mode fixed-point cordic implemented on the shrike lite. The RP2040 sends a s
 | -------------------- | ----------------------- | ----------------------------------- | ----------- |
 | Shrike-Lite (RP2040) | `firmware/micropython/` | ⚠️ Some negative products are wrong | ✅ Tested    |
 | Shrike (RP2350)      | `firmware/micropython/` | ⬜ Untested                          | ⬜ Untested  |
-| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested                          | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested                          | ✅ Tested    |
 
 > FPGA bitstream is the same across all boards.
 

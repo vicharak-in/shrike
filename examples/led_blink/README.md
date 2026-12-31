@@ -16,7 +16,7 @@ This example demonstrates a basic LED blinking pattern implemented entirely in F
 | -------------------- | -------- | ----------- |
 | Shrike-Lite (RP2040) | ✅ Tested | ✅ Tested    |
 | Shrike (RP2350)      | ✅ Tested | ⬜ Untested  |
-| Shrike-fi (ESP32-S3) | ✅ Tested | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | ✅ Tested | ✅ Tested    |
 
 > FPGA bitstream is the same across all boards.
 

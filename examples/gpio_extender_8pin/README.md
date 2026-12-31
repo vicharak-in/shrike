@@ -18,7 +18,7 @@ By leveraging the FPGA's logic fabric, this design allows the RP2040 to control 
 | -------------------- | ----------------------- | ---------- | ----------- |
 | Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ✅ Tested    |
 | Shrike (RP2350)      | `firmware/micropython/` | ✅ Tested   | ⬜ Untested  |
-| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested | ✅ Tested    |
 
 > FPGA bitstream is the same across all boards.
 

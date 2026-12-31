@@ -16,7 +16,7 @@ This example implements a 4-bit up/down counter on the FPGA and demonstrates how
 | -------------------- | ----------- | ---------- | ----------- |
 | Shrike-Lite (RP2040) | Arduino IDE | ✅ Tested   | ✅ Tested    |
 | Shrike (RP2350)      | Arduino IDE | ✅ Tested   | ⬜ Untested  |
-| Shrike-fi (ESP32-S3) | Arduino IDE | ⬜ Untested | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | Arduino IDE | ⬜ Untested | ✅ Tested    |
 
 > FPGA bitstream is the same across all boards.
 

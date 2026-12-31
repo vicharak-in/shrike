@@ -18,7 +18,7 @@ You will learn how to implement an SPI target (slave) in FPGA and perform bidire
 | -------------------- | ----------------------- | -------- | ----------- |
 | Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested | ✅ Tested    |
 | Shrike (RP2350)      | `firmware/micropython/` | ✅ Tested | ⬜ Untested  |
-| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ✅ Tested | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ✅ Tested | ✅ Tested    |
 
 > FPGA bitstream is the same across all boards.
 
