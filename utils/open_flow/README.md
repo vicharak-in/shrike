@@ -113,7 +113,7 @@ board clock is 50 MHz. A design below that on the first number may not work on e
 | `shrike_serv` | No: the design runs out of block RAM | - | - | - |
 | `spi_loopback_led` | Yes | 78.1 / 142.6 | Pass | Pass |
 | `spi_to_usb` | No: Yosys stops on a parameter name mismatch in the source | - | - | - |
-| `stack_processor` | Yes | 7.1 / 13.4 | Pass | Pass |
+| `stack_processor` | Yes | 38.9 / 41.3 | Pass | Pass |
 | `uart_led` | Yes | 40.6 / 76.6 | Pass | Pass |
 | `uart_sum` | Yes | 49.3 / 90.3 | Pass | Pass |
 | `ultrasonic_sensor` | No: Yosys stops on a non-integer constant in the source | - | - | - |
