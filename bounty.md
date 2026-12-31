@@ -3,16 +3,7 @@
 2. Make a retro pager with Shrike-fi
 3. Test an example with the [open-source FPGA flow](./utils/open_flow/README.md). Details [below](#test-the-examples-with-the-open-source-flow).
 
-## Archived
-1. Run an SLM on Shrike-fi (12M models)                                                      -- Completed by [ Riddhi Raj Ghosh](https://github.com/RiddhiRaj)
-2. Port Serv-RISC to Shrike. [HERE](https://github.com/olofk/serv)                            -- Completed by [Shashvat](https://github.com/spr4bhu)
-3. Port Yosys PicoRV32 (small) RISC-V to Shrike. [HERE](https://github.com/YosysHQ/picorv32)  -- Completed by [Shashvat](https://github.com/spr4bhu)
-4. Make a PID based Line Follower using the FPGA + MCU co-design of Shrike. (under PR review)
-
-
-Bounty - Vicharak Goodies.
-
-## Test the examples with the open-source flow
+### Test the examples with the open-source flow
 
 These examples build with the open-source tools, but nobody has tested the result on a board, because they need extra
 hardware or wiring. Pick any one.
@@ -35,3 +26,12 @@ To claim one:
 2. Test it. If it fails, try the bitstream in `bitstream/` too, and say whether both fail.
 3. Open a pull request that updates the **Open source** column in the example's README. Add your board, and a photo, video
    or serial output. A clear report of a failure counts too.
+
+## Archived
+1. Run an SLM on Shrike-fi (12M models)                                                      -- Completed by [ Riddhi Raj Ghosh](https://github.com/RiddhiRaj)
+2. Port Serv-RISC to Shrike. [HERE](https://github.com/olofk/serv)                            -- Completed by [Shashvat](https://github.com/spr4bhu)
+3. Port Yosys PicoRV32 (small) RISC-V to Shrike. [HERE](https://github.com/YosysHQ/picorv32)  -- Completed by [Shashvat](https://github.com/spr4bhu)
+4. Make a PID based Line Follower using the FPGA + MCU co-design of Shrike. (under PR review)
+
+
+Bounty - Vicharak Goodies.
