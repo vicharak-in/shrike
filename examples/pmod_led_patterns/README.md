@@ -14,11 +14,11 @@ You will learn how to implement pattern generators, timing control, and simple s
 
 ## Compatibility
 
-| Board                | Renesas  | Open source |
-| -------------------- | -------- | ----------- |
-| Shrike-Lite (RP2040) | ✅ Tested | ⬜ Untested  |
-| Shrike (RP2350)      | ✅ Tested | ⬜ Untested  |
-| Shrike-fi (ESP32-S3) | ✅ Tested | ⬜ Untested  |
+| Board                | Renesas  | Open source                            |
+| -------------------- | -------- | -------------------------------------- |
+| Shrike-Lite (RP2040) | ✅ Tested | ⬜ Untested ([bounty](../../bounty.md)) |
+| Shrike (RP2350)      | ✅ Tested | ⬜ Untested ([bounty](../../bounty.md)) |
+| Shrike-fi (ESP32-S3) | ✅ Tested | ⬜ Untested ([bounty](../../bounty.md)) |
 
 > FPGA bitstream is the same across all boards.
 

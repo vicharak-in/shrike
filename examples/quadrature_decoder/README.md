@@ -38,8 +38,8 @@ This project implements a fully digital quadrature decoder inside the FPGA on th
 
 | Board                | Firmware                | Renesas                                       | Open source                                   |
 | -------------------- | ----------------------- | --------------------------------------------- | --------------------------------------------- |
-| Shrike-Lite (RP2040) | `firmware/arduino-ide/` | ✅ Tested                                      | ⬜ Untested                                    |
-| Shrike (RP2350)      | `firmware/arduino-ide/` | ⬜ Untested                                    | ⬜ Untested                                    |
+| Shrike-Lite (RP2040) | `firmware/arduino-ide/` | ✅ Tested                                      | ⬜ Untested ([bounty](../../bounty.md))        |
+| Shrike (RP2350)      | `firmware/arduino-ide/` | ⬜ Untested                                    | ⬜ Untested ([bounty](../../bounty.md))        |
 | Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ⚠️ Needs another pin: GPIO2 is the oscillator | ⚠️ Needs another pin: GPIO2 is the oscillator |
 
 > FPGA bitstream is the same across all boards.

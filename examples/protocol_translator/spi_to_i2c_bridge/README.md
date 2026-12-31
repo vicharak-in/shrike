@@ -26,11 +26,11 @@ that dummy, so **`0x00` is a fully legal payload**.
 
 ## Compatibility
 
-| Board                | Firmware                | Renesas    | Open source |
-| -------------------- | ----------------------- | ---------- | ----------- |
-| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ✅ Tested    |
-| Shrike (RP2350)      | `firmware/micropython/` | ⬜ Untested | ⬜ Untested  |
-| Shrike-fi (ESP32-S3) | Arduino IDE             | ⬜ Untested | ⬜ Untested  |
+| Board                | Firmware                | Renesas    | Open source                               |
+| -------------------- | ----------------------- | ---------- | ----------------------------------------- |
+| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ✅ Tested                                  |
+| Shrike (RP2350)      | `firmware/micropython/` | ⬜ Untested | ⬜ Untested                                |
+| Shrike-fi (ESP32-S3) | Arduino IDE             | ⬜ Untested | ⬜ Untested ([bounty](../../../bounty.md)) |
 
 > RP2350 note: the board-only self-test emulates the I²C slave on the RP2040 via
 > register writes at `I2C1_BASE = 0x40048000` (RP2040-specific; RP2350 differs).

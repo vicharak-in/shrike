@@ -13,11 +13,11 @@ Mechanical switches do not change state cleanly when pressed or released. Instea
 
 ## Compatibility
 
-| Board                | Firmware                | Renesas    | Open source |
-| -------------------- | ----------------------- | ---------- | ----------- |
-| Shrike-Lite (RP2040) | `firmware/arduino-ide/` | ✅ Tested   | ⬜ Untested  |
-| Shrike (RP2350)      | `firmware/arduino-ide/` | ✅ Tested   | ⬜ Untested  |
-| Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ⬜ Untested | ⬜ Untested  |
+| Board                | Firmware                | Renesas    | Open source                            |
+| -------------------- | ----------------------- | ---------- | -------------------------------------- |
+| Shrike-Lite (RP2040) | `firmware/arduino-ide/` | ✅ Tested   | ⬜ Untested ([bounty](../../bounty.md)) |
+| Shrike (RP2350)      | `firmware/arduino-ide/` | ✅ Tested   | ⬜ Untested ([bounty](../../bounty.md)) |
+| Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ⬜ Untested | ⬜ Untested ([bounty](../../bounty.md)) |
 
 > FPGA bitstream is the same across all boards.
 

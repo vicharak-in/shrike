@@ -12,11 +12,11 @@ This example demonstrates driving a dual 7-segment PMOD display using FPGA logic
 
 ## Compatibility
 
-| Board                | Renesas  | Open source |
-| -------------------- | -------- | ----------- |
-| Shrike-Lite (RP2040) | ✅ Tested | ⬜ Untested  |
-| Shrike (RP2350)      | ✅ Tested | ⬜ Untested  |
-| Shrike-fi (ESP32-S3) | ✅ Tested | ⬜ Untested  |
+| Board                | Renesas  | Open source                            |
+| -------------------- | -------- | -------------------------------------- |
+| Shrike-Lite (RP2040) | ✅ Tested | ⬜ Untested ([bounty](../../bounty.md)) |
+| Shrike (RP2350)      | ✅ Tested | ⬜ Untested ([bounty](../../bounty.md)) |
+| Shrike-fi (ESP32-S3) | ✅ Tested | ⬜ Untested ([bounty](../../bounty.md)) |
 
 > FPGA bitstream is the same across all boards.
 
