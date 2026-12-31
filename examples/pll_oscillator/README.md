@@ -4,7 +4,7 @@
 
 **Uses MCU:** No
 
-**External Hardware:** Optional (External Clock Source, Logic Analyzer)
+**External Hardware:** Two jumper wires, Logic Analyzer (optional)
 
 ## Overview
 
@@ -24,12 +24,18 @@ It also includes a simple 4-bit counter driven by the PLL clock output, allowing
 
 ## Hardware Setup
 
-No external hardware required for basic operation.
+`SEL` and `BYP` are only on the FPGA header, so set them with jumper wires:
+
+* FPGA GPIO0 (`SEL`) to GND: use the internal 50 MHz oscillator
+* FPGA GPIO1 (`BYP`) to GND: use the PLL output
 
 Optional:
 
-* External clock source connected to GPIO2
 * Logic analyzer to observe counter outputs
+
+> **Warning:** do not connect a clock or any other signal source to FPGA GPIO2. This project drives `COUNTER[1]` on that
+> pin, and two outputs driving each other can damage the FPGA. Because of this, the external clock (`SEL = 1`) cannot be
+> used without changing the pin mapping first.
 
 ## Quick Start (Pre-Built Bitstream)
 
@@ -37,7 +43,7 @@ Optional:
 2. Observe counter outputs on FPGA pins
 3. Toggle control signals:
 
-   * `SEL` → select clock source
+   * `SEL` → keep it at 0 (internal oscillator)
    * `BYP` → enable/disable PLL
 4. Expected result: Counter frequency changes based on PLL configuration
 
@@ -72,7 +78,7 @@ The design demonstrates PLL configuration and clock routing inside the FPGA.
 | Feature                                                   | Status |
 | --------------------------------------------------------- | ------ |
 | PLL driven from internal 50MHz oscillator                 | ✔      |
-| PLL driven from external clock (GPIO2)                    | ✔      |
+| PLL driven from external clock (GPIO2)                    | ✘ GPIO2 is used by `COUNTER[1]` |
 | Bypass mode support                                       | ✔      |
 | Live frequency scaling via REFDIV/FBDIV/POSTDIV1/POSTDIV2 | ✔      |
 | 4-bit counter running off PLL output                      | ✔      |
@@ -84,7 +90,7 @@ Operation matches the Renesas reference implementation.
 | SEL | PLL Reference Source         |
 | --- | ---------------------------- |
 | 0   | Internal 50 MHz OSC          |
-| 1   | External clock through GPIO2 |
+| 1   | External clock through GPIO2. Not usable here, see the [warning](#hardware-setup) |
 
 ### Signal Description
 
@@ -92,9 +98,11 @@ Operation matches the Renesas reference implementation.
 | --------------- | -------------------------------- |
 | SEL (GPIO0)     | Clock select — internal/external |
 | BYP (GPIO1)     | Bypass PLL direct-through clock  |
-| EXT_CLK (GPIO2) | External reference input         |
 | PLL_CLK         | PLL output used as system clock  |
-| COUNTER[3:0]    | Visual frequency check output    |
+| COUNTER[0] (GPIO7)  | PLL_CLK / 2                  |
+| COUNTER[1] (GPIO2)  | PLL_CLK / 4                  |
+| COUNTER[2] (GPIO18) | PLL_CLK / 8                  |
+| COUNTER[3] (GPIO17) | PLL_CLK / 16                 |
 
 * When `BYP = 1` → PLL output = reference clock
 * When `BYP = 0` → PLL output is scaled using divider/multiplier
@@ -111,7 +119,9 @@ FOUT = FREFF × (FBDIV / (REFDIV × POSTDIV1 × POSTDIV2))
 
 Where:
 
-* `FREFF` = Internal 50 MHz or external input
+* `FREFF` = Internal 50 MHz oscillator
+
+This project uses REFDIV = 2, FBDIV = 28, POSTDIV1 = 7 and POSTDIV2 = 5, so FOUT = 20 MHz.
 
 
 
@@ -129,7 +139,7 @@ Where:
 
 1. Load bitstream using ForgeFPGA toolchain
 2. Connect logic analyzer to counter pins
-3. Toggle `SEL` to switch between oscillator and external clock
+3. Keep `SEL` at 0, for the internal oscillator
 4. Toggle `BYP` to enable/disable PLL processing
 5. Observe frequency change in real time
 
@@ -141,8 +151,7 @@ https://www.renesas.com/en/document/apn/fg-006-how-drive-pll-oscillator?r=255466
 ## Expected Output
 
 * Counter output frequency changes based on PLL configuration
-* Switching `SEL` changes reference clock source
-* Enabling `BYP` directly outputs reference clock
-* Disabling `BYP` applies PLL scaling
+* `BYP = 0`: 20 MHz from the PLL, so `COUNTER[3]` is 1.25 MHz
+* `BYP = 1`: the 50 MHz reference directly, so `COUNTER[3]` is about 3.1 MHz
 
 The behavior should match the Renesas application note exactly.
