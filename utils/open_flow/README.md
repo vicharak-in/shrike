@@ -49,8 +49,21 @@ power-on reset instead.
 
 ## Test on a board
 
-`utils/open_flow/board_test.py` checks the examples that need no wiring on a Shrike-lite. It needs `mpremote` and the
-Shrike MicroPython firmware. Add `--shipped` to run the same tests on the bitstreams in `bitstream/`.
+`utils/open_flow/board_test.py` checks the examples that need no wiring. It needs `mpremote` and the Shrike MicroPython
+firmware on the board. Add `--shipped` to run the same tests on the bitstreams in `bitstream/`. With more than one board
+plugged in, choose one with `--port /dev/ttyACM0`.
+
+The bitstreams are the same for every board, and the script detects which one is connected:
+
+| Board | Tests | Tested |
+|---|---|---|
+| Shrike-lite (RP2040) | All 13 | Yes |
+| Shrike (RP2350) | All 13, same pins as Shrike-lite | Not yet |
+| Shrike-fi (ESP32-S3) | 9 | Not yet |
+
+On Shrike-fi, FPGA GPIO17 and 18 go to the header and not to the ESP32-S3, so the three protocol bridges are skipped. So is
+`gpio_extender_14pin`: it drives FPGA GPIO2, which is connected to the 50 MHz oscillator's output on that board. Do not
+load that example on a Shrike-fi.
 
 ## Status
 

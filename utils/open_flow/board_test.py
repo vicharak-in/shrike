@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check built examples on a Shrike-lite (RP2040) running the Shrike MicroPython firmware.
+"""Check built examples on a Shrike board running the Shrike MicroPython firmware.
 
     utils/open_flow/board_test.py                    all tests, on the open-source builds
     utils/open_flow/board_test.py cordic uart_sum    the named ones
@@ -7,8 +7,12 @@
 
 Build the examples first: make -C examples/<name>/open_source
 
-Needs mpremote, and no wiring: only examples that the RP2040 can check over its own links to the FPGA are
-here. The bitstream is read from this computer, so nothing is written to the board's storage.
+Needs mpremote, and no wiring: only examples that the microcontroller can check over its own links to the FPGA
+are here. The bitstream is read from this computer, so nothing is written to the board's storage.
+
+The board is detected. The tests are written with the pin numbers of Shrike-lite and Shrike. On Shrike-fi they
+are translated to the ESP32-S3's pins, and the examples that need FPGA GPIO17 or 18 are skipped, because those
+two do not reach the ESP32-S3.
 """
 import argparse
 import re
@@ -27,8 +31,47 @@ from machine import Pin, SPI, UART, I2C
 shrike.flash('/remote/design.bin')
 for n in (0, 1, 2, 3, 14, 15): Pin(n, Pin.IN)
 shrike.flash = lambda *a: None
+ALL_LINKS = True
 def result(good, total, note=''): print('RESULT', good, total, note)
 """
+
+# Put after the prelude's load on Shrike-fi: a stand-in for the machine module that translates the RP2040's pin and
+# peripheral numbers. GPIO14 is only on the header; join it to FPGA GPIO18 there to give the designs a real reset.
+FI_PINS = "{0: 13, 1: 10, 2: 12, 3: 11, 14: 14}"
+FI_PRELUDE = """
+import shrike, time, sys, machine as real
+shrike.flash('/remote/design.bin')
+class NoPin:
+    def __init__(self): self.v = 0
+    def value(self, *v):
+        if v: self.v = v[0]
+        return self.v
+class Renumber:
+    def __init__(self, cls, number): self.cls = cls; self.number = number
+    def __call__(self, n, *a, **k):
+        n = self.number(n)
+        return NoPin() if n is None else self.cls(n, *a, **k)
+    def __getattr__(self, name): return getattr(self.cls, name)
+class Machine:
+    Pin = Renumber(real.Pin, PINS.get)
+    SPI = Renumber(real.SPI, lambda n: SPI_ID)
+    UART = Renumber(real.UART, lambda n: 1)
+    I2C = Renumber(real.I2C, lambda n: 0)
+sys.modules['machine'] = Machine
+from machine import Pin, SPI, UART, I2C
+for n in (0, 1, 2, 3): Pin(n, Pin.IN)
+shrike.flash = lambda *a: None
+ALL_LINKS = False
+def result(good, total, note=''): print('RESULT', good, total, note)
+""".replace("PINS", FI_PINS).replace("SPI_ID", "2")
+
+# Examples that cannot run on Shrike-fi without wiring.
+NOT_ON_FI = {
+    "gpio_extender_14pin": "it drives FPGA GPIO2, which is the 50 MHz oscillator's output on this board",
+    "protocol_translator/i2c_to_uart_bridge": "it needs FPGA GPIO17 and 18",
+    "protocol_translator/spi_to_i2c_bridge": "it needs FPGA GPIO17 and 18",
+    "protocol_translator/uart_to_i2c_bridge": "it needs FPGA GPIO17 and 18",
+}
 
 SPI_SETUP = """
 rst = Pin({rst}, Pin.OUT, value=0); time.sleep_ms(20); rst.value(1); time.sleep_ms(20)
@@ -93,21 +136,25 @@ for k in range(100):
     good += r == bytes([a + b & 255])
 result(good, 100)
 """,
-    # One step a second, up then down.
+    # One step a second, up then down. Without the reset and direction links: up from wherever it is.
     "counter_4bit": """
 rst = Pin(14, Pin.OUT, value=0); up = Pin(15, Pin.OUT, value=1); pins = [Pin(n, Pin.IN) for n in (2, 1, 3, 0)]
 def read(): return sum(p.value() << i for i, p in enumerate(pins))
-time.sleep_ms(50); rst.value(1); time.sleep_ms(500); seen = []
+time.sleep_ms(50); rst.value(1); seen = []
+if not ALL_LINKS:
+    first = read(); end = time.ticks_add(time.ticks_ms(), 1500)
+    while read() == first and time.ticks_diff(end, time.ticks_ms()) > 0: pass
+time.sleep_ms(500)
 for k in range(12):
     seen.append(read())
     if k == 8: up.value(0)
     time.sleep_ms(1000)
-want = list(range(9)) + [7, 6, 5]
+want = list(range(9)) + [7, 6, 5] if ALL_LINKS else [seen[0] + k & 15 for k in range(12)]
 result(sum(a == b for a, b in zip(seen, want)), 12, str(seen))
 """,
     "i2c_led": """
 rst = Pin(3, Pin.OUT, value=0); time.sleep_ms(20); rst.value(1); time.sleep_ms(20)
-i = I2C(0, sda=Pin(0, Pin.PULL_UP), scl=Pin(1, Pin.PULL_UP), freq=100000); good = 0
+i = I2C(0, sda=Pin(0, Pin.IN, Pin.PULL_UP), scl=Pin(1, Pin.IN, Pin.PULL_UP), freq=100000); good = 0
 found = i.scan()
 for k in range(50):
     try: good += i.writeto(0x32, bytes([0xAA if k & 1 else 0xFF])) == 1
@@ -150,19 +197,33 @@ def bitstream(name, shipped):
     return found[0] if found else None
 
 
+def platform(mpremote, port):
+    run = subprocess.run([mpremote, "connect", port, "exec", "import sys, shrike; print('platform', sys.platform)"],
+                         text=True, capture_output=True, timeout=30)
+    found = re.search(r"platform (\w+)", run.stdout)
+    if not found or found[1] not in ("rp2", "esp32"):
+        sys.exit("no Shrike with the Shrike MicroPython firmware found: " + (run.stdout + run.stderr).strip()[-300:])
+    return found[1]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("names", nargs="*")
     parser.add_argument("--shipped", action="store_true", help="test the bitstreams in bitstream/")
-    parser.add_argument("--port", default="auto")
+    parser.add_argument("--port", default="auto", help="serial port, needed with more than one board")
     parser.add_argument("--mpremote", default=shutil.which("mpremote") or "mpremote")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args()
     known = [*TESTS, *OWN]
     if set(args.names) - set(known):
         sys.exit(f"no test for {', '.join(sorted(set(args.names) - set(known)))}; there are: {', '.join(known)}")
+    fi = platform(args.mpremote, args.port) == "esp32"
+    print("Board:", "Shrike-fi (ESP32-S3)" if fi else "Shrike-lite or Shrike (RP2040/RP2350)")
     bad = 0
     for name in args.names or known:
+        if fi and name in NOT_ON_FI:
+            print(f"{name:42} skipped, {NOT_ON_FI[name]}")
+            continue
         image = bitstream(name, args.shipped)
         if not image:
             print(f"{name:42} skipped, no bitstream")
@@ -174,7 +235,7 @@ def main():
         with tempfile.TemporaryDirectory() as folder:
             shutil.copy(image, Path(folder) / "design.bin")
             script = Path(folder) / "test.py"
-            script.write_text(PRELUDE + code)
+            script.write_text((FI_PRELUDE if fi else PRELUDE) + code)
             try:
                 run = subprocess.run([args.mpremote, "connect", args.port, "mount", folder, "run", str(script)],
                                      text=True, capture_output=True, timeout=90)
