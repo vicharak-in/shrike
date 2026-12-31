@@ -12,11 +12,11 @@ This example demonstrates a smooth "breathing" LED effect using pure FPGA logic.
 
 ## Compatibility
 
-| Board | Firmware | Status |
-|-------|----------|--------|
-| Shrike-Lite (RP2040) | `None` | ✅ Tested |
-| Shrike (RP2350) | `None` | ✅ Tested |
-| Shrike-fi (ESP32-S3) | `None` | ✅ Tested |
+| Board                | Firmware | Renesas  | Open source |
+| -------------------- | -------- | -------- | ----------- |
+| Shrike-Lite (RP2040) | `None`   | ✅ Tested | ✅ Tested    |
+| Shrike (RP2350)      | `None`   | ✅ Tested | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | `None`   | ✅ Tested | ⬜ Untested  |
 
 > FPGA bitstream is the same across all boards.
 

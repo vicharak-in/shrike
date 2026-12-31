@@ -12,11 +12,11 @@ This example demonstrates a basic LED blinking pattern implemented entirely in F
 
 ## Compatibility
 
-| Board                |Status   |
-| -------------------- |-------- |
-| Shrike-Lite (RP2040) |✅ Tested |
-| Shrike (RP2350)      |✅ Tested |
-| Shrike-fi (ESP32-S3) |✅ Tested |
+| Board                | Renesas  | Open source |
+| -------------------- | -------- | ----------- |
+| Shrike-Lite (RP2040) | ✅ Tested | ✅ Tested    |
+| Shrike (RP2350)      | ✅ Tested | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | ✅ Tested | ⬜ Untested  |
 
 > FPGA bitstream is the same across all boards.
 

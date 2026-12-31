@@ -32,6 +32,18 @@ The **Verilog code** for the gate is located in `ffpga/src/main.v`.
 
 ---
 
+## Compatibility
+
+| Board                | Renesas | Open source |
+| -------------------- | ------- | ----------- |
+| Shrike-Lite (RP2040) | ⬜ Untested | ⬜ Untested |
+| Shrike (RP2350)      | ⬜ Untested | ⬜ Untested |
+| Shrike-fi (ESP32-S3) | ⬜ Untested | ⬜ Untested |
+
+On Shrike-fi, FPGA GPIO17 and 18 are only on the header, so the inputs need wires. `nand` does not build with the open-source flow yet.
+
+---
+
 ## Hardware Setup
 
 The project uses two **interconnects** between the **RP2040 MCU** and the **FPGA** on the Shrike-Lite board:

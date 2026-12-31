@@ -119,11 +119,11 @@ Use this template for your example's README:
 
 ## Compatibility
 
-| Board | Firmware | Status |
-|-------|----------|--------|
-| Shrike-Lite (RP2040) | `firmware/arduino-ide/` | ✅ Tested |
-| Shrike (RP2350) | `firmware/arduino-ide/` | ✅ Tested |
-| Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ⬜ Untested |
+| Board | Firmware | Renesas | Open source |
+|-------|----------|---------|-------------|
+| Shrike-Lite (RP2040) | `firmware/arduino-ide/` | ✅ Tested | ✅ Tested |
+| Shrike (RP2350) | `firmware/arduino-ide/` | ✅ Tested | ⬜ Untested |
+| Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ⬜ Untested | ⬜ Untested |
 
 > FPGA bitstream is the same across all boards.
 

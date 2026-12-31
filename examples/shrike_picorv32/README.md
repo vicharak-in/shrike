@@ -29,11 +29,11 @@ result = 3 -> PASS  (verified: add sub sll srl sra and or xor slt sltu)
 
 ## Compatibility
 
-| Board | MCU | Status |
-|---|---|---|
-| Shrike-lite | RP2040 | Tested and working |
-| Shrike | RP2350 | Untested |
-| Shrike-fi | ESP32-S3 | Untested |
+| Board       | MCU      | Renesas    | Open source          |
+| ----------- | -------- | ---------- | -------------------- |
+| Shrike-lite | RP2040   | ✅ Tested   | ❌ Does not build yet |
+| Shrike      | RP2350   | ⬜ Untested | ❌ Does not build yet |
+| Shrike-fi   | ESP32-S3 | ⬜ Untested | ❌ Does not build yet |
 
 > The FPGA bitstream is the same across all boards; only the MCU firmware pin
 > map differs.

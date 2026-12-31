@@ -14,11 +14,11 @@ It also includes a simple 4-bit counter driven by the PLL clock output, allowing
 
 ## Compatibility
 
-| Board                | Status     |
-| -------------------- | ---------- |
-| Shrike-Lite (RP2040) | ✅ Tested   |
-| Shrike (RP2350)      | ✅ Tested   |
-| Shrike-fi (ESP32-S3) | ⬜ Untested |
+| Board                | Renesas                                | Open source                            |
+| -------------------- | -------------------------------------- | -------------------------------------- |
+| Shrike-Lite (RP2040) | ✅ Tested                               | ⬜ Untested                             |
+| Shrike (RP2350)      | ✅ Tested                               | ⬜ Untested                             |
+| Shrike-fi (ESP32-S3) | ❌ Do not load: GPIO2 is the oscillator | ❌ Do not load: GPIO2 is the oscillator |
 
 > FPGA bitstream is the same across all boards.
 

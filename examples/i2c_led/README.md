@@ -12,11 +12,11 @@ This example demonstrates controlling an LED on the FPGA using I2C communication
 
 ## Compatibility
 
-| Board                | Firmware                | Status        |
-| -------------------- | ----------------------- | ------------- |
-| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested      |
-| Shrike (RP2350)      | `firmware/micropython/` | ✅ Tested      |
-| Shrike-fi (ESP32-S3) | `firmware/micropython/` |   Not Tested   |
+| Board                | Firmware                | Renesas    | Open source |
+| -------------------- | ----------------------- | ---------- | ----------- |
+| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ✅ Tested    |
+| Shrike (RP2350)      | `firmware/micropython/` | ✅ Tested   | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested | ⬜ Untested  |
 
 > FPGA bitstream is the same across all boards.
 

@@ -14,11 +14,11 @@ You will learn how to interface the FPGA with an external SPI master and pass da
 
 ## Compatibility
 
-| Board                | Firmware                | Status      |
-| -------------------- | ----------------------- | ----------- |
-| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   |
-| Shrike (RP2350)      | `firmware/micropython/` | ⚪ Untested |
-| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⚪ Untested |
+| Board                | Firmware                | Renesas    | Open source          |
+| -------------------- | ----------------------- | ---------- | -------------------- |
+| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ❌ Does not build yet |
+| Shrike (RP2350)      | `firmware/micropython/` | ⬜ Untested | ❌ Does not build yet |
+| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested | ❌ Does not build yet |
 
 > FPGA bitstream is the same across all boards.
 

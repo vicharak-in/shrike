@@ -20,11 +20,11 @@ device on free GPIOs.
 
 ## Compatibility
 
-| Board                | Firmware                | Status     |
-| -------------------- | ----------------------- | ---------- |
-| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested  |
-| Shrike (RP2350)      | `firmware/micropython/` | ⚪ Untested |
-| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⚪ Untested |
+| Board                | Firmware                | Renesas    | Open source |
+| -------------------- | ----------------------- | ---------- | ----------- |
+| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ⬜ Untested  |
+| Shrike (RP2350)      | `firmware/micropython/` | ⬜ Untested | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested | ⬜ Untested  |
 
 > FPGA bitstream is the same across all boards.
 

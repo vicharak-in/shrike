@@ -24,11 +24,11 @@ https://lastminuteengineers.com/arduino-sr04-ultrasonic-sensor-tutorial/
 
 ## Compatibility
 
-| Board                | Firmware                | Status     |
-| -------------------- | ----------------------- | ---------- |
-| Shrike-Lite (RP2040) | `firmware/arduino-ide/` | ✅ Tested   |
-| Shrike (RP2350)      | `firmware/arduino-ide/` | ✅ Tested   |
-| Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ⬜ Untested |
+| Board                | Firmware                | Renesas    | Open source          |
+| -------------------- | ----------------------- | ---------- | -------------------- |
+| Shrike-Lite (RP2040) | `firmware/arduino-ide/` | ✅ Tested   | ❌ Does not build yet |
+| Shrike (RP2350)      | `firmware/arduino-ide/` | ✅ Tested   | ❌ Does not build yet |
+| Shrike-fi (ESP32-S3) | `firmware/arduino-ide/` | ⬜ Untested | ❌ Does not build yet |
 
 > FPGA bitstream is the same across all boards.
 

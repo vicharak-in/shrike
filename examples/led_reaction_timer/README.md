@@ -15,11 +15,11 @@ No other external hardware is used other than the onboard led.
 
 ## Compatibility
 
-| Board | Firmware | Status |
-|-------|----------|--------|
-| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested |
-| Shrike (RP2350) | Arduino IDE | ⬜ Untested |
-| Shrike-fi (ESP32-S3) | Arduino IDE | ⬜ Untested |
+| Board                | Firmware                | Renesas    | Open source          |
+| -------------------- | ----------------------- | ---------- | -------------------- |
+| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ❌ Does not build yet |
+| Shrike (RP2350)      | Arduino IDE             | ⬜ Untested | ❌ Does not build yet |
+| Shrike-fi (ESP32-S3) | Arduino IDE             | ⬜ Untested | ❌ Does not build yet |
 
 > FPGA bitstream is the same across all boards.
 

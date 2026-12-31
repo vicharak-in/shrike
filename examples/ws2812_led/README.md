@@ -14,11 +14,11 @@ The FPGA generates RGB values internally and transmits them using the precise ti
 
 ## Compatibility
 
-| Board                | Firmware                | Status      |
-| -------------------- | ----------------------- | --------    |
-| Shrike-Lite (RP2040) | Arduino IDE | ✅ Tested   |
-| Shrike (RP2350)      | Arduino IDE | ✅ Tested   |
-| Shrike-fi (ESP32-S3) | Arduino IDE | ⬜ Untested |
+| Board                | Firmware    | Renesas    | Open source |
+| -------------------- | ----------- | ---------- | ----------- |
+| Shrike-Lite (RP2040) | Arduino IDE | ✅ Tested   | ⬜ Untested  |
+| Shrike (RP2350)      | Arduino IDE | ✅ Tested   | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | Arduino IDE | ⬜ Untested | ⬜ Untested  |
 
 > FPGA bitstream is the same across all boards.
 

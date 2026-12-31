@@ -16,11 +16,11 @@ This example teaches multi-channel PWM generation, duty-cycle control, and seque
 
 ## Compatibility
 
-| Board                | Firmware                | Status   |
-| -------------------- | ----------------------- | -------- |
-| Shrike-Lite (RP2040) | Arduino IDE | ✅ Tested |
-| Shrike (RP2350)      | Arduino IDE | ✅ Tested |
-| Shrike-fi (ESP32-S3) | Arduino IDE | ✅ Tested |
+| Board                | Firmware    | Renesas  | Open source |
+| -------------------- | ----------- | -------- | ----------- |
+| Shrike-Lite (RP2040) | Arduino IDE | ✅ Tested | ⬜ Untested  |
+| Shrike (RP2350)      | Arduino IDE | ✅ Tested | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | Arduino IDE | ✅ Tested | ⬜ Untested  |
 
 > FPGA bitstream is the same across all boards.
 

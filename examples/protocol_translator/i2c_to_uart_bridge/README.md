@@ -29,11 +29,11 @@ example instead (there the FPGA is the I²C master).
 
 ## Compatibility
 
-| Board                | Firmware                | Status      |
-| -------------------- | ----------------------- | ----------- |
-| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   |
-| Shrike (RP2350)      | `firmware/micropython/` | ⬜ Untested |
-| Shrike-fi (ESP32-S3) | Arduino IDE | ⬜ Untested |
+| Board                | Firmware                | Renesas    | Open source |
+| -------------------- | ----------------------- | ---------- | ----------- |
+| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   | ✅ Tested    |
+| Shrike (RP2350)      | `firmware/micropython/` | ⬜ Untested | ⬜ Untested  |
+| Shrike-fi (ESP32-S3) | Arduino IDE             | ⬜ Untested | ⬜ Untested  |
 
 > The FPGA bitstream is the same across all boards. The RP2350 self-test uses
 > the RP2040 I²C register addresses only where noted (not needed here — the

@@ -20,11 +20,11 @@ the FPGA.
 
 ## Compatibility
 
-| Board | Firmware | Status |
-|-------|----------|--------|
-| Shrike-Lite (RP2040) | `firmware/rp2040/` | ✅ Tested |
-| Shrike (RP2350) | `firmware/rp2040/` | ⬜ Untested |
-| Shrike-fi (ESP32-S3) | — | ⬜ Not supported |
+| Board                | Firmware           | Renesas         | Open source          |
+| -------------------- | ------------------ | --------------- | -------------------- |
+| Shrike-Lite (RP2040) | `firmware/rp2040/` | ✅ Tested        | ❌ Does not build yet |
+| Shrike (RP2350)      | `firmware/rp2040/` | ⬜ Untested      | ❌ Does not build yet |
+| Shrike-fi (ESP32-S3) | —                  | ❌ Not supported | ❌ Does not build yet |
 
 > The FPGA bitstream is the same across boards. The host firmware is **not**
 > MicroPython: the RAM emulator is PIO + chained DMA + a dedicated core, so it

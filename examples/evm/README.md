@@ -18,6 +18,14 @@ The module:
 - Rejects invalid votes if two candidate buttons are pressed at the exact same time.
 - Sends the live vote count to the computer screen (Arduino Serial Monitor) using UART.
 
+### Compatibility
+
+| Board                | Renesas | Open source |
+| -------------------- | ------- | ----------- |
+| Shrike-Lite (RP2040) | ⬜ Untested | ❌ Does not build yet |
+| Shrike (RP2350)      | ⬜ Untested | ❌ Does not build yet |
+| Shrike-fi (ESP32-S3) | ⬜ Untested | ❌ Does not build yet |
+
 ## 2. Hardware Setup
 
 The Electronic Voting Machine uses six push-buttons connected to the Shrike-Lite board on a breadboard. Each button is connected to 3.3V on one leg, and to the FPGA pin plus a 10 kΩ pull-down resistor to GND on the output leg.

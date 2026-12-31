@@ -14,11 +14,11 @@ The FPGA pins support dynamic direction switching (Input/Output) and full read/w
 
 ## Compatibility
 
-| Board                | Firmware                | Status     |
-| -------------------- | ----------------------- | ---------- |
-| Shrike-Lite (RP2040) | `firmware/micropython/` | ✅ Tested   |
-| Shrike (RP2350)      | `firmware/micropython/` | ✅ Tested   |
-| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ⬜ Untested |
+| Board                | Firmware                | Renesas                                | Open source                            |
+| -------------------- | ----------------------- | -------------------------------------- | -------------------------------------- |
+| Shrike-Lite (RP2040) | `firmware/micropython/` | ⚠️ GPIO2 misreads                      | ⚠️ GPIO2 misreads                      |
+| Shrike (RP2350)      | `firmware/micropython/` | ✅ Tested                               | ⬜ Untested                             |
+| Shrike-fi (ESP32-S3) | `firmware/micropython/` | ❌ Do not load: GPIO2 is the oscillator | ❌ Do not load: GPIO2 is the oscillator |
 
 > FPGA bitstream is the same across all boards.
 
